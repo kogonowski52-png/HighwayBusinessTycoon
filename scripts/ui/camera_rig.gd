@@ -2,7 +2,7 @@ extends Node
 
 const LIMIT_MIN := Vector2(-45.0, -25.0)
 const LIMIT_MAX := Vector2(52.0, 18.0)
-const MIN_WIDTH := 11.5
+const MIN_WIDTH := 6.4
 const MAX_WIDTH := 142.0
 const TAP_DISTANCE := 17.0
 
@@ -66,7 +66,7 @@ func _process(delta: float) -> void:
 		target += momentum * delta
 		clamp_target()
 		momentum *= exp(-7.6 * delta)
-	var settle := 1.0 - exp(-12.0 * delta)
+	var settle := 1.0 if not controller.motion_enabled() else 1.0 - exp(-9.5 * delta)
 	if focus.distance_squared_to(target) < 0.000001 and heading.distance_squared_to(angle) < 0.000001 \
 		and absf(width - zoom) < 0.001:
 		return
@@ -116,7 +116,7 @@ func screen_vector(pixels: Vector2) -> Vector3:
 	var factor := zoom / get_viewport().get_visible_rect().size.x
 	var across := Vector3(lens.basis.x.x, 0.0, lens.basis.x.z).normalized()
 	var after := Vector3(lens.basis.z.x, 0.0, lens.basis.z.z).normalized()
-	return (across * pixels.x + after * pixels.y * 1.09) * factor
+	return (across * pixels.x + after * pixels.y / maxf(.4, lens.basis.z.y)) * factor
 
 func drag(delta: Vector2) -> void:
 	var movement := -screen_vector(delta)

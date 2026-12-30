@@ -289,10 +289,28 @@ func frame_camera() -> void:
 			not mounted or not motion_enabled())
 		return
 	if overview:
-		camera_rig.frame(Vector3(4.5, 0.0, -4.3), Vector3(16.0, 39.0, 32.5), maxf(94.0, aspect * 69.0), not mounted or not motion_enabled())
+		camera_rig.frame(Vector3(-1, 0, -6.5), Vector3(7, 42, 32), maxf(43.0, aspect * 53.0), not mounted or not motion_enabled())
 	else:
 		var subject: Vector3 = campus.focus(selected) + Vector3(-0.54, 0.62, -0.88)
-		if selected == "tires":
+		if selected == "fuel":
+			# Keep the entire customer, pump and fascia in the playable part of the window.
+			var level := economy.level("fuel")
+			var close := level < 4 and economy.capacity("fuel") == 1
+			var width := 9.2 if close else (16.8 if level < 15 else 21.0)
+			var inset: Vector4 = hud.inset
+			var upper: float = inset.y + hud.top.get_combined_minimum_size().y + 22.0
+			var lower: float = inset.w + hud.dock.get_combined_minimum_size().y + 28.0
+			if not hud.management_collapsed and hud.bottom.visible:
+				lower += hud.bottom.get_combined_minimum_size().y
+			var free := maxf(1, viewport_size.y - lower - upper)
+			width = maxf(width, (6.2 if close else 10.0) * viewport_size.x / free)
+			width *= viewport_size.x / maxf(1, viewport_size.x - inset.x - inset.z)
+			var offset := Vector3(18, 19, 24) if close else Vector3(12, 24, 31)
+			var basis := Basis.looking_at(-offset)
+			var center := Vector3(.94, 1.65, 1.58) if close else Vector3(-1, 1.3, .24)
+			center += (basis.y * (upper - lower) + basis.x * (inset.z - inset.x)) * (.5 * width / viewport_size.x)
+			camera_rig.frame(center, offset, width, not mounted or not motion_enabled())
+		elif selected == "tires":
 			camera_rig.frame(Campus.TIRES_AT + Vector3(0.4, 0.95, 1.1), Vector3(-5.8, 8.5, 8.0),
 				maxf(17.2, aspect * 24.0), not mounted or not motion_enabled())
 		else:
