@@ -35,6 +35,9 @@ func run() -> void:
 	context.add_theme_color_override("font_outline_color", Color("#23363a"))
 	context.add_theme_constant_override("outline_size", 6)
 	await create_timer(.7).timeout
+	press(site.hud.identity)
+	await process_frame
+	await process_frame
 	press(site.hud.boost_button)
 	await create_timer(1.15).timeout
 	await select_button(site, site.t("boost_watch"))
@@ -53,6 +56,9 @@ func run() -> void:
 	press(site.hud.serve)
 	await create_timer(4.08).timeout
 	var real_income: HbtAmount = site.economy.amount("cash").minus(cash)
+	press(site.hud.identity)
+	await process_frame
+	await process_frame
 	press(site.hud.boost_button)
 	await create_timer(2.15).timeout
 	var left: int = site.campaign.boost.remaining(site.economy.clock)

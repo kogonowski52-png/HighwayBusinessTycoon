@@ -337,6 +337,7 @@ func cycle_lighting() -> void:
 
 func toggle_view() -> void:
 	overview = not overview
+	hud.set_collapsed(overview, motion_enabled())
 	frame_camera()
 	refresh()
 
@@ -498,6 +499,10 @@ func _notification(what: int) -> void:
 				practice_screen.dismiss()
 			elif operations.modal_open():
 				operations.hide_page()
+			elif hud.tray.visible:
+				hud.tray.hide()
+			elif overview:
+				toggle_view()
 			else:
 				leave_game()
 		NOTIFICATION_WM_CLOSE_REQUEST:
@@ -528,6 +533,7 @@ func _exit_tree() -> void:
 func select_site(id: String) -> void:
 	selected = id
 	overview = false
+	hud.set_collapsed(false, motion_enabled())
 	quantity = 1
 	message_time = 0.0
 	frame_camera()
@@ -560,6 +566,7 @@ func start_practice(id: String) -> void:
 	practice_screen.open(self, kind, id, func() -> void: open_page("upgrades"))
 
 func open_page(name: String) -> void:
+	hud.tray.hide()
 	if name == "diagnostics" and not is_instance_valid(diagnostics):
 		return
 	if traveling or ads.displaying() or practice_open():
@@ -1015,7 +1022,11 @@ func refresh() -> void:
 	hud.location.text = Atlas.DESTINATIONS[campaign.active].area if economy.district != "north" else t("location")
 	hud.title.text = district_name(campaign.active)
 	hud.pages.atlas.text = t("atlas_button")
-	hud.pages.free_rewards.text = t("free_short")
+	hud.route_number.text = hud.location.text.get_slice(" ", 1) if economy.district == "north" else str(Atlas.DESTINATIONS.keys().find(campaign.active)+1)
+	hud.identity.tooltip_text = hud.location.text + " · " + hud.title.text
+	hud.pages.atlas.visible = overview
+	hud.pages.free_rewards.tooltip_text = t("free_short")
+	hud.pages.free_rewards.visible = economy.tutorial_step >= economy.TUTORIAL_DONE
 	hud.pages.shop_special.text = t("offers_short")
 	for destination in hud.wallet_links:
 		hud.wallet_links[destination].tooltip_text = t(destination)
@@ -1032,8 +1043,10 @@ func refresh() -> void:
 	hud.badges.rank.visible = economy.player_level() > economy.paid_player_level
 	hud.badges.goals.visible = economy.ready_rewards() > 0
 	hud.badges.calendar.visible = economy.recognition.is_available(economy.day_index())
+	hud.badges.identity.visible = hud.badges.calendar.visible or hud.badges.rank.visible
 	hud.station.text = site_name(selected)
-	hud.management_toggle.text = t("management_expand" if hud.management_collapsed else "management_collapse")
+	hud.management_toggle.tooltip_text = t("management_expand" if hud.management_collapsed else "management_collapse")
+	hud.management_toggle.text = hud.station.text + "   ▴" if hud.management_collapsed else "×"
 	hud.upgrade_preview.text = t("look_action")
 	if quantity != 1:
 		hud.upgrade_preview.text = "MAX" if quantity == 0 else "+%d" % quantity

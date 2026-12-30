@@ -81,6 +81,9 @@ func run() -> void:
 	await click_row("Odbierz")
 	expect(economy.cards.has("ada"), "crew mission grants a named manager card")
 	await close_sheet()
+	click(game.hud.identity)
+	await process_frame
+	await process_frame
 	click(game.hud.pages.managers)
 	await process_frame
 	await click_row("Ada Nowak")
@@ -121,6 +124,9 @@ func run() -> void:
 	step(12.0)
 	expect(truck != null and truck.paid and economy.per_service.truck.count > 0 and dispatch.consistent(),
 		"lorry is fuelled at its dedicated bay")
+	click(game.hud.identity)
+	await process_frame
+	await process_frame
 	click(game.hud.lighting)
 	click(game.hud.view)
 	expect(game.overview and game.lighting.current == game.lighting.Look.GOLDEN, "view and lighting controls remain usable")

@@ -11,12 +11,12 @@ signal management_toggled
 const REGULAR = preload("res://assets/fonts/OpenSans-Regular.ttf")
 const BOLD = preload("res://assets/fonts/OpenSans-Bold.ttf")
 const HEAVY = preload("res://assets/fonts/OpenSans-ExtraBold.ttf")
-const PUMP = preload("res://assets/ui/icon_fuel.png")
+const PUMP = preload("res://assets/ui/northpoint/fuel.tres")
 const ROAD = preload("res://assets/ui/icon_road.png")
 const STAFF = preload("res://assets/ui/icon_staff.png")
-const CASH = preload("res://assets/ui/icon_cash.png")
+const CASH = preload("res://assets/ui/northpoint/cash.tres")
 const NUMERALS = preload("res://assets/fonts/Route17Counter.ttf")
-const DIAMOND = preload("res://assets/ui/icon_diamond.png")
+const DIAMOND = preload("res://assets/ui/northpoint/diamond.tres")
 const REPUTATION = preload("res://assets/ui/icon_reputation.png")
 const EVENT = preload("res://assets/ui/icon_event.png")
 const UPGRADE_ART = preload("res://assets/ui/icon_upgrade.png")
@@ -25,7 +25,7 @@ const STAGE_ART := [preload("res://assets/ui/icon_stage_1.png"), preload("res://
 const SETTINGS = preload("res://assets/ui/icon_settings.png")
 const CARDS = preload("res://assets/ui/icon_cards.png")
 const BOLT = preload("res://assets/ui/premium/bolt.png")
-const GIFT = preload("res://assets/ui/icon_gift.png")
+const GIFT = preload("res://assets/ui/northpoint/gift.tres")
 const REWARD_VIDEO = preload("res://assets/ui/premium/offers/reward_video.png")
 const CALENDAR = preload("res://assets/ui/icon_calendar.png")
 const HELP = preload("res://assets/ui/icon_help.png")
@@ -39,13 +39,13 @@ const UPGRADE = preload("res://assets/ui/presentation/honey.png")
 const PETROL = preload("res://assets/ui/presentation/dock.png")
 const CREAM_BUTTON = preload("res://assets/ui/presentation/paper.png")
 const LAVENDER = preload("res://assets/ui/presentation/lavender.png")
-const INK := Color("#243a43")
+const INK := Color("#0d2046")
 const PANEL := Color("#fff9ed")
 const RIM := Color("#d2bea1")
 const CREAM := Color("#fff8e8")
 const GOLD := Color("#956023")
 const FADE := Color("#536760")
-const MINT := Color("#2b795f")
+const MINT := Color("#098c39")
 
 var location: Label
 var title: Label
@@ -101,6 +101,55 @@ var detail_icon: TextureRect
 var management_body: VBoxContainer
 var management_toggle: Button
 var management_collapsed := false
+var identity: Button
+var route_number: Label
+var tray: HBoxContainer
+var boost_time: Button
+var header_face: Control
+var card_face: HBoxContainer
+var open_tween: Tween
+const NAVY := Color("#07183c")
+const BLUE := Color("#0b55c6")
+const GREEN := Color("#12af25")
+const DOCK_ART := {
+	"sites": preload("res://assets/ui/northpoint/build.tres"),
+	"team": preload("res://assets/ui/northpoint/crew.tres"),
+	"map": preload("res://assets/ui/northpoint/map.tres"),
+	"goals": preload("res://assets/ui/northpoint/goals.tres"),
+	"shop": preload("res://assets/ui/northpoint/shop.tres")}
+
+func enamel(button: Button, fill: Color, ink := CREAM, radius := 42, pad := 8) -> void:
+	for state in ["normal", "hover", "pressed"]:
+		var color := fill.lightened(.08) if state == "hover" else fill.darkened(.18) if state == "pressed" else fill
+		var face := style(color, fill.darkened(.42), radius, pad)
+		face.border_width_bottom = 6
+		face.border_width_top = 3
+		face.border_color = fill.lightened(.36) if state != "pressed" else NAVY
+		face.shadow_color = Color(.01,.04,.16,.68)
+		face.shadow_size = 5
+		button.add_theme_stylebox_override(state, face)
+		button.add_theme_color_override("font_color" if state == "normal" else "font_" + state + "_color", ink)
+	button.add_theme_color_override("font_focus_color", ink)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	if ink == CREAM:
+		button.add_theme_constant_override("outline_size", 5)
+		button.add_theme_color_override("font_outline_color", fill.darkened(.58))
+
+func set_collapsed(state: bool, animate := false) -> void:
+	if management_collapsed == state:
+		return
+	management_collapsed = state
+	management_body.visible = not state
+	card_face.visible = not state
+	if open_tween:
+		open_tween.kill()
+	bottom.modulate.a = 1.0
+	if not state and animate:
+		bottom.modulate.a = .25
+		open_tween = create_tween()
+		open_tween.tween_property(bottom, "modulate:a", 1.0, .20)
+	resize_management.call_deferred()
+	management_toggled.emit()
 
 func _ready() -> void:
 	var root := Control.new()
@@ -108,73 +157,97 @@ func _ready() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top = band(root, false, PETROL)
-	top.add_theme_stylebox_override("panel", sculpted(PETROL, 45, 10))
+	top.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	top.resized.connect(position_framing)
 	var header := VBoxContainer.new()
+	header.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(header)
-	header.add_theme_constant_override("separation", 3)
+	header.add_theme_constant_override("separation", 13)
 	var hero := HBoxContainer.new()
+	hero.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(hero)
-	hero.add_theme_constant_override("separation", 10)
-	var heading := VBoxContainer.new()
-	hero.add_child(heading)
-	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	location = caption(heading, 18, Color("#f0be79"), HEAVY)
-	title = caption(heading, 36, CREAM, HEAVY)
+	identity = action(hero, 0, 100, true)
+	identity.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	identity.size_flags_stretch_ratio = 2.5
+	enamel(identity, NAVY)
+	add_badge(identity, "identity")
+	var nameplate := HBoxContainer.new()
+	identity.add_child(nameplate)
+	nameplate.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	nameplate.offset_right = -24
+	nameplate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	route_number = caption(nameplate, 43, CREAM, HEAVY)
+	route_number.custom_minimum_size.x = 100
+	route_number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	route_number.add_theme_stylebox_override("normal", style(BLUE, CREAM, 35, 10))
+	title = caption(nameplate, 37, CREAM, HEAVY)
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	var stats := action(hero, 104, 76, false)
-	button_art(stats, NAV.finance, 57)
-	stats.pressed.connect(func() -> void: page_requested.emit("finance"))
-	pages.finance = stats
-	var daily := action(hero, 104, 76, false)
-	button_art(daily, CALENDAR, 57)
-	daily.pressed.connect(func() -> void: page_requested.emit("calendar"))
-	pages.calendar = daily
-	add_badge(daily, "calendar")
-	settings = action(hero, 104, 76, false)
-	button_art(settings, SETTINGS, 59)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hero.add_spacer(false).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	settings = action(hero, 104, 100, false)
+	enamel(settings, NAVY)
+	settings.text = "⚙"
+	settings.add_theme_font_size_override("font_size", 51)
 	settings.pressed.connect(func() -> void: page_requested.emit("settings"))
 	pages.settings = settings
-
-	var counter := FontVariation.new()
-	counter.base_font = NUMERALS
-	counter.fallbacks = [HEAVY]
+	var counter := HEAVY
 	var balances := HBoxContainer.new()
+	balances.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	header.add_child(balances)
-	balances.add_theme_constant_override("separation", 7)
-	var treasury := tile(balances, CASH, Color("#d6e9d5"), "shop_cash")
+	balances.add_theme_constant_override("separation", 15)
+	var treasury := tile(balances, CASH, NAVY, "shop_cash")
+	treasury.get_parent().get_parent().size_flags_stretch_ratio = 1.3
 	cash_caption = caption(treasury, 17, FADE, HEAVY)
-	cash = caption(treasury, 32, MINT, counter)
+	cash_caption.hide()
+	cash = caption(treasury, 34, CREAM, counter)
 	cash.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	for data in [["diamond", DIAMOND, Color("#e9dff9"), Color("#643c86")],
-		["reputation", REPUTATION, Color("#f5e7bf"), Color("#815021")]]:
-		var purse := tile(balances, data[1], data[2], "shop_gems" if data[0] == "diamond" else "")
-		wallet_names[data[0]] = caption(purse, 16, FADE, HEAVY)
-		wallet_stats[data[0]] = caption(purse, 30, data[3], counter)
-		wallet_stats[data[0]].text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	rank = action(balances, 176, 75, false)
-	rank.add_theme_stylebox_override("normal", sculpted(UPGRADE, 35, 12))
-	button_art(rank, REPUTATION, 45)
-	rank.pressed.connect(func() -> void: page_requested.emit("rank"))
-	pages.rank = rank
+	var purse := tile(balances, DIAMOND, NAVY, "shop_gems")
+	wallet_names.diamond = caption(purse, 16, CREAM)
+	wallet_names.diamond.hide()
+	wallet_stats.diamond = caption(purse, 34, CREAM, counter)
+	wallet_stats.diamond.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	boost_time = action(balances, 168, 78, false)
+	enamel(boost_time, Color("7d41bb"))
+	boost_time.pressed.connect(func() -> void: page_requested.emit("boost"))
+	balances.add_spacer(false).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tray = HBoxContainer.new()
+	header.add_child(tray)
+	tray.add_theme_constant_override("separation", 8)
+	tray.hide()
+	identity.pressed.connect(func() -> void: tray.visible = not tray.visible)
+	page_requested.connect(func(_page: String) -> void: tray.hide())
+	var rep := tile(tray, REPUTATION, NAVY)
+	location = caption(rep, 16, CREAM, HEAVY)
+	wallet_names.reputation = caption(rep, 16, CREAM)
+	wallet_stats.reputation = caption(rep, 26, CREAM, counter)
+	for key in ["rank", "finance", "calendar", "managers", "shop_special"]:
+		var item := action(tray, 94, 103, false)
+		enamel(item, BLUE, CREAM, 28, 4)
+		button_art(item, NAV.get(key, GIFT), 52)
+		item.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		item.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		item.add_theme_font_size_override("font_size", 19)
+		item.pressed.connect(page_requested.emit.bind(key))
+		pages[key] = item
+	rank = pages.rank
 	add_badge(rank, "rank")
-
+	add_badge(pages.calendar, "calendar")
+	lighting = action(tray, 105, 97, false)
+	lighting.add_theme_font_size_override("font_size", 21)
+	lighting.pressed.connect(func() -> void:
+		tray.hide()
+		lighting_requested.emit())
 	framing = VBoxContainer.new()
 	root.add_child(framing)
+	framing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	framing.set_anchor(SIDE_LEFT, 1.0)
 	framing.set_anchor(SIDE_RIGHT, 1.0)
-	framing.add_theme_constant_override("separation", 6)
-	lighting = action(framing, 146, 70, false)
-	view = action(framing, 146, 70, false)
-	button_art(view, ROAD, 42)
-	lighting.pressed.connect(func() -> void: lighting_requested.emit())
-	view.pressed.connect(func() -> void: view_requested.emit())
-	var atlas := action(framing, 146, 70, false)
-	button_art(atlas, ROAD, 43)
+	framing.add_theme_constant_override("separation", 10)
+	var atlas := action(framing, 146, 96, false)
+	enamel(atlas, BLUE)
 	atlas.pressed.connect(func() -> void: page_requested.emit("atlas"))
 	pages.atlas = atlas
-
-	boost_button = action(framing, 146, 129, false)
+	boost_button = action(tray, 128, 129, false)
 	boost_button.clip_contents = true
 	boost_button.add_theme_stylebox_override("normal", sculpted(UPGRADE, 33, 10))
 	boost_button.add_theme_stylebox_override("hover", sculpted(UPGRADE, 33, 10))
@@ -199,51 +272,64 @@ func _ready() -> void:
 	boost_meter.show_percentage = false
 	boost_meter.add_theme_stylebox_override("background", style(Color("#b17b47"), Color("#a06d36"), 4, 0))
 	boost_meter.add_theme_stylebox_override("fill", style(Color("#fff086"), Color("#dcc565"), 4, 0))
-	var rewards := shortcut(framing, "free_rewards", REWARD_VIDEO, ACTION)
+	var rewards := shortcut(framing, "free_rewards", GIFT, ACTION)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		rewards.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	rewards.add_theme_constant_override("icon_max_width", 119)
 	add_badge(rewards, "free_rewards")
-	shortcut(framing, "shop_special", GIFT, LAVENDER)
 
 	dock = band(root, true, PETROL)
+	dock.add_theme_stylebox_override("panel", style(NAVY, Color("425ac0"), 43, 9))
 	var tabs := HBoxContainer.new()
 	dock.add_child(tabs)
-	tabs.add_theme_constant_override("separation", 5)
-	for page in ["sites", "team", "managers", "goals", "shop"]:
-		var tab := action(tabs, 0, 130, false)
+	for page: String in DOCK_ART:
+		var tab := action(tabs, 0, 178, false)
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tab.add_theme_font_size_override("font_size", 25)
-		tab.add_theme_stylebox_override("normal", sculpted(LAVENDER if page == "shop" else CREAM_BUTTON, 38, 11))
-		button_art(tab, NAV[page], 75)
+		tab.add_theme_font_size_override("font_size", 32)
+		enamel(tab, NAVY, CREAM, 30, 2)
+		tab.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		button_art(tab, DOCK_ART[page], 122)
 		tab.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		tab.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tab.pressed.connect(func() -> void: page_requested.emit("shop_featured" if page == "shop" else page))
-		pages[page] = tab
+		if page == "map":
+			view = tab
+			view.pressed.connect(func() -> void:
+				tray.hide()
+				view_requested.emit())
+		else:
+			tab.pressed.connect(page_requested.emit.bind("shop_featured" if page == "shop" else page))
+			pages[page] = tab
 	add_badge(pages.goals, "goals")
 
 	bottom = band(root, true, IVORY)
 	var card := VBoxContainer.new()
 	bottom.add_child(card)
+	bottom.add_theme_stylebox_override("panel", style(PANEL, NAVY, 48, 23))
 	card.add_theme_constant_override("separation", 6)
+	var heading := HBoxContainer.new()
+	card.add_child(heading)
 	var top_row := HBoxContainer.new()
-	card.add_child(top_row)
+	card_face = top_row
+	top_row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(top_row)
 	top_row.add_theme_constant_override("separation", 11)
-	detail_icon = icon(top_row, PUMP, 75)
+	detail_icon = icon(top_row, PUMP, 128)
 	var detail := VBoxContainer.new()
 	top_row.add_child(detail)
 	detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	level = caption(detail, 19, GOLD, HEAVY)
-	station = caption(detail, 38, INK, HEAVY)
+	level = caption(detail, 24, BLUE, HEAVY)
+	station = caption(detail, 46, INK, HEAVY)
 	station.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	upgrade_preview = action(top_row, 172, 92, false)
 	upgrade_preview.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button_art(upgrade_preview, UPGRADE_ART, 51)
 	upgrade_preview.pressed.connect(func() -> void: page_requested.emit("upgrades"))
-	management_toggle = action(top_row, 128, 82, false)
+	management_toggle = action(heading, 89, 84, false)
 	management_toggle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	management_toggle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	management_toggle.size_flags_stretch_ratio = .10
 	management_toggle.pressed.connect(func() -> void:
-		management_collapsed = not management_collapsed
-		management_body.visible = not management_collapsed
-		resize_management.call_deferred()
-		management_toggled.emit())
+		set_collapsed(not management_collapsed, get_parent().motion_enabled()))
 
 	management_body = VBoxContainer.new()
 	management_body.add_theme_constant_override("separation", 6)
@@ -251,7 +337,7 @@ func _ready() -> void:
 	var details := HBoxContainer.new()
 	details.add_theme_constant_override("separation", 9)
 	management_body.add_child(details)
-	status = caption(details, 25, FADE, BOLD)
+	status = caption(details, 32, INK, HEAVY)
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	rate = caption(details, 23, MINT, counter)
@@ -268,10 +354,10 @@ func _ready() -> void:
 	var actions := HBoxContainer.new()
 	management_body.add_child(actions)
 	actions.add_theme_constant_override("separation", 9)
-	serve = action(actions, 0, 112, true)
+	serve = action(actions, 0, 128, true)
 	serve.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button_art(serve, PUMP, 65)
-	upgrade = action(actions, 0, 112, false)
+	upgrade = action(actions, 0, 128, false)
 	upgrade.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button_art(upgrade, UPGRADE_ART, 65)
 	upgrade.add_theme_stylebox_override("normal", sculpted(UPGRADE, 42, 14))
@@ -279,8 +365,15 @@ func _ready() -> void:
 	upgrade.add_theme_stylebox_override("pressed", style(Color("#ecb35e"), Color("#b48443"), 26, 10))
 	serve.pressed.connect(func() -> void: serve_requested.emit())
 	upgrade.pressed.connect(func() -> void: upgrade_requested.emit())
-	income = action(management_body, 0, 81, false)
+	income = action(card, 0, 94, false)
 	button_art(income, CASH, 54)
+	enamel(serve, GREEN)
+	enamel(income, GREEN)
+	enamel(upgrade, Color("#ffb708"), NAVY)
+	enamel(upgrade_preview, BLUE, CREAM, 33)
+	serve.add_theme_font_size_override("font_size", 43)
+	upgrade.add_theme_font_size_override("font_size", 32)
+	income.add_theme_font_size_override("font_size", 38)
 	income.visible = false
 	income.pressed.connect(func() -> void: income_requested.emit())
 	bottom.minimum_size_changed.connect(func() -> void: resize_management.call_deferred())
@@ -327,9 +420,9 @@ func apply_safe(safe: Vector4) -> void:
 		frame.offset_right = -gutter - inset.z
 	top.offset_top = 15.0 + inset.y
 	dock.offset_bottom = -12.0 - inset.w
-	bottom.offset_bottom = -174.0 - inset.w
-	framing.offset_left = -171.0 - inset.z
-	framing.offset_right = -19.0 - inset.z
+	bottom.offset_bottom = -228.0 - inset.w
+	framing.offset_left = -171.0 - gutter - inset.z
+	framing.offset_right = -19.0 - gutter - inset.z
 	position_framing()
 
 func position_framing() -> void:
@@ -360,6 +453,8 @@ func set_boost(left: int, cap: int, time_text: String, active_text: String, stat
 		return
 	boost_caption.text = "×2  " + time_text if left > 0 else "BOOST ×2"
 	boost_status.text = status
+	boost_time.visible = left > 0
+	boost_time.text = "×2 " + time_text
 	boost_button.tooltip_text = "%s · %s" % [active_text + " · " + time_text if left > 0 else "BOOST ×2", status]
 	boost_meter.max_value = cap
 	boost_meter.value = left
@@ -369,7 +464,7 @@ func set_boost(left: int, cap: int, time_text: String, active_text: String, stat
 		var face := sculpted(UPGRADE if active else CREAM_BUTTON, 33, 10)
 		boost_button.add_theme_stylebox_override("normal", face)
 		boost_button.add_theme_stylebox_override("hover", face)
-	cash.add_theme_color_override("font_color", Color("#9c5e19") if left > 0 else MINT)
+	cash.add_theme_color_override("font_color", Color("#ffdd59") if left > 0 else CREAM)
 	var glow := left > 0 and motion
 	if boost_glow == glow:
 		return
@@ -440,20 +535,20 @@ func tile(parent: Control, texture: Texture2D, tint: Color, destination := "") -
 	var shell := PanelContainer.new()
 	parent.add_child(shell)
 	shell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	shell.add_theme_stylebox_override("panel", style(tint, tint.darkened(0.19), 19, 7))
+	shell.add_theme_stylebox_override("panel", style(tint, Color("375483"), 44, 8))
 	var row := HBoxContainer.new()
 	shell.add_child(row)
 	row.add_theme_constant_override("separation", 4)
-	icon(row, texture, 59)
+	icon(row, texture, 75)
 	var body := VBoxContainer.new()
 	row.add_child(body)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not destination.is_empty():
-		var plus := action(row, 59, 62, false)
+		var plus := action(row, 75, 75, false)
 		plus.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		plus.text = "+"
 		plus.add_theme_font_size_override("font_size", 34)
-		plus.add_theme_stylebox_override("normal", sculpted(CREAM_BUTTON, 29, 0))
+		enamel(plus, GREEN, CREAM, 38, 0)
 		plus.pressed.connect(func() -> void: page_requested.emit(destination))
 		wallet_links[destination] = plus
 	return body
@@ -632,17 +727,14 @@ func announce(message: String, picture: Texture2D, animate: bool) -> void:
 	reveal.tween_callback(banner.queue_free)
 
 func blocks_world(point: Vector2) -> bool:
-	if not visible:
-		return false
-	for frame in [top, bottom, dock, framing]:
-		if frame.get_global_rect().has_point(point):
-			return true
-	return false
+	return overlaps_world(Rect2(point, Vector2.ONE))
 
 func overlaps_world(bounds: Rect2) -> bool:
 	if not visible:
 		return false
-	for frame in [top, bottom, dock, framing]:
-		if frame.get_global_rect().intersects(bounds):
+	for frame: Control in [identity, settings, cash.get_parent().get_parent().get_parent(),
+			wallet_stats.diamond.get_parent().get_parent().get_parent(), boost_time, tray,
+			pages.atlas, pages.free_rewards, bottom, dock]:
+		if frame.is_visible_in_tree() and frame.get_global_rect().intersects(bounds):
 			return true
 	return false

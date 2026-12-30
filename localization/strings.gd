@@ -82,7 +82,7 @@ const IDLE := {
 	"type_family": ["Rodzina", "Family"],
 	"type_business": ["Klient biznesowy", "Business traveler"],
 	"type_vip": ["VIP", "VIP"],
-	"sites_header": ["Rozbudowa", "Build"],
+	"sites_header": ["Buduj", "Build"],
 	"team_header": ["Personel i menedżerowie", "Crew and managers"],
 	"goals_header": ["Misje, osiągnięcia i wydarzenia", "Missions, achievements and events"],
 	"finance_header": ["Finanse kompleksu", "Campus finances"],
@@ -229,8 +229,8 @@ const IDLE := {
 }
 
 const PRESENTATION := {
-	"nav_sites": ["Rozbudowa", "Build"],
-	"nav_team": ["Pracownicy", "Crew"],
+	"nav_sites": ["Buduj", "Build"],
+	"nav_team": ["Ekipa", "Crew"],
 	"nav_managers": ["Menedżerowie", "Managers"],
 	"nav_goals": ["Misje", "Missions"],
 	"nav_shop": ["Sklep", "Shop"],

@@ -135,13 +135,14 @@ func rewards() -> void:
 	expect(store.paid_player_level == store.player_level(), "player reward uses the previous level ledger")
 	await open_hud("shop")
 	await capture("18-sklep.png")
+	await click_row(game.t("shop_feature_special"))
 	var previous := store.amount("diamond")
 	await click_row(game.t("shop_price_diamond") % store.CONFIG.boost_cost)
 	expect(store.boost_until > store.clock and store.amount("diamond").compare(previous.minus(HbtAmount.from(store.CONFIG.boost_cost))) == 0,
 		"shop buys the real earned-currency boost")
 	await open_hud("finance")
 	await capture("19-statystyki.png")
-	expect(game.operations.page == "finance", "finance remains reachable in one tap")
+	expect(game.operations.page == "finance", "finance remains reachable from location details")
 
 func settings_and_gestures() -> void:
 	var store: HbtEconomy = game.economy
@@ -286,6 +287,9 @@ func print_view(label: String, size: Vector2i) -> void:
 
 func open_hud(name: String) -> void:
 	await close_sheet()
+	if game.hud.tray.is_ancestor_of(game.hud.pages[name]):
+		click(game.hud.identity)
+		await pause_ui()
 	click(game.hud.pages[name])
 	await pause_ui()
 	expect(game.operations.modal_open() and game.operations.page == name, "navigation opens " + name)

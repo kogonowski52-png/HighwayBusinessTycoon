@@ -61,3 +61,10 @@ Autorskie skrypty Blendera przygotowują architekturę, geometrię rozbudowy, mo
 | Trójwymiarowy atlas, szyldy i shader pustyni | Autorska geometria Godota, podglądy modeli projektu i `assets/materials/desert_ground.gdshader` | Zasób projektu |
 
 Dołączony kolaż Roadside Empire był materiałem do obserwacji stylistyki. Galeria i zasoby w repozytorium pochodzą z Highway Business Tycoon.
+
+## Northpoint
+
+Pakiet HBT-Komplet dostarczony przez właściciela projektu, grafika wygenerowana przy użyciu AI.
+W `assets/ui/northpoint/` znajduje się atlas `icons.png` i dziewięć zasobów AtlasTexture.
+Pięć ikon obsługuje nawigację, pozostałe przedstawiają pompę, gotówkę, diamenty i prezent.
+Makiety ekranów i regionów nie są dołączone do aplikacji.

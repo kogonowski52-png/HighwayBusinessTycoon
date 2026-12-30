@@ -28,6 +28,9 @@ func run() -> void:
 	current_scene = game
 	game.skip_tutorial()
 	await scene_photo("01-trasa17-hud.jpg")
+	click(game.hud.identity)
+	await process_frame
+	await process_frame
 	click(game.hud.boost_button)
 	await scene_photo("02-boost-bez-polaczenia.jpg")
 	expect(game.operations.page == "boost", "HUD opens boost panel")

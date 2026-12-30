@@ -127,6 +127,9 @@ func late_complex() -> void:
 	await click_row(game.t("claim"))
 	expect(store.cards.has("ada"), "earned employee goal yields Ada")
 	await close_sheet()
+	click(game.hud.identity)
+	await process_frame
+	await process_frame
 	click(game.hud.pages.managers)
 	await process_frame
 	await click_row("Ada Nowak")
@@ -137,6 +140,9 @@ func late_complex() -> void:
 	expect(store.manager_rank("ada") == 2, "manager training charges disclosed earned diamonds")
 	await capture("15-menedzerowie.png")
 	await close_sheet()
+	click(game.hud.identity)
+	await process_frame
+	await process_frame
 	click(game.hud.pages.finance)
 	await process_frame
 	var offer := store.offline_upgrade()

@@ -50,6 +50,9 @@ func run() -> void:
 	var rental := await play(island, "rent", "tourist")
 	var island_wallet: HbtEconomy = island.economy
 	var leased: bool = rental != null and rental.paid and island_wallet.commerce.record("rent").outbound == 1
+	press(island.hud.view)
+	await process_frame
+	await process_frame
 	press(island.hud.pages.atlas)
 	await create_timer(.36).timeout
 	island.operations.expedition.show_chapter(true)

@@ -55,6 +55,9 @@ func demo() -> void:
 	await choose(game, game.t("recruit") % game.money(game.economy.recruit_cost("fuel")))
 	press(game.operations.back)
 	await create_timer(0.40).timeout
+	press(game.hud.identity)
+	await process_frame
+	await process_frame
 	press(game.hud.pages.calendar)
 	await create_timer(1.28).timeout
 	await choose(game, game.t("calendar_claim") % 1)

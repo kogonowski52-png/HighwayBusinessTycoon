@@ -106,6 +106,9 @@ func travel(node: Node3D, id: String) -> void:
 	if node.operations.modal_open():
 		press(node.operations.back)
 		await create_timer(.26).timeout
+	press(node.hud.view)
+	await process_frame
+	await process_frame
 	press(node.hud.pages.atlas)
 	await create_timer(.68).timeout
 	await select_button(node, node.district_name(id))

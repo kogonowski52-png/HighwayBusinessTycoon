@@ -24,7 +24,7 @@ func setup(game: Node3D, source: CanvasLayer) -> void:
 	bubble = PanelContainer.new()
 	stage.add_child(bubble)
 	bubble.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bubble.add_theme_stylebox_override("panel", hud.sculpted(hud.PETROL, 35, 14))
+	bubble.add_theme_stylebox_override("panel", hud.style(hud.NAVY, hud.BLUE, 35, 14))
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bubble.add_child(row)
@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 		glow.modulate.a = 0.65 + 0.35 * (0.5 + 0.5 * sin(phase * TAU))
 
 func guidance(step: int, shop: Dictionary, over_panel: bool) -> String:
-	if not over_panel and hud.management_collapsed and (step in [0, 1, 4] or (step == 5 and not shop.ready)):
+	if not over_panel and hud.management_collapsed and (step in [0, 1] or (step == 5 and not shop.ready)):
 		return controller.t("guide_expand")
 	if step != 5 or shop.ready and not over_panel:
 		return controller.t("guide_%d" % step)
@@ -101,7 +101,7 @@ func control_for(step: int, shop: Dictionary = {}) -> Control:
 					return panel.tutorial_targets.get("first_business", panel.business.buttons.sites_all)
 				return panel.tutorial_targets.get("first_business")
 		return null
-	if hud.management_collapsed and step in [0, 1, 4]:
+	if hud.management_collapsed and step in [0, 1]:
 		return hud.management_toggle
 	match step:
 		0: return hud.serve if controller.selected == "fuel" else hud.pages.sites

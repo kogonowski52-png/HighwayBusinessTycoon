@@ -36,6 +36,9 @@ func run() -> void:
 		finish(false)
 		return
 	await create_timer(.55).timeout
+	press(north.hud.view)
+	await process_frame
+	await process_frame
 	press(north.hud.pages.atlas)
 	await create_timer(1.6).timeout
 	await select_button(north, "Desert Highway")
@@ -50,6 +53,9 @@ func run() -> void:
 	await create_timer(3.78).timeout
 	press(desert.hud.upgrade)
 	await create_timer(.72).timeout
+	press(desert.hud.view)
+	await process_frame
+	await process_frame
 	press(desert.hud.pages.atlas)
 	await create_timer(.56).timeout
 	await select_button(desert, desert.t("seasons_header"))

@@ -48,6 +48,9 @@ func show_page(name: String) -> void:
 
 func travel_out() -> bool:
 	await capture("01-stacja-polnoc.png")
+	click(game.hud.view)
+	await process_frame
+	await process_frame
 	click(game.hud.pages.atlas)
 	await settle()
 	expect(game.operations.page == "atlas", "HUD opens interactive atlas")

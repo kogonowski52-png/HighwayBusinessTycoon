@@ -168,6 +168,9 @@ func check_shop() -> void:
 	await tap(game.hud.wallet_links.shop_gems)
 	expect(premium.shop_tab == "shop_gems" and game.operations.page == "shop", "diamonds plus opens the gem section")
 	await tap(game.operations.back)
+	await tap(game.hud.identity)
+	await process_frame
+	await process_frame
 	await tap(game.hud.pages.shop_special)
 	expect(premium.shop_tab == "shop_special", "HUD promotions opens special offers")
 	await tap(game.operations.back)

@@ -67,7 +67,7 @@ func _process(_delta: float) -> void:
 	var lens: Camera3D = controller.camera
 	var selected: String = controller.selected
 	var order: Array = buttons.keys().filter(func(id: String) -> bool: return states.get(id) == "build")
-	if selected not in order:
+	if controller.overview and selected not in order:
 		order.append(selected)
 	for id: String in buttons:
 		if id not in order and (controller.overview or states.get(id) == "locked"):
@@ -103,7 +103,10 @@ func tap_world(point: Vector2) -> bool:
 				picked = id
 	if picked.is_empty():
 		return false
-	controller.manage_site(picked)
+	if picked == controller.selected and hud.management_collapsed:
+		controller.select_site(picked)
+	else:
+		controller.manage_site(picked)
 	return true
 
 func venue_bounds(id: String) -> AABB:
