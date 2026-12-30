@@ -23,10 +23,10 @@ class Outfit:
 
 ROLES = [
     Outfit("customer", "de9c74", "694632", "d8a259", "f2d9a4", "647b56", hair_style="bob"),
-    Outfit("driver", "b87956", "493d2f", "c66d47", "efd096", "36556a", "354d50"),
+    Outfit("driver", "b87956", "493d2f", "ff721e", "fff0ca", "ec5817", "008479"),
     Outfit("cashier", "b47857", "47332a", "6ea99a", "d2e0be", "4c6259", apron="346e64", hair_style="bun", accessory="earrings"),
     Outfit("mechanic", "d09975", "69442d", "446b74", "e6bb68", "344b54", "305260", reflective=True),
-    Outfit("attendant", "7f503b", "343034", "327c6d", "ead18c", "374f56", "dfac65", reflective=True),
+    Outfit("attendant", "7f503b", "343034", "008a81", "ffdc76", "18345a", "ef6c20", reflective=True),
     Outfit("wash_worker", "ddb194", "78543b", "739fa9", "e2cfab", "354f58", "e7bb7b", apron="3a7f82"),
     Outfit("server", "a16950", "4b362c", "f1e0ba", "8a5440", "526860", apron="b7644c", hair_style="curl"),
     Outfit("manager", "deab88", "716054", "746b83", "f2deb1", "465363"),
@@ -276,6 +276,14 @@ def actor(role):
         if part.bone == "head":
             part.vertices = [(x * 1.14, 1.58 + (y - 1.58) * 1.10, .021 + (z - .021) * 1.10)
                              for x, y, z in part.vertices]
+    if role.key in ("driver", "attendant", "customer", "mechanic", "wash_worker"):
+        # Keep the animated grip, stride and rig pivots fixed while enlarging facial features.
+        for part in model.parts:
+            if part.bone == "head":
+                part.vertices = [(x*1.48, 1.53 + (y-1.53)*1.32, z*1.39)
+                                 for x,y,z in part.vertices]
+            elif part.bone == "spine":
+                part.vertices = [(x*1.08,y,z*1.08) for x,y,z in part.vertices]
     bake_occlusion(model.mesh("Uniform", create_rig()), .22, .28)
 
 

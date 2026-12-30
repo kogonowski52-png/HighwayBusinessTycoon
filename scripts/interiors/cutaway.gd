@@ -106,7 +106,7 @@ func assemble(model: PackedScene) -> void:
 	var dome := WorldEnvironment.new()
 	dome.environment = Environment.new()
 	dome.environment.background_mode = Environment.BG_COLOR
-	dome.environment.background_color = Color("#325865")
+	dome.environment.background_color = Color("#12336c")
 	dome.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	dome.environment.ambient_light_color = Color("#e0eeea")
 	dome.environment.ambient_light_energy = .57
@@ -114,16 +114,23 @@ func assemble(model: PackedScene) -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-52, -22, 0)
 	sun.light_color = Color("#fff2d0")
-	sun.light_energy = 1.12
+	sun.light_energy = .95
 	sun.shadow_enabled = true
 	room.add_child(sun)
-	var ground := Kit.box(room, Vector3(0,-.27,0), Vector3(34,.16,34), Color("#3d6670"))
+	if not game.economy.low_power:
+		var lamp := OmniLight3D.new()
+		lamp.position = Vector3(0, 2.45, .68)
+		lamp.omni_range = 5.3
+		lamp.light_color = Color("98ebff") if apartment == "wash" else Color("ffcc83")
+		lamp.light_energy = .82
+		room.add_child(lamp)
+	var ground := Kit.box(room, Vector3(0,-.27,0), Vector3(34,.16,34), Color("#183b73"))
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 12.0
+	camera.size = 11.6
 	room.add_child(camera)
-	camera.position = Vector3(14, 16, 19)
+	camera.position = Vector3(11, 14, 19)
 	camera.look_at(Vector3(0,.7,0))
 	camera.current = true
 	roof = room.find_child("Roof", true, false)
@@ -144,9 +151,9 @@ func assemble(model: PackedScene) -> void:
 		brush = Node3D.new()
 		room.add_child(brush)
 		brush.position = Vector3(0,2.14,.50)
-		Kit.cylinder(brush, Vector3.ZERO, .48, .48, 4.55, Color("#e2a45b"), 16).rotation.z = PI * .5
+		Kit.cylinder(brush, Vector3.ZERO, .48, .48, 4.55, Color("#0486cb"), 16).rotation.z = PI * .5
 		for i in 9:
-			Kit.cylinder(brush, Vector3(-2.0 + i * .5,0,0), .52,.52,.118, Color("#ecce76"), 15).rotation.z = PI * .5
+			Kit.cylinder(brush, Vector3(-2.0 + i * .5,0,0), .52,.52,.118, Color("#bbf6ff"), 15).rotation.z = PI * .5
 	if apartment == "dealership":
 		for i in 3:
 			var car := Unit.instantiate()

@@ -24,7 +24,7 @@ func build(mode: String) -> void:
 	var environment := WorldEnvironment.new()
 	environment.environment = Environment.new()
 	environment.environment.background_mode = Environment.BG_COLOR
-	environment.environment.background_color = Color("#315b60")
+	environment.environment.background_color = Color("#173872")
 	environment.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.environment.ambient_light_color = Color("#d1e3df")
 	environment.environment.ambient_light_energy = .56
@@ -35,22 +35,22 @@ func build(mode: String) -> void:
 	light.light_energy = 1.03
 	light.shadow_enabled = true
 	room.add_child(light)
-	Kit.box(room, Vector3(0,-.17,0), Vector3(22,.24,22), Color("#4e7776"))
+	Kit.box(room, Vector3(0,-.17,0), Vector3(22,.24,22), Color("#455376"))
 	camera = Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 2.6 if mode == "wash" else 5.45
 	room.add_child(camera)
-	camera.position = Vector3(0,7.0,0.0) if mode == "wash" else Vector3(4.8,4.9,6.2)
+	camera.position = Vector3(0,7.0,0.0) if mode == "wash" else Vector3(4.7,3.8,6.3)
 	camera.look_at(Vector3(0,.33,0), Vector3.RIGHT if mode == "wash" else Vector3.UP)
 	camera.current = true
 	for side in [-1.0, 1.0]:
 		Kit.box(room, Vector3(side * 1.81, .012, 0), Vector3(.065,.025,9.6), Color("#ecd59c"))
 		for i in 6:
-			var stripe := Kit.box(room, Vector3(side * 2.10,.009,-3.1+i*1.21),Vector3(.36,.021,.075),Color("#d5b36e"))
+			var stripe := Kit.box(room, Vector3(side * 2.10,.009,-3.1+i*1.21),Vector3(.36,.021,.075),Color("#ffb135"))
 			stripe.rotation.y = .38
 	var unit := Car.instantiate()
 	room.add_child(unit)
-	unit.build("kestrel" if mode == "wash" else "atlas" if mode == "cargo" else "orion", 0)
+	unit.build("kestrel" if mode == "wash" else "atlas" if mode == "cargo" else "sprint", 0)
 	if mode == "wash":
 		mud = ShaderMaterial.new()
 		mud.shader = GRIME

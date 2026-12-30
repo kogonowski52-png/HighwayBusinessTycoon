@@ -226,6 +226,8 @@ def wheels_for(car):
 def create_car_model(car):
     # Visual height only. Wheelbase, road clearance and visit dimensions use the catalog record.
     rise = .21 if car.kind in ("city", "van", "tractor", "trailer") else .13
+    if car.key == "sprint":
+        rise += .16
     car = replace(car, roof=car.roof + rise)
     base = Model()
     brake, left, right, head = Model(), Model(), Model(), Model()
@@ -375,6 +377,19 @@ def create_car_model(car):
         head.box((0, lights_y + .021, front_z + .030), (w * 1.36, .037, .053),
                  "d2fff1", .012, "Ceramic")
         brake.box((0, tail_y + .008, back_z - .015), (w * 1.33, .028, .027), TAIL, .007)
+    if car.key == "sprint":
+        for side in (-1,1):
+            head.orb((side*.42, .555, z-.036), (.127,.134,.072), "fff7ce", 14, 9, "Light")
+            base.pipe([(side*.62,.38,-.45),(side*.69,.42,0),(side*.62,.38,.50)],
+                      .023, "ffde67", "Metal", 7)
+    if car.key in ("cargo", "atlas"):
+        for side in (-1, 1):
+            for j in range(3):
+                base.box((side*w*.58, car.roof+.04, car.cabin_front-.34-j*.22),
+                         (.16,.075,.105), "ffbf42", .03, "Light")
+            if car.key == "cargo":
+                for y in (1.21,1.39):
+                    base.box((side*w, y, -1.33), (.024,.093,4.14), "ff7114", .007)
     vehicle_finish(base, car)
     if any(entry.key == car.key for entry in FRONTIER):
         frontier_trim(base, car)

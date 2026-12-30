@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Preview = preload("res://scripts/ui/expedition_preview.gd")
 const Catalog = preload("res://data/logistics/fleet.gd")
 const Orders = preload("res://data/logistics/contracts.gd")
 const DEPOT = preload("res://assets/ui/business/metro_logistics.png")
@@ -138,7 +139,10 @@ func show_truck(manager: RefCounted, id: String) -> void:
 	var info: Dictionary = manager.specifications(id)
 	var estate: HbtEconomy = game.economy
 	var card: VBoxContainer = panel.box(unit_name(id), t("fleet_level") % [data.level, data.condition])
-	add_bar(card, int(data.condition), 100, Color("#4a9f91"))
+	if id == own_trucks().front() and not estate.low_power:
+		var model: String = Catalog.TYPES[data.kind].model
+		Preview.detail(card, "trucks", model)
+	add_bar(card, int(data.condition), 100, Color("#16aa54"))
 	hud.caption(card, 22, hud.FADE).text = t("fleet_loading") % [info.capacity, roundi(info.speed * 100.0), price(info.running)]
 	if manager.busy(id):
 		hud.caption(card, 24, hud.MINT, hud.BOLD).text = t("fleet_traveling")
