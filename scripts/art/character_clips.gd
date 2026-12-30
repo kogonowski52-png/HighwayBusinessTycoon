@@ -105,7 +105,7 @@ static func pose(clip: String, phase: float) -> Dictionary:
 			angles["knee_l"] = Vector3(11, 0, 0)
 			angles["leg_r"] = Vector3(4, 0, -3)
 			angles["head"] = Vector3(14, -5, -3.2 * wave)
-			angles["arm_l"] = Vector3(-37 - 3.4 * wave, -10, 5)
+			angles["arm_l"] = Vector3(-43 - 8.4 * wave, -10 + 3 * opposite, 5)
 			angles["elbow_l"] = Vector3(-47 + 4.5 * wave, 4, 2)
 			angles["hand_l"] = Vector3(15 + 4.0 * opposite, -2, 0)
 			angles["arm_r"] = Vector3(-7, 0, -13)

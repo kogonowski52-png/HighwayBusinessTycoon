@@ -166,7 +166,7 @@ func suspension(distance: float, turning: int, delta: float) -> void:
 		return
 	var speed := distance / maxf(delta, 0.001)
 	var ease := 1.0 - exp(-delta * 9.0)
-	var nose := clampf((eased_speed - speed) * 0.010, -0.047, 0.047)
+	var nose := clampf((eased_speed - speed) * 0.017, -0.048, 0.074)
 	eased_speed = lerpf(eased_speed, speed, ease)
 	chassis_art.rotation.x = lerpf(chassis_art.rotation.x, nose, ease)
 	chassis_art.rotation.z = lerpf(chassis_art.rotation.z, turning * minf(absf(speed) * 0.0045, 0.035), ease)

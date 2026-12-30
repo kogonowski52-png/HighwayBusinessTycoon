@@ -38,7 +38,7 @@ class Vehicle:
 
 
 CATALOG = (
-    Vehicle("sprint", "Sprint", "city", 3.10, .69, .69, 1.14, .298, 1.83, .81, -1.11, "ecae58", "d0846c", "round"),
+    Vehicle("sprint", "Sprint", "city", 3.10, .69, .69, 1.14, .298, 1.83, .81, -1.11, "ffbf06", "d0846c", "round"),
     Vehicle("loop", "Loop", "city", 2.78, .65, .74, 1.35, .284, 1.71, .81, -1.03, "64b6a9", "eccf85", "visor"),
     Vehicle("meridian", "Meridian", "sedan", 3.77, .76, .70, 1.16, .312, 2.25, .87, -1.04, "438e9b", "7f7fad", "blade"),
     Vehicle("crest", "Crest", "sedan", 3.61, .77, .68, 1.10, .316, 2.13, .91, -1.21, "987d9e", "d09e57", "fastback"),

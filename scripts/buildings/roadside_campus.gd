@@ -84,6 +84,7 @@ func _ready() -> void:
 	var heavy := Art.place(self, "architecture", "truck_canopy", TRUCK_AT)
 	Art.sign(heavy, Vector3(0, 5.15, 5.557), "NORTHPOINT FREIGHT", 0.41, CREAM)
 	build_extensions()
+	roof_signs()
 	for id in ["fuel", "truck"]:
 		var islands: Array[Node3D] = []
 		var first := int(id == "fuel")
@@ -238,3 +239,30 @@ func focus(id: String) -> Vector3:
 func hose_anchor(visit: HbtVisit) -> Vector3:
 	var island: Node3D = extra_islands[visit.service][visit.bay - int(visit.service == "fuel")]
 	return island.to_global(Station.HOSE_SOCKET if visit.service == "fuel" else Vector3(.60, 1.09, .145))
+
+func roof_signs() -> void:
+	var cup := KITCHEN_AT + Vector3(-.2, 4.36, .51)
+	Kit.cylinder(self, cup, .71, .98, 1.91, Color("fe541c"), 28)
+	Kit.cylinder(self, cup + Vector3.UP, 1.08, 1.06, .23, CREAM, 28)
+	Kit.cylinder(self, cup + Vector3.UP * 1.2, .92, .87, .21, CREAM, 28)
+	Kit.cylinder(self, cup - Vector3.UP * .75, .77, .8, .15, CREAM, 28)
+	var wheel := WORKSHOP_AT + Vector3(0, 3.85, 2.22)
+	Kit.cylinder(self, wheel, .99, .99, .48, Color("1e2941"), 24).rotation.x = PI/2
+	Kit.cylinder(self, wheel, .68, .68, .52, Color("ffeabe"), 24).rotation.x = PI/2
+	for i in 5:
+		var a := i * TAU / 5
+		Kit.cylinder(self, wheel + Vector3(.39*cos(a), .39*sin(a), .28), .17, .17, .08,
+			Color("244568")).rotation.x = PI/2
+	for i in 3:
+		var bubble := SphereMesh.new()
+		bubble.radius = .49 - i*.094
+		bubble.height = bubble.radius * 2
+		bubble.radial_segments = 12
+		bubble.rings = 6
+		Kit.mesh(self, bubble, WASH_AT + Vector3(-.9+i*.83, 3.6 + sin(i*2)*.34, 2.22), Color("7feaff"))
+	for i in 4:
+		var deck := MOTEL_AT + Vector3(-3.52 + i * 1.85, 2.32, 2.44)
+		Kit.box(self, deck, Vector3(1.72,.16,.85), CREAM)
+		Kit.box(self, deck + Vector3(0,.52,.36), Vector3(1.72,.1,.11), Color("fa6633"))
+		for dx in [-.79, 0, .79]:
+			Kit.box(self, deck + Vector3(dx,.26,.36), Vector3(.07,.52,.07), CREAM)

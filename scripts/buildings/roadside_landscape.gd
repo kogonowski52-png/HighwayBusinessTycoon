@@ -25,8 +25,8 @@ var oil_marks: ShaderMaterial
 func _ready() -> void:
 	rng.seed = 174126
 	breeze.shader = WIND
-	var plain := ground(Vector3(0, -0.35, -2), Vector3(162, 0.61, 132),
-		Color("#6d8855"), Color("#a8ab73"), 0.26)
+	var plain := ground(Vector3(0, -0.35, -2), Vector3(544, 0.61, 580),
+		Color("#459539"), Color("#a6ca43"), 0.26)
 	terrain_finish = plain.material_override
 	pavement()
 	extension_paving()
@@ -35,6 +35,7 @@ func _ready() -> void:
 	forecourt_wear()
 	scenic_edge()
 	landscape_belt()
+	treeline()
 	planting()
 	extension_landscaping()
 	for tint in stamps:
@@ -57,11 +58,11 @@ func pavement() -> void:
 	ground(Vector3(0, -0.016, 10.50), Vector3(127.0, 0.036, 7.34), blacktop, worn, 0.29, 0.65, Vector2.ZERO, true, 0.87, 0.16)
 	ground(Vector3(-0.4, -0.041, -1.70), Vector3(21.27, 0.075, 14.08), concrete, paving, 0.12, 0.87)
 	var plaza := ground(Vector3(0.08, -0.01, 2.21), Vector3(17.58, 0.029, 6.67),
-		Color("#899992"), Color("#b2a486"), 0.24, 0.53, Vector2.ZERO, false, 0.82)
+		Color("#68718a"), Color("#9e9a98"), 0.24, 0.53, Vector2.ZERO, false, 0.82)
 	forecourt_finishes.append(plaza.material_override as ShaderMaterial)
 	for x in [-8.96, 7.37]:
 		var approach := ground(Vector3(x, -0.010, 5.73), Vector3(4.10, 0.036, 2.51),
-			Color("#899992"), Color("#b2a486"), 0.24, 0.53, Vector2.ZERO, false, 0.82)
+			Color("#68718a"), Color("#9e9a98"), 0.24, 0.53, Vector2.ZERO, false, 0.82)
 		forecourt_finishes.append(approach.material_override as ShaderMaterial)
 	ground(Vector3(-6.12, -0.004, -1.15), Vector3(7.96, 0.047, 1.36),
 		Color("#bdab92"), Color("#cfba98"), 0.081, 0.43, Vector2(0.62, 0.41))
@@ -210,7 +211,7 @@ func forecourt_wear() -> void:
 func set_forecourt_tier(tier: int) -> void:
 	var finish := clampf((tier - 1) / 4.0, 0.0, 1.0)
 	for pavement_finish in forecourt_finishes:
-		pavement_finish.set_shader_parameter("wear_level", lerpf(0.82, 0.14, finish))
+		pavement_finish.set_shader_parameter("wear_level", lerpf(0.32, 0.12, finish))
 	oil_marks.set_shader_parameter("opacity", lerpf(0.25, 0.075, finish))
 
 func scenic_edge() -> void:
@@ -402,3 +403,41 @@ func transform_at(at: Vector3, yaw: float, scale: float) -> Transform3D:
 
 func batch(mesh: Mesh, transforms: Array[Transform3D], surface: Material = null, shadows := true) -> void:
 	Batch.instances(self, mesh, transforms, surface, GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+
+# Three overlapping crowns share one mesh per colour, culled in scenery cells.
+func treeline() -> void:
+	var crowns: Array[Transform3D] = []
+	var shore: Array[Transform3D] = []
+	var woods := RandomNumberGenerator.new()
+	woods.seed = 1817
+	for i in 560:
+		var x := woods.randf_range(-74, 74)
+		var z := woods.randf_range(17, 57) if i % 2 else woods.randf_range(-62, -23)
+		if absf(x - POND_AT.x) < 12.8 and absf(z - POND_AT.z) < 5.3:
+			continue
+		if z > 0 and z < 22 and absf(x+4) < 5:
+			continue
+		var h := woods.randf_range(.66, 1.53)
+		crowns.append(transform_at(Vector3(x, -.1, z), woods.randf_range(0, TAU), h))
+	for i in 54:
+		var a := i * TAU / 54
+		var at := POND_AT + Vector3(12.1 * cos(a), 0, 4.49 * sin(a))
+		shore.append(transform_at(at, a, woods.randf_range(.4, .94)))
+	for i in 3:
+		var layer: Array[Transform3D] = []
+		var cone := CylinderMesh.new()
+		cone.radial_segments = 8
+		cone.rings = 0
+		cone.bottom_radius = 1.48 - i * .29
+		cone.top_radius = .038
+		cone.height = 2.45
+		for tree in crowns:
+			layer.append(tree.translated_local(Vector3.UP * (1.43 + i * .82)))
+		batch(cone, layer, Kit.material([Color("12604a"),Color("18814d"),Color("46a83f")][i]), false)
+	batch(Art.extract_mesh("landscape", "stone"), shore, null, false)
+	var hedges: Array[Transform3D] = []
+	for x in [-5.9, -4.7, -3.5, 2.8, 4.0, 5.2]:
+		hedges.append(transform_at(Vector3(x, .05, 5.93), 0, .56))
+	for x in [-9.7, -9.1, -8.5, -4.2, -3.6]:
+		hedges.append(transform_at(Vector3(x, .07, -1.92), 0, .47))
+	batch(Art.extract_mesh("landscape", "hedge"), hedges, tree_finish(), false)

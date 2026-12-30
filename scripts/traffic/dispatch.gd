@@ -58,6 +58,8 @@ func waiting_point(lane: String, index: int) -> Vector3:
 func seed_station() -> void:
 	var client := demand.customer(economy, "local")
 	client.budget = economy.price("fuel").times(2)
+	if economy.district == "north":
+		client.paint = 0
 	var visit := make_visit(client, "fuel")
 	visit.location = routes.position_of("fuel", 0)
 	visit.yaw = routes.stopping_yaw("fuel")

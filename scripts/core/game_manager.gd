@@ -160,7 +160,10 @@ func _ready() -> void:
 	add_child(crew)
 	add_child(driver)
 	driver.position = routes.worker_at("fuel", 0)
-	driver.rotation.y = -1.2 if economy.district != "north" else -2.56
+	driver.rotation.y = -1.2
+	if economy.district == "north":
+		driver.position = Vector3(2.94, 0, 1.75)
+		driver.rotation.y = -.42
 	add_child(hud)
 	add_child(operations)
 	operations.setup(self, hud)
@@ -289,7 +292,7 @@ func frame_camera() -> void:
 			not mounted or not motion_enabled())
 		return
 	if overview:
-		camera_rig.frame(Vector3(-1, 0, -6.5), Vector3(7, 42, 32), maxf(43.0, aspect * 53.0), not mounted or not motion_enabled())
+		camera_rig.frame(Vector3(-1, 0, -6.5), Vector3(7, 42, 32), maxf(46.0, aspect * 53.0), not mounted or not motion_enabled())
 	else:
 		var subject: Vector3 = campus.focus(selected) + Vector3(-0.54, 0.62, -0.88)
 		if selected == "fuel":
@@ -407,6 +410,10 @@ func update_scene(delta: float) -> void:
 	var primary_ready := primary != null and primary.phase == Phase.READY
 	var primary_manual := primary != null and primary.phase == Phase.WORKING and primary.worker == -1
 	driver.represent_service(primary_ready and economy.crew.fuel.is_empty(), primary_manual, delta)
+	if economy.district == "north" and driver.visible:
+		var speed := 1.0 - exp(-12 * delta) if motion_enabled() else 1.0
+		driver.rotation.y = lerp_angle(driver.rotation.y, -1.18 if primary_manual else -.42, speed)
+		driver.position = driver.position.lerp(Vector3(2.68, 0, 2.1) if primary_manual else Vector3(2.94, 0, 1.75), speed)
 	var filling := traffic.dispatch.first_at("fuel", Phase.WORKING)
 	if filling == null and economy.district == "north":
 		filling = traffic.dispatch.first_at("truck", Phase.WORKING)

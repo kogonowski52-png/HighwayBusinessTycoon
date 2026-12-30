@@ -161,7 +161,14 @@ func set_look(look: Look) -> void:
 		environment.ambient_light_energy *= .79
 		sun.light_energy *= .90
 	environment.adjustment_contrast = 1.055 if daylight else 1.02
-	environment.adjustment_saturation = 1.10 if daylight else 1.03
+	environment.adjustment_saturation = 1.24 if daylight else 1.14
+	if district == "north":
+		if look == Look.DAY:
+			sun.rotation_degrees = Vector3(-47, 19, 0)
+			environment.ambient_light_energy *= 1.19
+		elif look == Look.NIGHT:
+			environment.ambient_light_energy = .35
+			sun.light_energy = .29
 	if condition in ["cloud", "rain", "snow"]:
 		sun.light_energy *= .78 if condition == "snow" else .61
 		sun.light_color = sun.light_color.lerp(Color("#cadbeb"), .43)
