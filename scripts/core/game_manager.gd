@@ -498,7 +498,7 @@ func _notification(what: int) -> void:
 			if practice_open():
 				practice_screen.dismiss()
 			elif operations.modal_open():
-				operations.hide_page()
+				operations.navigate_back()
 			elif hud.tray.visible:
 				hud.tray.hide()
 			elif overview:

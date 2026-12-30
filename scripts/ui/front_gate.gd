@@ -63,7 +63,7 @@ func _ready() -> void:
 
 func build_layout() -> void:
 	var colors := Gradient.new()
-	colors.colors = PackedColorArray([Color("#102a31"), Color("#31555b"), Color("#153139")])
+	colors.colors = PackedColorArray([Color("#09163e"), Color("#0858bf"), Color("#081838")])
 	colors.offsets = PackedFloat32Array([0.0, 0.47, 1.0])
 	var sky := GradientTexture2D.new()
 	sky.gradient = colors
@@ -89,7 +89,7 @@ func build_layout() -> void:
 	logo.modulate.a = 0.0
 	logo.create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).tween_property(logo, "modulate:a", 1.0, .37)
 	var picture_shell := PanelContainer.new()
-	picture_shell.add_theme_stylebox_override("panel", skin(Paper, 11))
+	picture_shell.add_theme_stylebox_override("panel", fill(Color("fff3d8"), Color("164488")))
 	picture_shell.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(picture_shell)
 	var picture := TextureRect.new()
@@ -105,7 +105,7 @@ func build_layout() -> void:
 	stamp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stamp.add_theme_font_override("font", FontHeavy)
 	stamp.add_theme_font_size_override("font_size", 28)
-	stamp.add_theme_color_override("font_color", Color("#edc596"))
+	stamp.add_theme_color_override("font_color", Color("#ffce62"))
 	loading = VBoxContainer.new()
 	loading.custom_minimum_size.y = 123
 	loading.add_theme_constant_override("separation", 9)
@@ -125,7 +125,8 @@ func build_layout() -> void:
 	load_bar.add_theme_stylebox_override("background", fill(Color("#192f36"), Color("#6f9286")))
 	load_bar.add_theme_stylebox_override("fill", fill(Color("#efc074"), Color("#936641")))
 	loading.hide()
-	play = button(Jade, 126, true)
+	play = button(Jade, 135, true)
+	play.add_theme_stylebox_override("normal", fill(Color("10ad29"), Color("9af271")))
 	column.add_child(play)
 	play.pressed.connect(begin_loading)
 	language = button(Paper, 89, false)

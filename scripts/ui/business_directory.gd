@@ -41,6 +41,7 @@ func draw() -> void:
 		tab.add_theme_stylebox_override("pressed", hud.sculpted(hud.ACTION, 34, 8))
 		tab.add_theme_color_override("font_color", hud.CREAM if key == filter else hud.INK)
 		tab.add_theme_color_override("font_pressed_color", hud.CREAM)
+		hud.enamel(tab, hud.BLUE if key == filter else hud.PANEL, hud.CREAM if key == filter else hud.NAVY, 28)
 	var groups := {"sites_available": [], "sites_built": [], "sites_locked": []}
 	var economy: HbtEconomy = game.economy
 	for id: String in economy.facilities:
@@ -55,6 +56,14 @@ func draw() -> void:
 	if panel.rows.get_child_count() == 0:
 		panel.box(game.t("sites_empty"))
 
+func illustration(economy: HbtEconomy, id: String, tier: int) -> Texture2D:
+	if economy.district == "north" and id == "fuel":
+		var index := clampi(tier, 1, 5)
+		if tier >= economy.facilities.fuel.capacity_levels[1]:
+			index = 6
+		return load("res://assets/ui/business/wing_%d.png" % index) as Texture2D
+	return load("res://assets/ui/business/%s_%s.png" % [economy.district, id]) as Texture2D
+
 func card(id: String, tier: int, quote: Dictionary) -> void:
 	var economy: HbtEconomy = game.economy
 	var service: HbtService = economy.facilities[id]
@@ -63,19 +72,19 @@ func card(id: String, tier: int, quote: Dictionary) -> void:
 	shell.name = "Business_" + id
 	shell.custom_minimum_size.y = 178
 	panel.rows.add_child(shell)
-	var tint := Color("#e7efd9") if ready else Color("#f7ecd7") if tier == 0 else Color("#f9f2e1")
-	shell.add_theme_stylebox_override("panel", hud.style(tint, Color("#8cb89a") if ready else hud.RIM, 20, 10))
+	var tint := Color("#c1ebff") if ready else Color("#f7ecd7") if tier == 0 else Color("#f9f2e1")
+	shell.add_theme_stylebox_override("panel", hud.style(tint, Color("#8cb89a") if ready else hud.RIM, 32, 13))
 	var row := HBoxContainer.new()
 	shell.add_child(row)
 	row.add_theme_constant_override("separation", 12)
-	var image: Texture2D = load("res://assets/ui/business/%s_%s.png" % [economy.district, id]) as Texture2D
-	hud.icon(row, image, 137)
+	var image := illustration(economy, id, tier)
+	hud.icon(row, image, 176)
 	var details := VBoxContainer.new()
 	row.add_child(details)
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	details.alignment = BoxContainer.ALIGNMENT_CENTER
 	details.add_theme_constant_override("separation", 2)
-	line(details, game.site_name(id), 29, hud.INK, hud.HEAVY)
+	line(details, game.site_name(id), 33, hud.INK, hud.HEAVY)
 	var cost: HbtAmount = quote.cost
 	var level_text: String = game.t("site_card_level") % [tier, economy.CONFIG.max_level]
 	if not ready:
@@ -97,6 +106,7 @@ func card(id: String, tier: int, quote: Dictionary) -> void:
 	var callback: Callable = game.build_site.bind(id) if ready else game.manage_site.bind(id)
 	var button: Button = hud.action(actions, 0, 96, ready)
 	button.text = label
+	hud.enamel(button, hud.GREEN if ready else hud.BLUE)
 	button.tooltip_text = game.site_name(id)
 	button.pressed.connect(callback)
 	if id == "market":

@@ -73,22 +73,23 @@ func setup(game: Node3D, hud: CanvasLayer) -> void:
 	panel.offset_right = -42
 	panel.offset_top = 218
 	panel.offset_bottom = -140
-	panel.add_theme_stylebox_override("panel", hud.sculpted(hud.IVORY, 47, 28))
+	panel.add_theme_stylebox_override("panel", hud.style(hud.PANEL, hud.NAVY, 55, 25))
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 14)
 	panel.add_child(stack)
 	var ribbon := PanelContainer.new()
 	stack.add_child(ribbon)
-	ribbon.add_theme_stylebox_override("panel", hud.sculpted(hud.PETROL, 45, 14))
+	ribbon.add_theme_stylebox_override("panel", hud.style(hud.BLUE, hud.NAVY, 54, 13))
 	var top := HBoxContainer.new()
 	ribbon.add_child(top)
 	top.add_theme_constant_override("separation", 9)
 	page_icon = hud.icon(top, hud.UPGRADE_ART, 76)
-	header = hud.caption(top, 37, hud.CREAM, hud.HEAVY)
+	header = hud.caption(top, 45, hud.CREAM, hud.HEAVY)
+	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	back = hud.action(top, 145, 90, false)
-	back.pressed.connect(hide_page)
+	back.pressed.connect(navigate_back)
 	business.setup(self, stack)
 	premium.setup_navigation(stack)
 	scroll = TouchScroll.new()
@@ -162,15 +163,15 @@ func apply_layout() -> void:
 	var short_sheet := page == "upgrades"
 	var boost_sheet := page in ["boost", "reward_offer"]
 	var wide := size.x / maxf(1.0, size.y) > 0.85
-	var upper := (0.24 if wide else 0.41) if boost_sheet else 0.38 if compact else 0.36 if short_sheet else 0.23 if not wide else 0.15
+	var upper := (0.24 if wide else 0.41) if boost_sheet else 0.38 if compact else 0.19 if short_sheet else 0.17 if not wide else 0.15
 	if page == "team" and controller.economy.crew[controller.selected].is_empty():
-		upper = 0.43 if wide else 0.57
+		upper = 0.43 if wide else 0.44
 	panel.set_anchor(SIDE_TOP, upper)
 	panel.set_anchor(SIDE_BOTTOM, 0.84 if boost_sheet else 0.76 if compact else 1.0)
 	panel.offset_left = margin + safe.x
 	panel.offset_right = -margin - safe.z
 	panel.offset_top = safe.y
-	panel.offset_bottom = -safe.w - (0.0 if compact else 176.0)
+	panel.offset_bottom = -safe.w - (0.0 if compact else 76.0)
 	shade.color = Color("#14282e60") if short_sheet else Color("#14282e82")
 
 func absorb_clicks(node: Node) -> void:
@@ -178,6 +179,12 @@ func absorb_clicks(node: Node) -> void:
 		node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for child in node.get_children():
 		absorb_clicks(child)
+
+func navigate_back() -> void:
+	if page == "manager_detail":
+		extra.collection_back()
+	else:
+		hide_page()
 
 func hide_page() -> void:
 	if not modal_open():
@@ -270,6 +277,11 @@ func refresh() -> void:
 	header.text = controller.t(page + "_header")
 	page_icon.texture = theme_source.NAV.get(page, theme_source.CASH if page == "offline" else theme_source.UPGRADE_ART)
 	back.text = controller.t("close")
+	if page == "manager_detail":
+		back.text = "←"
+		back.tooltip_text = controller.t("back_collection")
+	else:
+		back.tooltip_text = back.text
 	for node in rows.get_children():
 		rows.remove_child(node)
 		node.queue_free()
@@ -317,7 +329,7 @@ func mission_bar(parent: Control, have: float, goal: float) -> void:
 
 func box(title: String, detail := "") -> VBoxContainer:
 	var surface := PanelContainer.new()
-	surface.add_theme_stylebox_override("panel", theme_source.sculpted(theme_source.CREAM_BUTTON, 41, 20))
+	surface.add_theme_stylebox_override("panel", theme_source.style(Color("#fff0d9"), Color("#dfc8a9"), 33, 19))
 	rows.add_child(surface)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation", 12)
@@ -334,9 +346,55 @@ func box(title: String, detail := "") -> VBoxContainer:
 func button(parent: Control, label: String, operation: Callable, disabled := false, primary := false) -> Button:
 	var action: Button = theme_source.action(parent, 0, 92, primary)
 	action.text = label
+	if primary:
+		theme_source.enamel(action, theme_source.GREEN)
+	else:
+		theme_source.enamel(action, Color("fff3dc"), theme_source.NAVY, 28, 12)
 	action.disabled = disabled
 	action.pressed.connect(operation)
 	return action
+
+func crew_tabs() -> void:
+	var line := HBoxContainer.new()
+	rows.add_child(line)
+	for id in ["team", "managers"]:
+		var tab := button(line, controller.t("nav_" + id), show_page.bind(id))
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if page == id:
+			theme_source.enamel(tab, theme_source.BLUE)
+
+func upgrade_pair(card: VBoxContainer, store: HbtEconomy, site: String, tier: int) -> void:
+	var estimate := store.quote_upgrade(site, controller.quantity)
+	var target: int = tier + estimate.count
+	var preview := PanelContainer.new()
+	card.add_child(preview)
+	preview.add_theme_stylebox_override("panel", theme_source.style(Color("c8edff"), Color("73b9ed"), 35, 10))
+	var pair := HBoxContainer.new()
+	preview.add_child(pair)
+	var next_capacity := store.capacity(site)
+	for threshold in store.facilities[site].capacity_levels:
+		next_capacity += int(tier < threshold and threshold <= target)
+	for index in 2:
+		var value := tier if index == 0 else target
+		if index:
+			var arrow: Label = theme_source.caption(pair, 58, Color("e97713"), theme_source.HEAVY)
+			arrow.text = "➜"
+		var side := VBoxContainer.new()
+		pair.add_child(side)
+		side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var art: Texture2D = business.illustration(store, site, value)
+		var photo: TextureRect = theme_source.icon(side, art, 178)
+		photo.custom_minimum_size.x = 0
+		var title: Label = theme_source.caption(side, 26, theme_source.NAVY, theme_source.HEAVY)
+		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title.text = controller.t("level") % [value, store.CONFIG.max_level]
+	var caption: Label = theme_source.caption(card, 29, theme_source.MINT, theme_source.HEAVY)
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if next_capacity > store.capacity(site):
+		caption.text = controller.t("venue_capacity") % store.capacity(site) + "  →  " + str(next_capacity)
+	else:
+		caption.text = controller.money(store.price(site, tier)) + "  →  " + controller.money(store.price(site, target))
 
 func show_upgrades() -> void:
 	var store: HbtEconomy = controller.economy
@@ -352,7 +410,8 @@ func show_upgrades() -> void:
 		business.requirements(conditions, store.facilities[site], quote)
 	else:
 		card = box(controller.site_name(site), controller.t("level") % [tier, store.CONFIG.max_level])
-	if tier > 0:
+	if tier > 0 and tier < store.CONFIG.max_level:
+		upgrade_pair(card, store, site, tier)
 		var options := HBoxContainer.new()
 		card.add_child(options)
 		options.add_theme_constant_override("separation", 7)
@@ -360,8 +419,17 @@ func show_upgrades() -> void:
 			var toggle := button(options, "MAX" if choice == 0 else "+%d" % choice,
 				controller.select_quantity.bind(choice), tier >= store.CONFIG.max_level, choice == controller.quantity)
 			toggle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if choice == controller.quantity:
+				theme_source.enamel(toggle, theme_source.BLUE)
 			upgrade_counts[choice] = toggle
-	var purchase: Button = button(card, controller.hud.upgrade.text, controller.invest, controller.hud.upgrade.disabled, true)
+	if tier < store.CONFIG.max_level:
+		var purchase := button(card, controller.hud.upgrade.text, controller.invest, controller.hud.upgrade.disabled, true)
+		tutorial_targets["upgrade_buy"] = purchase
+		if site == "market" and tier == 0:
+			tutorial_targets["first_business"] = purchase
+		theme_source.button_art(purchase, theme_source.CASH, 69)
+	else:
+		box(controller.t("max"))
 	if not Cutaway.for_site(store, site).is_empty():
 		button(card, controller.t("interior_action"), show_page.bind("interior"))
 	var challenge := Practice.mode(store, site)
@@ -372,12 +440,8 @@ func show_upgrades() -> void:
 		var record: Dictionary = store.practice_state.get(challenge, {})
 		if not record.is_empty():
 			logistics.offer(card, "practice_bonus", {"target": challenge, "stamp": int(record.ready)})
-	tutorial_targets["upgrade_buy"] = purchase
-	if site == "market" and tier == 0:
-		tutorial_targets["first_business"] = purchase
-	theme_source.button_art(purchase, theme_source.UPGRADE_ART, 56)
 	var ad_choice := {"site": site}
-	if controller.ads.available() and controller.ads.playable("upgrade", ad_choice):
+	if tier < store.CONFIG.max_level and controller.ads.available() and controller.ads.playable("upgrade", ad_choice):
 		var reward: Button = button(card, controller.t("offer_upgrade"), premium.select_offer.bind("upgrade", ad_choice))
 		theme_source.button_art(reward, theme_source.REWARD_VIDEO, 47)
 	if controller.ads.available() and controller.ads.playable("cash") and store.tutorial_step == store.TUTORIAL_DONE:
@@ -408,8 +472,7 @@ func show_upgrades() -> void:
 	for index in range(thresholds.size()):
 		var stage_number: int = thresholds[index]
 		var achieved := tier >= stage_number
-		var icon_set: Array = theme_source.STAGE_ART
-		var picture: Texture2D = icon_set[index] if site == "fuel" and store.district == "north" else theme_source.NAV.sites
+		var picture: Texture2D = business.illustration(store, site, index + 1) if site == "fuel" and store.district == "north" else theme_source.NAV.sites
 		var tile := PanelContainer.new()
 		tile.add_theme_stylebox_override("panel", theme_source.style(Color("#e8efd9") if achieved else Color("#f6ecda"), theme_source.RIM, 19, 12))
 		rows.add_child(tile)
@@ -434,6 +497,7 @@ func show_upgrades() -> void:
 		requirement.text = controller.t("look_built") if achieved else controller.t("look_requires") % stage_number
 
 func show_team() -> void:
+	crew_tabs()
 	var store: HbtEconomy = controller.economy
 	var id: String = controller.selected
 	var facility: HbtService = store.facilities[id]
@@ -687,7 +751,7 @@ func show_offline() -> void:
 func feature(picture: Texture2D, title: String, detail := "") -> VBoxContainer:
 	var surface := PanelContainer.new()
 	rows.add_child(surface)
-	surface.add_theme_stylebox_override("panel", theme_source.sculpted(theme_source.PETROL, 48, 20))
+	surface.add_theme_stylebox_override("panel", theme_source.style(Color("#124da6"), theme_source.NAVY, 39, 20))
 	var stack := VBoxContainer.new()
 	surface.add_child(stack)
 	stack.add_theme_constant_override("separation", 9)
@@ -703,7 +767,7 @@ func feature(picture: Texture2D, title: String, detail := "") -> VBoxContainer:
 	headline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	headline.text = title
 	if not detail.is_empty():
-		var note: Label = theme_source.caption(text, 24, Color("#e9c992"), theme_source.BOLD)
+		var note: Label = theme_source.caption(text, 24, Color("#ffebba"), theme_source.BOLD)
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.text = detail
 	return stack

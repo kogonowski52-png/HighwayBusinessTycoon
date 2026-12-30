@@ -12,6 +12,7 @@ var game: Node3D
 var hud: CanvasLayer
 var page_medal := 0
 var manager_id := ""
+var shelf_scroll := 0
 var knob: GradientTexture2D
 
 func bind_to(owner: CanvasLayer) -> void:
@@ -247,13 +248,14 @@ func portrait(id: String) -> Texture2D:
 	return load("res://assets/ui/managers/%s.png" % id) as Texture2D
 
 func managers() -> void:
+	panel.crew_tabs()
 	var store: HbtEconomy = game.economy
 	var list := Managers.catalog(store.district)
 	var owned_count := list.filter(func(id: String) -> bool: return store.cards.has(id)).size()
 	panel.feature(hud.CARDS, game.t("manager_collection") % [owned_count, list.size()],
 		game.t("manager_capacity") % [store.equipped.size(), store.CONFIG.max_active_managers])
 	var shelf := GridContainer.new()
-	shelf.columns = 3
+	shelf.columns = 3 if panel.get_viewport().get_visible_rect().size.x > 1190 else 2
 	shelf.add_theme_constant_override("h_separation", 8)
 	shelf.add_theme_constant_override("v_separation", 12)
 	panel.rows.add_child(shelf)
@@ -262,12 +264,12 @@ func managers() -> void:
 		var owned := store.cards.has(key)
 		var card: Button = panel.button(shelf, profile.name, open_manager.bind(key))
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.custom_minimum_size.y = 244
+		card.custom_minimum_size.y = 290
 		var base: Color = panel.RARITY[profile.rarity]
-		card.add_theme_stylebox_override("normal", hud.style(base, base.darkened(.29), 27, 11))
+		card.add_theme_stylebox_override("normal", hud.style(base, base.darkened(.46), 42, 14))
 		card.add_theme_stylebox_override("hover", hud.style(base.lightened(.10), base.darkened(.26), 27, 11))
 		card.add_theme_stylebox_override("pressed", hud.style(base.darkened(.08), base.darkened(.30), 27, 11))
-		card.add_theme_constant_override("icon_max_width", 163)
+		card.add_theme_constant_override("icon_max_width", 223)
 		card.add_theme_font_size_override("font_size", 24)
 		card.icon = portrait(key)
 		card.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
@@ -282,7 +284,12 @@ func managers() -> void:
 
 func open_manager(id: String) -> void:
 	manager_id = id
+	shelf_scroll = panel.scroll.scroll_vertical
 	panel.show_page("manager_detail")
+
+func collection_back() -> void:
+	panel.show_page("managers")
+	panel.scroll.set_deferred("scroll_vertical", shelf_scroll)
 
 func manager_detail() -> void:
 	if manager_id.is_empty():
@@ -323,7 +330,7 @@ func manager_detail() -> void:
 			hud.button_art(train, hud.DIAMOND, 59)
 			if store.player_level() < price.level:
 				panel.box(game.t("manager_gate") % price.level)
-	panel.button(panel.rows, game.t("back_collection"), panel.show_page.bind("managers"))
+	panel.button(panel.rows, game.t("back_collection"), collection_back)
 
 func manager_description(id: String, rank: int) -> String:
 	var skill: String = Managers.ROSTER[id].skill

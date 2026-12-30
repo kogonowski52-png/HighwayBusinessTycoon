@@ -220,6 +220,11 @@ func click(button: Button) -> void:
 		root.push_input(event, true)
 
 func close_sheet() -> void:
+	if game.operations.page == "manager_detail" and game.operations.modal_open():
+		click(game.operations.back)
+		await process_frame
+		await process_frame
+		expect(game.operations.page == "managers", "back restores manager collection")
 	click(game.operations.back)
 	for frame in range(22):
 		if not game.operations.visible:
