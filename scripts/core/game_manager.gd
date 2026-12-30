@@ -299,7 +299,7 @@ func frame_camera() -> void:
 			# Keep the entire customer, pump and fascia in the playable part of the window.
 			var level := economy.level("fuel")
 			var close := level < 4 and economy.capacity("fuel") == 1
-			var width := 9.2 if close else (16.8 if level < 15 else 21.0)
+			var width := 8.15 if close else (17.6 if level < 15 else 19.2)
 			var inset: Vector4 = hud.inset
 			var upper: float = inset.y + hud.top.get_combined_minimum_size().y + 22.0
 			var lower: float = inset.w + hud.dock.get_combined_minimum_size().y + 28.0
@@ -308,9 +308,9 @@ func frame_camera() -> void:
 			var free := maxf(1, viewport_size.y - lower - upper)
 			width = maxf(width, (6.2 if close else 10.0) * viewport_size.x / free)
 			width *= viewport_size.x / maxf(1, viewport_size.x - inset.x - inset.z)
-			var offset := Vector3(18, 19, 24) if close else Vector3(12, 24, 31)
+			var offset := Vector3(16, 16, 22) if close else Vector3(10, 22, 31)
 			var basis := Basis.looking_at(-offset)
-			var center := Vector3(.94, 1.65, 1.58) if close else Vector3(-1, 1.3, .24)
+			var center := Vector3(1.13, 1.65, 1.58) if close else Vector3(-1, 1.3, .24)
 			center += (basis.y * (upper - lower) + basis.x * (inset.z - inset.x)) * (.5 * width / viewport_size.x)
 			camera_rig.frame(center, offset, width, not mounted or not motion_enabled())
 		elif selected == "tires":
@@ -619,13 +619,15 @@ func invest_in(id: String, opening: bool) -> void:
 	log_commercial("building_upgrade", id)
 	var after_bays := economy.capacity(id)
 	var rebuilt: bool = fuel_art_level > before_art or campus.roof_counts[id] > installed or after_bays > previous_bays
-	if id == "fuel" and fuel_art_level > before_art:
+	if motion_enabled() and id == "fuel" and fuel_art_level > before_art:
 		station.animate_construction()
-	campus.animate_install(id, installed)
+	if motion_enabled():
+		campus.animate_install(id, installed)
 	feedback.play("new_site" if opening else "build", true)
 	if rebuilt or opening:
 		var at: Vector3 = routes.position_of(id, 0)
-		effects.construction(at)
+		if motion_enabled():
+			effects.construction(at)
 		if operations.modal_open() and (opening or operations.page == "upgrades"):
 			operations.hide_page()
 		camera_rig.start_film(campus.focus(id), func() -> void:
@@ -890,6 +892,12 @@ func claim_pass(index: int, tier: int, paid: bool) -> void:
 func on_economy_changed() -> void:
 	var geometry_changed := live_levels != economy.levels or live_language != economy.language
 	if geometry_changed:
+		var previous: int = live_levels.get("fuel", 0)
+		if mounted and not overview and selected == "fuel" and economy.district == "north" and not camera_rig.adjusted:
+			for threshold in [4, 15]:
+				if previous < threshold and economy.level("fuel") >= threshold:
+					frame_camera()
+					break
 		live_levels = economy.levels.duplicate()
 		live_language = economy.language
 		campus.update_sites(economy)

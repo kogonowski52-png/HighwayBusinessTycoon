@@ -27,6 +27,7 @@ var mouse_button := MOUSE_BUTTON_LEFT
 var drift_age := 1.0
 var film: Dictionary = {}
 var cut: Tween
+var adjusted := false
 
 func bind_to(game: Node3D, camera: Camera3D) -> void:
 	controller = game
@@ -41,6 +42,7 @@ func bind_to(game: Node3D, camera: Camera3D) -> void:
 
 func frame(center: Vector3, offset: Vector3, size: float, immediate: bool) -> void:
 	cancel_film(false)
+	adjusted = false
 	release_gestures()
 	target = center
 	angle = offset
@@ -119,6 +121,7 @@ func screen_vector(pixels: Vector2) -> Vector3:
 	return (across * pixels.x + after * pixels.y / maxf(.4, lens.basis.z.y)) * factor
 
 func drag(delta: Vector2) -> void:
+	adjusted = true
 	var movement := -screen_vector(delta)
 	target += movement
 	clamp_target()
@@ -127,6 +130,7 @@ func drag(delta: Vector2) -> void:
 	drift_age = 0.0
 
 func zoom_at(multiplier: float, position: Vector2) -> void:
+	adjusted = true
 	var new_width := clampf(zoom * multiplier, MIN_WIDTH, MAX_WIDTH)
 	var offset := position - get_viewport().get_visible_rect().get_center()
 	target += screen_vector(offset) * (1.0 - new_width / zoom)

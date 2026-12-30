@@ -26,7 +26,7 @@ func _ready() -> void:
 	rng.seed = 174126
 	breeze.shader = WIND
 	var plain := ground(Vector3(0, -0.35, -2), Vector3(544, 0.61, 580),
-		Color("#459539"), Color("#a6ca43"), 0.26)
+		Color("#45803e"), Color("#8dbb54"), 0.26)
 	terrain_finish = plain.material_override
 	pavement()
 	extension_paving()
@@ -433,7 +433,7 @@ func treeline() -> void:
 		cone.height = 2.45
 		for tree in crowns:
 			layer.append(tree.translated_local(Vector3.UP * (1.43 + i * .82)))
-		batch(cone, layer, Kit.material([Color("12604a"),Color("18814d"),Color("46a83f")][i]), false)
+		batch(cone, layer, Kit.material([Color("12604a"),Color("18814d"),Color("368339")][i]), false)
 	batch(Art.extract_mesh("landscape", "stone"), shore, null, false)
 	var hedges: Array[Transform3D] = []
 	for x in [-5.9, -4.7, -3.5, 2.8, 4.0, 5.2]:

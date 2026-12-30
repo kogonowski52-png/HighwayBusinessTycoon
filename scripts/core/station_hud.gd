@@ -105,7 +105,6 @@ var identity: Button
 var route_number: Label
 var tray: HBoxContainer
 var boost_time: Button
-var header_face: Control
 var card_face: HBoxContainer
 var open_tween: Tween
 const NAVY := Color("#07183c")
@@ -186,8 +185,8 @@ func _ready() -> void:
 	hero.add_spacer(false).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	settings = action(hero, 104, 100, false)
 	enamel(settings, NAVY)
-	settings.text = "⚙"
-	settings.add_theme_font_size_override("font_size", 51)
+	button_art(settings, SETTINGS, 68)
+	settings.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	settings.pressed.connect(func() -> void: page_requested.emit("settings"))
 	pages.settings = settings
 	var counter := HEAVY
@@ -247,7 +246,7 @@ func _ready() -> void:
 	enamel(atlas, BLUE)
 	atlas.pressed.connect(func() -> void: page_requested.emit("atlas"))
 	pages.atlas = atlas
-	boost_button = action(tray, 128, 129, false)
+	boost_button = action(tray, 140, 129, false)
 	boost_button.clip_contents = true
 	boost_button.add_theme_stylebox_override("normal", sculpted(UPGRADE, 33, 10))
 	boost_button.add_theme_stylebox_override("hover", sculpted(UPGRADE, 33, 10))

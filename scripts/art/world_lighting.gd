@@ -91,7 +91,8 @@ func setup_practicals() -> void:
 			Vector3(-22.7, .022, 6.51), Vector3(-12.75, .021, -4.35), Vector3(28.12, .022, -21.12)]:
 			floor_glows.append(Art.light_pool(self, point, Vector2(7.0, 5.3), Color("#ffce83"), .72))
 		return
-	practical(Vector3(0.75, 2.89, 1.15), 6.7, Color("#ffdda2"))
+	practical(Vector3(1.82, 2.95, 1.94), 6.7, Color("#ffbd67"))
+	practical(Vector3(-3.90, 2.90, 1.65), 6.4, Color("#ffc167"))
 	practical(Vector3(-5.84, 1.90, -3.15), 5.4, Color("#ffcd9e"))
 	practical(Vector3(9.92, 2.78, 3.72), 4.6, Color("#ffd395"))
 	practical(Vector3(11.34, 2.32, -5.2), 5.5, Color("#86eee1"))
@@ -161,11 +162,12 @@ func set_look(look: Look) -> void:
 		environment.ambient_light_energy *= .79
 		sun.light_energy *= .90
 	environment.adjustment_contrast = 1.055 if daylight else 1.02
-	environment.adjustment_saturation = 1.24 if daylight else 1.14
+	environment.adjustment_saturation = 1.13 if daylight else 1.10
 	if district == "north":
 		if look == Look.DAY:
 			sun.rotation_degrees = Vector3(-47, 19, 0)
-			environment.ambient_light_energy *= 1.19
+			environment.ambient_light_energy *= 1.23
+			sun.light_energy *= .87
 		elif look == Look.NIGHT:
 			environment.ambient_light_energy = .35
 			sun.light_energy = .29
