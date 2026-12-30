@@ -1,5 +1,11 @@
 # Stan projektu
 
+## Przegląd grafiki 3D · feature/northpoint-premium
+
+Zmiany etapów 1–10 są przeznaczone do przeglądu, na bazie `5a5108e`. [Porównania i pomiary](screenshots/northpoint/README.md) obejmują pierwszą sprzedaż, rozwój, noc, ekrany oraz 12 regionów. Sprawdzono 84 usługi i ponowne wczytanie kopii zapisu z aktywnym Northern Wilderness. Nie ma zmiany wersji, scalenia z main ani publikacji.
+
+Kolejny krok to pomiar na średnim i mocnym urządzeniu z Androidem oraz instalacja aktualizacji na kopii danych. Do dalszej pracy graficznej pozostają szczegóły otoczenia dróg, postacie i rozbudowa indywidualnych fasad. Obecna wersja zachowuje geometrię tras i część istniejących modeli.
+
 ## 1.0.0-beta.2 · Pakiet Google Play
 
 Eksport ARM64 `10002` zachowuje certyfikat testowego APK z beta.1. AAB release ma API 36 i wyrównanie 16 KiB. Oczekuje na klucz upload. Materiały obejmują 32 odrębne kadry z Godota, trzy warianty ikony, grafikę promocyjną, zwiastun oraz instrukcje deklaracji i testów zamkniętych. Ustawienia gry pokazują zaktualizowaną treść prywatności w obu językach. Polityka HTML czeka na potwierdzenie danych administratora i umieszczenie na witrynie. [Pakiet Google Play](release/GOOGLE_PLAY_READY/00_START/START_TUTAJ_GOOGLE_PLAY.md) · [Blokery](release/GOOGLE_PLAY_READY/00_START/BLOKERY_PUBLIKACJI.md)

@@ -13,6 +13,7 @@ var smoke: CPUParticles3D
 var sparks: CPUParticles3D
 var mote: CPUParticles3D
 var hose: Array[MeshInstance3D] = []
+var second_hose: Array[MeshInstance3D] = []
 var washing := false
 var repairing := false
 var reduced := false
@@ -64,11 +65,12 @@ func _ready() -> void:
 	mote.initial_velocity_min = 0.16
 	mote.initial_velocity_max = 0.36
 	mote.spread = 39.0
-	for i in range(11):
-		var segment := Kit.cylinder(self, Vector3.ZERO, 0.034, 0.034, 1.0, Color("#283c3b"), 8)
-		segment.visible = false
-		segment.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		hose.append(segment)
+	for line: Array in [hose, second_hose]:
+		for i in 11:
+			var segment := Kit.cylinder(self, Vector3.ZERO, .046, .046, 1.0, Color("172338"), 8)
+			segment.visible = false
+			segment.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			line.append(segment)
 	emitters = {dust: 11, steam: 12, smoke: 10, foam: 21, water: 32, mote: 15, sparks: 9}
 
 func set_quality(tier: int) -> void:
@@ -171,18 +173,19 @@ func drive_on_dust(enabled: bool, at: Vector3) -> void:
 	if dust.emitting:
 		dust.position = at + Vector3(0, 0.14, 0)
 
-func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63)) -> void:
-	for piece in hose:
+func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63), second := false) -> void:
+	var line := second_hose if second else hose
+	for piece in line:
 		piece.visible = connected
 	if not connected:
 		return
 	var guide := start + Vector3(2.14, -0.935, 1.11)
 	var control := grip + Vector3(0.62, -0.84, 0.24)
-	for index in range(hose.size()):
-		var from := start.bezier_interpolate(guide, control, grip, index / float(hose.size()))
-		var to := start.bezier_interpolate(guide, control, grip, (index + 1) / float(hose.size()))
+	for index in range(line.size()):
+		var from := start.bezier_interpolate(guide, control, grip, index / float(line.size()))
+		var to := start.bezier_interpolate(guide, control, grip, (index + 1) / float(line.size()))
 		var span := to - from
-		var piece := hose[index]
+		var piece := line[index]
 		piece.position = (from + to) * 0.5
 		piece.quaternion = Quaternion(Vector3.UP, span.normalized())
 		piece.scale.y = span.length() + 0.026

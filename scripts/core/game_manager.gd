@@ -314,7 +314,7 @@ func frame_camera() -> void:
 			var free := maxf(1, viewport_size.y - lower - upper)
 			width = maxf(width, (6.2 if close else 10.0) * viewport_size.x / free)
 			width *= viewport_size.x / maxf(1, viewport_size.x - inset.x - inset.z)
-			var offset := Vector3(16, 16, 22) if close else Vector3(10, 22, 31)
+			var offset := Vector3(11.6, 16, 24) if close else Vector3(10, 26, 31)
 			var basis := Basis.looking_at(-offset)
 			var center := Vector3(1.13, 1.65, 1.58) if close else Vector3(-1, 1.3, .24)
 			center += (basis.y * (upper - lower) + basis.x * (inset.z - inset.x)) * (.5 * width / viewport_size.x)
@@ -421,7 +421,14 @@ func update_scene(delta: float) -> void:
 		var speed := 1.0 - exp(-12 * delta) if motion_enabled() else 1.0
 		driver.rotation.y = lerp_angle(driver.rotation.y, -1.18 if primary_manual else -.42, speed)
 		driver.position = driver.position.lerp(Vector3(2.68, 0, 2.1) if primary_manual else Vector3(2.94, 0, 1.75), speed)
-	var filling := traffic.dispatch.first_at("fuel", Phase.WORKING)
+	var second := traffic.dispatch.visit_at("fuel", 1)
+	if second != null and second.phase == Phase.WORKING:
+		var attendant: Node3D = crew.performer(second)
+		var attached: bool = is_instance_valid(attendant) and is_instance_valid(attendant.prop) and attendant.prop.visible
+		effects.set_hose(attached, attendant.prop.global_position if attached else Vector3.ZERO, campus.hose_anchor(second), true)
+	elif effects.second_hose[0].visible:
+		effects.set_hose(false, Vector3.ZERO, Vector3.ZERO, true)
+	var filling := primary if primary != null and primary.phase == Phase.WORKING else null
 	if filling == null and economy.district == "north":
 		filling = traffic.dispatch.first_at("truck", Phase.WORKING)
 	if filling != null:
@@ -717,7 +724,11 @@ func toggle_language() -> void:
 	set_language("en" if economy.language == "pl" else "pl")
 
 func set_language(value: String) -> void:
-	economy.language = "en" if value.to_lower() == "en" else "pl"
+	var locale := "en" if value.to_lower() == "en" else "pl"
+	if economy.language != locale:
+		# A sale notification already contains formatted currency and translated copy.
+		message_time = 0.0
+	economy.language = locale
 	apply_setting()
 
 func set_quality(index: int) -> void:

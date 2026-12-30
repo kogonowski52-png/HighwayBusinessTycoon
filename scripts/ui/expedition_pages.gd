@@ -85,13 +85,14 @@ func show_atlas() -> void:
 		var point: Vector2 = Atlas.destination(id).position
 		var ready := campaign.available(id)
 		var pin: Button = hud.action(board, 188, 74, false)
-		var tint: Color = hud.GREEN if id == campaign.active else hud.BLUE if ready else hud.NAVY
+		var tint: Color = hud.GREEN if id == campaign.active else Color("664bb2") if campaign.districts.has(id) else hud.BLUE if ready else hud.NAVY
 		hud.enamel(pin, tint, hud.CREAM, 30, 7)
 		pin.add_theme_font_size_override("font_size", 22)
 		pin.text = game.district_name(id)
 		pin.tooltip_text = pin.text + " · " + Atlas.destination(id).area
 		if campaign.districts.has(id):
 			pin.tooltip_text += " · %d%%" % campaign.completion(id)
+			hud.button_art(pin, hud.REPUTATION if id == campaign.active else hud.ROAD, 27)
 		elif not ready:
 			hud.button_art(pin, preload("res://assets/ui/business/locked.png"), 29)
 		for side in [SIDE_LEFT, SIDE_RIGHT]:

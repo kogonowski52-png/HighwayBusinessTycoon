@@ -1,5 +1,11 @@
 # Raport testów
 
+## Stacja Północ · testy gałęzi graficznej
+
+Godot 4.7.2, GL Compatibility, Mesa llvmpipe w Xvfb. Import, 26 podstawowych przebiegów Godota z README i 15 testów backendu zakończone powodzeniem. Przejście przez 12 regionów i 84 wpisy katalogu dało 409/409, odbiór w oknie 47/47, a porównanie zapisu z `5a5108e` 5/5. Osobny test stabilności trwał 90 sekund. To przebieg na CPU w chmurze. Pomiary na fizycznych telefonach i sprawdzenie instalacji na urządzeniu pozostają otwarte.
+
+[Pełny zakres, wyniki, ograniczenia i instrukcja odtworzenia](screenshots/northpoint/README.md) · [Lista zestawów README](screenshots/northpoint/readme-tests.txt).
+
 ## 1.0.0-beta.2 · Pakiet Google Play
 
 - 41/41 prób galerii i prywatności w dwóch językach, 65/65 prób dotykowych oraz 4/4 kontroli migracji z profilu zapisanego w beta.1.

@@ -22,7 +22,9 @@ const EVENT = preload("res://assets/ui/icon_event.png")
 const UPGRADE_ART = preload("res://assets/ui/icon_upgrade.png")
 const STAGE_ART := [preload("res://assets/ui/icon_stage_1.png"), preload("res://assets/ui/icon_stage_2.png"),
 	preload("res://assets/ui/icon_stage_3.png"), preload("res://assets/ui/icon_stage_4.png"), preload("res://assets/ui/icon_stage_5.png")]
-const SETTINGS = preload("res://assets/ui/icon_settings.png")
+const SETTINGS = preload("res://assets/icons/gear.svg")
+const SHIELD = preload("res://assets/icons/route_shield.svg")
+const UP_ARROW = preload("res://assets/icons/upgrade.svg")
 const CARDS = preload("res://assets/ui/icon_cards.png")
 const BOLT = preload("res://assets/ui/premium/bolt.png")
 const GIFT = preload("res://assets/ui/northpoint/gift.tres")
@@ -178,7 +180,12 @@ func _ready() -> void:
 	route_number = caption(nameplate, 43, CREAM, HEAVY)
 	route_number.custom_minimum_size.x = 100
 	route_number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	route_number.add_theme_stylebox_override("normal", style(BLUE, CREAM, 35, 10))
+	var shield := StyleBoxTexture.new()
+	shield.texture = SHIELD
+	route_number.add_theme_stylebox_override("normal", shield)
+	route_number.add_theme_constant_override("outline_size", 5)
+	route_number.add_theme_color_override("font_outline_color", NAVY)
+	nameplate.add_theme_constant_override("separation", 14)
 	title = caption(nameplate, 37, CREAM, HEAVY)
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -358,7 +365,7 @@ func _ready() -> void:
 	button_art(serve, PUMP, 65)
 	upgrade = action(actions, 0, 128, false)
 	upgrade.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button_art(upgrade, UPGRADE_ART, 65)
+	button_art(upgrade, UP_ARROW, 65)
 	upgrade.add_theme_stylebox_override("normal", sculpted(UPGRADE, 42, 14))
 	upgrade.add_theme_stylebox_override("hover", style(Color("#ffe5a8"), Color("#b48443"), 26, 10))
 	upgrade.add_theme_stylebox_override("pressed", style(Color("#ecb35e"), Color("#b48443"), 26, 10))

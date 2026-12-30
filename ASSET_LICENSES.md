@@ -68,3 +68,5 @@ Pakiet HBT-Komplet dostarczony przez właściciela projektu, grafika wygenerowan
 W `assets/ui/northpoint/` znajduje się atlas `icons.png` i dziewięć zasobów AtlasTexture.
 Pięć ikon obsługuje nawigację, pozostałe przedstawiają pompę, gotówkę, diamenty i prezent.
 Makiety ekranów i regionów nie są dołączone do aplikacji.
+
+Pliki SVG tarczy trasy, zębatki i strzałki ulepszenia są autorskimi zasobami projektu. Podglądy wiat w `assets/ui/business/wing_*.png` pochodzą z renderów własnych modeli w Godocie.

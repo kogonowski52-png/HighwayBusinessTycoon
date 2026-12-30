@@ -1,0 +1,81 @@
+{
+	"display": "headless",
+	"samples": [
+		{
+			"boost_left": 279,
+			"departures": 2,
+			"elapsed_game_seconds": 21,
+			"elapsed_wall_seconds": 20,
+			"heap_bytes": 127397773,
+			"manual_checkpoints": 1,
+			"map_changes": 2,
+			"nodes": 677,
+			"region": "valley",
+			"save_sequence": 17,
+			"scene_restarts": 0,
+			"served": 3,
+			"views_opened": 3
+		},
+		{
+			"boost_left": 259,
+			"departures": 2,
+			"elapsed_game_seconds": 41,
+			"elapsed_wall_seconds": 40,
+			"heap_bytes": 130974309,
+			"manual_checkpoints": 2,
+			"map_changes": 4,
+			"nodes": 699,
+			"region": "ocean",
+			"save_sequence": 22,
+			"scene_restarts": 1,
+			"served": 5,
+			"views_opened": 6
+		},
+		{
+			"boost_left": 239,
+			"departures": 2,
+			"elapsed_game_seconds": 61,
+			"elapsed_wall_seconds": 60,
+			"heap_bytes": 137908628,
+			"manual_checkpoints": 2,
+			"map_changes": 6,
+			"nodes": 972,
+			"region": "tropical",
+			"save_sequence": 24,
+			"scene_restarts": 1,
+			"served": 8,
+			"views_opened": 9
+		},
+		{
+			"boost_left": 219,
+			"departures": 2,
+			"elapsed_game_seconds": 81,
+			"elapsed_wall_seconds": 80,
+			"heap_bytes": 142616087,
+			"manual_checkpoints": 3,
+			"map_changes": 8,
+			"nodes": 1006,
+			"region": "harbor",
+			"save_sequence": 29,
+			"scene_restarts": 2,
+			"served": 10,
+			"views_opened": 12
+		},
+		{
+			"boost_left": 209,
+			"departures": 2,
+			"elapsed_game_seconds": 91,
+			"elapsed_wall_seconds": 90,
+			"heap_bytes": 137813818,
+			"manual_checkpoints": 3,
+			"map_changes": 9,
+			"nodes": 851,
+			"region": "luxury",
+			"save_sequence": 30,
+			"scene_restarts": 2,
+			"served": 11,
+			"views_opened": 13
+		}
+	],
+	"target_wall_seconds": 90
+}

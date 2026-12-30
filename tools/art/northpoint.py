@@ -2,8 +2,9 @@
 from math import cos, sin, pi
 from kit import Model, clear_objects, bake_occlusion, export
 from station_designs import shell
+from architecture import planter
 
-TEAL, SEA, IVORY, GOLD, ORANGE = "008f83", "005858", "fff0cf", "ffb331", "ff5012"
+TEAL, SEA, IVORY, GOLD, ORANGE = "008f83", "005858", "fff0cf", "ffb331", "ff671c"
 NAVY, LIT = "112843", "ffec9e"
 NAMES = ["canopy_worn", "canopy_rehab", "canopy_service", "canopy_cantilever", "canopy_ridge"]
 
@@ -33,9 +34,9 @@ def canopy(i):
     m = Model()
     w = [5.45,6.6,7.8,9.7,11.3][i]
     d = 2.45 + .30*i
-    h = 3.73 + .24*i
+    h = 3.92 + .20*i
     def roof(u,v):
-        curve = -.37*u*u if i < 2 else -.27*cos(1.38*pi*u) - .06*u*u
+        curve = -.62*u*u if i < 2 else -.27*cos(1.38*pi*u) - .06*u*u
         return h + curve - .08*v*v
     for extra, height, thickness, top, edge in [
             (-.08,-.57,.14,"e17020",ORANGE if i>=2 else "dda560"),
@@ -44,10 +45,17 @@ def canopy(i):
         shell(m,w+extra,d+extra,lambda u,v: roof(u,v)+height,top,edge,thickness)
     for s in [-1,1]:
         x = s*(w*.5-.86)
+        # A pair of planted end caps stays inside the island, clear of the service lane.
+        planter(m, x+s*.49, -.48, .90, IVORY)
+        for k in range(3):
+            m.orb((x+s*(.30+.17*k),.61,-.32),(.11,.105,.10),
+                  ("ffb321","fff5e0","ff6320")[k],8,5)
         m.box((x,.16,-.44),(.94,.32,.88),IVORY,.15)
-        m.box((x,1.46,-.44),(.49,2.55,.57),SEA,.14,"Paint")
+        m.box((x,1.46,-.44),(.49,2.55,.57),TEAL,.14,"Paint")
         m.pipe([(x,1.8,-.44),(x,2.38,-.44),(x+s*.2,h-.95,-.44),
                 (x+s*.47,roof(.91,0)-.51,-.44)],.246,TEAL,"Paint",14)
+        m.box((x,1.52,-.145),(.19,1.86,.05),SEA,.02)
+        m.box((x,1.52,-.12),(.074,1.40,.028),LIT,.012,"Light")
         for y in [.31,.45]:
             m.box((x,y,-.44),(.62,.085,.67),GOLD,.04,"Metal")
         for a in ([.31] if i<3 else [.19,.33]):
@@ -65,7 +73,7 @@ def canopy(i):
                 stripe.append((u*w*.5, roof(u,v)-(.545 if band else .061),s*(v*d*.5+.026)))
             m.pipe(stripe,.046 if band else .035, "ffad2e" if band else "fff4d2",
                    "Light" if i>=3 else "Paint",8)
-    crest(m,0,roof(0,1)-.33,d*.5+.10,.405+.046*i)
+    crest(m,0,roof(0,1)-.33,d*.5+.10,.47+.046*i)
     if i == 4:
         for j in range(-5,6):
             def at(k,v,dy):

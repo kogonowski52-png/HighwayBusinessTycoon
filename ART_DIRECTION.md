@@ -1,5 +1,13 @@
 # Kierunek artystyczny
 
+## Stacja Północ i regiony
+
+Zbliżenie pokazuje miejsce obsługi, samochód, dystrybutor i łuk wiaty między górnymi licznikami a kartą. Poziomy 1–5 zmieniają profil dachu, emblemat, oświetlenie i panele. Drugi dystrybutor występuje dopiero po odblokowaniu dodatkowego miejsca na poziomie 15. Poziom ceny, możliwość zakupu i stan obsługi wynikają z ekonomii. Ręczne kadrowanie ma pierwszeństwo przed zmianą ujęcia podczas rozbudowy.
+
+Granat łączy liczniki i pięć przycisków doku. Zieleń wyróżnia obsługę i odbiór, złoty kolor oznacza ulepszenie, a kremowa karta opisuje koszt i dostępność. Strzałka nad dachem pozostawia duże pole dotyku. W regionach wspólny znak skrzydeł otrzymuje lokalny materiał i profil. Świetlny pasek na szyldzie reaguje na pracę. Podglądy rozbudowy pochodzą z modeli w silniku. W aplikacji nie ma ilustracji referencyjnych.
+
+Do odtworzenia modeli służą osobne cele `northpoint`, `forecourt_cast`, `regional_wings` generatora `tools/art/generate.py`. Po imporcie w Godocie skrypt `tools/art/render_canopies.gd` odświeża sześć podglądów. [Kadry, scenariusze i różnice względem makiet](screenshots/northpoint/README.md).
+
 ## Sklep i nagrody 0.7.0
 
 Paleta sklepu używa głębokiego petrolu, kremowych wstęg i złotych akcentów. Warstwowe ilustracje to modele monet, kruszców, skrzyń i wyposażenia. BOOST ma wskaźnik w bocznym pasku i oddzielny kompaktowy panel. Helikopter i pojazdy z nagrodą mają czytelne kształty w istniejącej perspektywie. [Zrzuty Godota](screenshots/0.7.0/README.md)

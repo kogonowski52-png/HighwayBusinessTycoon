@@ -1,5 +1,12 @@
 # Historia zmian
 
+## Gałąź feature/northpoint-premium · do przeglądu
+
+- Nowe ujęcia stacji i mapy, pięć wiat, pompy z oddzielnymi przewodami, odświeżone otoczenie, pojazdy i postacie.
+- Zwijana karta, menu lokalizacji, pięć przycisków doku, porównanie poziomów, lista załogi, filtry budowy, karty sklepu i centrum nagród w PL i EN.
+- Dwa rozdziały atlasu, regionalne wiaty i oznaczenia pracy. Poprawiono wybór sklepu za szeroką wiatą.
+- [Materiały z Godota i testy zgodności](screenshots/northpoint/README.md). Zachowano format zapisów, ceny, progi usług i konfigurację publikacyjną wersji 1.0.0-beta.2.
+
 ## 1.0.0-beta.2 · Pakiet Google Play
 
 - Nowa ikona stacji i samochodu oraz dwie warstwy adaptacyjne osadzone w aplikacji Android.
