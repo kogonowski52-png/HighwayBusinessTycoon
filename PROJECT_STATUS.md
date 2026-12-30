@@ -1,5 +1,11 @@
 # Stan projektu
 
+## Etap 11 · pierwszy klient Stacji Północ
+
+Na gałęzi `feature/northpoint-first-customer` przebudowano w Blenderze żółtego Sprinta, kierowcę, pompę, wiaty oraz roślinność pierwszego planu. Ujęcie zmienia się z rozbudową i respektuje ręczne kadrowanie. Testy obejmują pierwszą sprzedaż, gesty, widok nocny i odczyt starszego zapisu. [Porównanie obu profili, film i ograniczenia pomiarów](screenshots/first-customer/README.md).
+
+Numer wydania, mechaniki, zapisy i pozostałe regiony pozostają bez zmian. Gałąź służy do przeglądu. Do sprawdzenia na urządzeniach pozostają koszty renderowania na mobilnych GPU.
+
 ## Przegląd grafiki 3D · feature/northpoint-premium
 
 Zmiany etapów 1–10 są przeznaczone do przeglądu, na bazie `5a5108e`. [Porównania i pomiary](screenshots/northpoint/README.md) obejmują pierwszą sprzedaż, rozwój, noc, ekrany oraz 12 regionów. Sprawdzono 84 usługi i ponowne wczytanie kopii zapisu z aktywnym Northern Wilderness. Nie ma zmiany wersji, scalenia z main ani publikacji.

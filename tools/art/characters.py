@@ -347,3 +347,85 @@ def generate_expansion(root):
         clear_objects()
         actor(role)
         export(folder / f"{role.key}.glb")
+
+
+def north_driver():
+    """A civilian in a hooded jacket and baseball cap, on the shared Biped rig."""
+    m = Model()
+    skin, cheek, hair = "ffbf87", "f58762", "572924"
+    jacket, rib, denim = "fc793c", "be4227", "324666"
+    cream, ink = "fff4ce", "361d28"
+
+    def part(bone, at, size, tint, steps=14):
+        m.orb(at, size, tint, steps, max(6,steps//2), bone=bone)
+
+    def trim(bone, curve, radius, tint):
+        m.pipe(curve, radius, tint, sides=9, bone=bone)
+
+    for suffix, s in (("l",1),("r",-1)):
+        foot, leg, knee = [name+"_"+suffix for name in ("foot","leg","knee")]
+        arm, elbow, hand = [name+"_"+suffix for name in ("arm","elbow","hand")]
+        x=.164*s
+        # Jeans, rolled seams and high tops.
+        trim(leg,[(s*.133,.97,0),(x,.824,0),(x,.55,.02),(x,.49,.024)],
+             [.142,.158,.147,.13],denim)
+        trim(knee,[(x,.565,.024),(x,.487,.025),(x,.249,.01),(x,.182,0)],
+             [.132,.149,.136,.11],denim)
+        trim(knee,[(x,.295,0),(x,.231,0)],.142,"53739b")
+        part(foot,(x,.074,.072),(.167,.074,.262),cream,18)
+        part(foot,(x,.146,.066),(.162,.11,.244),"167681",18)
+        part(foot,(x,.127,.216),(.142,.075,.119),cream)
+        trim(foot,[(x-.068,.235,.133),(x,.248,.142),(x+.068,.235,.133)],.017,cream)
+        part(arm,(s*.264,1.368,0),(.127,.14,.132),jacket)
+        trim(arm,[(s*.258,1.38,0),(s*.307,1.245,.009),(s*.307,1.169,.016)],
+             [.123,.129,.114],jacket)
+        part(elbow,(s*.31,1.178,.015),(.121,.122,.121),jacket)
+        trim(elbow,[(s*.31,1.184,.015),(s*.32,1.088,.04),(s*.32,1.035,.047)],
+             [.118,.123,.104],jacket)
+        trim(elbow,[(s*.32,1.073,.046),(s*.32,1.015,.046)],.107,rib)
+        part(hand,(s*.325,.951,.063),(.103,.118,.098),skin)
+        part(hand,(s*.265,.967,.142),(.059,.068,.054),skin)
+    part("pelvis",(0,.943,0),(.286,.162,.179),denim)
+    body_profile(m,[(.879,.245,.164,0),(.912,.292,.219,0),(1.05,.313,.232,0),
+                    (1.33,.291,.205,0),(1.443,.249,.164,0),(1.48,.146,.093,0)],jacket,"spine",22)
+    part("spine",(0,1.425,-.074),(.363,.182,.266),rib)
+    part("spine",(0,1.482,-.066),(.363,.157,.266),jacket)
+    part("spine",(0,1.447,.134),(.183,.114,.081),cream)
+    trim("spine",[(0,.91,.214),(0,1.064,.235),(0,1.33,.205),(0,1.442,.184)],.015,cream)
+    for s in (-1,1):
+        trim("spine",[(s*.121,1.441,.197),(s*.117,1.33,.203),(s*.117,1.212,.228)],.013,cream)
+        trim("spine",[(s*.242,1.021,.151),(s*.166,1.136,.20)],.019,rib)
+    # Full cheeks and an open smile. All features follow the animated head bone.
+    def face(at,size,tint,n=16):
+        part("head",at,size,tint,n)
+    face((0,1.966,-.036),(.467,.481,.434),hair,30)
+    face((0,1.928,.058),(.446,.442,.426),skin,36)
+    face((0,1.819,.068),(.425,.301,.411),skin,30)
+    for s in (-1,1):
+        face((s*.44,1.879,.044),(.109,.13,.087),skin)
+        face((s*.474,1.885,.111),(.054,.075,.03),cheek)
+        face((s*.398,2.018,.132),(.067,.177,.124),hair)
+        face((s*.266,1.838,.392),(.078,.039,.028),"fc9170")
+        face((s*.177,1.957,.438),(.077,.098,.047),ink,20)
+        face((s*.177,1.943,.462),(.055,.058,.027),"643225")
+        face((s*.177,1.96,.471),(.042,.065,.028),"301d2b")
+        face((s*.176-.017,1.996,.497),(.023,.026,.014),"ffffff",12)
+        trim("head",[(s*.096,2.113,.455),(s*.149,2.144,.428),(s*.206,2.145,.4),
+                     (s*.257,2.116,.366)],[.016,.031,.028,.012],hair)
+    face((0,1.86,.48),(.053,.038,.042),"f6945e")
+    face((0,1.735,.459),(.137,.101,.038),"631d31",24)
+    face((0,1.691,.478),(.093,.047,.021),"f9675c",18)
+    trim("head",[(-.128,1.791,.466),(-.084,1.782,.49),(0,1.777,.495),
+                 (.084,1.782,.49),(.128,1.791,.466)],[.012,.022,.023,.022,.012],cream)
+    # Soft crown, two-tone visor, a small sunrise patch (no employee badge).
+    face((0,2.268,-.026),(.513,.327,.495),"13536a",32)
+    face((0,2.284,-.014),(.51,.32,.49),"19838c",32)
+    face((0,2.595,-.002),(.074,.042,.065),"ffae32")
+    for s in (-1,1):
+        face((s*.316,2.154,.284),(.101,.104,.087),hair)
+    face((0,2.235,.337),(.501,.053,.335),"12495c",26)
+    face((0,2.259,.341),(.501,.046,.342),"24aba6",26)
+    face((0,2.419,.409),(.117,.103,.042),cream)
+    face((0,2.421,.43),(.075,.066,.03),"ff9d22")
+    trim("head",[(-.084,2.40,.451),(0,2.40,.462),(.084,2.40,.451)],.017,"157887")
+    bake_occlusion(m.mesh("Visitor", create_rig()),.17,.29)

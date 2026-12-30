@@ -1,5 +1,11 @@
 # Licencje zasobów
 
+## Etap 11 · Stacja Północ
+
+Modele Sprinta, koła, kierowcy, gabloty, świerka, krzewów, kwiatów, pomp i wiat wykonano w projekcie w Blenderze. Źródła znajdują się w `tools/art/first_customer.py`, `vehicles.py`, `characters.py` i `northpoint.py`. Materiały i grafiki podglądów powstały w Godocie. Zrzuty i film pokazują działającą grę. Załączone makiety służyły jako punkt odniesienia i nie są zasobami gry.
+
+## Zasoby 1.0.0-beta.2
+
 Materiały beta.2 wykorzystują autorskie modele, logo i utwór dzienny projektu oraz używaną już czcionkę Open Sans na licencji Apache 2.0. [Wykaz zasobów karty Google Play](release/GOOGLE_PLAY_READY/14_RAPORTY/LICENCJE_ZASOBOW.md)
 
 ## Zasoby 1.0.0-beta.1

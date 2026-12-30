@@ -1,5 +1,11 @@
 # Raport testów
 
+## Etap 11 · pierwszy klient
+
+Godot 4.7.2, GL Compatibility, Mesa llvmpipe w Xvfb. Import, 26 podstawowych zestawów Godota i 15 testów zaplecza zakończone powodzeniem. Próby w oknie gry dały 47/47 dla stacji, 72/72 dla gestów i 6/6 dla ograniczenia ruchu oraz zoomu. Zgodność z zapisem beta.2 dała 5/5. W przejeździe od wjazdu do poziomu 2 sprawdzono 64 klatki tankowania, jedną zapłatę i jeden wyjazd.
+
+Profil 1 miał p95 156,68 ms przed zmianą i 391,00 ms po zmianie (+149,5%). Profil 2 miał p95 1909,46 ms przed zmianą i 1718,11 ms po zmianie (-10,0%). Pomiary dotyczą 72 klatek na CPU przy każdym ustawieniu. [Zrzuty, metodyka i wszystkie wyniki](screenshots/first-customer/README.md). Nie testowano urządzeń fizycznych.
+
 ## Stacja Północ · testy gałęzi graficznej
 
 Godot 4.7.2, GL Compatibility, Mesa llvmpipe w Xvfb. Import, 26 podstawowych przebiegów Godota z README i 15 testów backendu zakończone powodzeniem. Przejście przez 12 regionów i 84 wpisy katalogu dało 409/409, odbiór w oknie 47/47, a porównanie zapisu z `5a5108e` 5/5. Osobny test stabilności trwał 90 sekund. To przebieg na CPU w chmurze. Pomiary na fizycznych telefonach i sprawdzenie instalacji na urządzeniu pozostają otwarte.

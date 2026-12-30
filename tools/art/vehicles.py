@@ -223,7 +223,16 @@ def wheels_for(car):
     return car.axles
 
 
-def create_car_model(car):
+def create_car_model(car, north_close=False):
+    if north_close:
+        from first_customer import compact
+        chassis = Model()
+        lamps = [Model() for _ in range(4)]
+        compact(chassis, lamps, car)
+        bake_occlusion(chassis.mesh("Chassis"), .28, .32)
+        for model, name in zip(lamps, ["BrakeLamps", "IndicatorLeft", "IndicatorRight", "Headlamps"]):
+            model.mesh(name)
+        return
     # Visual height only. Wheelbase, road clearance and visit dimensions use the catalog record.
     rise = .21 if car.kind in ("city", "van", "tractor", "trailer") else .13
     if car.key == "sprint":

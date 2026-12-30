@@ -1,5 +1,11 @@
 # Kierunek artystyczny
 
+## Etap 11 · zbliżenie kierowcy
+
+Kamera patrzy od przodu żółtego Sprinta, dzięki czemu widać drzwi i obie osie. Pod kremowym łukiem stoi pomarańczowa pompa. Klient w bluzie z kapturem korzysta z istniejącego szkieletu. Materiał szkła symuluje odbicie nieba, a materiał karoserii przyjmuje kolor z katalogu. Świerki, krzewy i kwiaty tworzą trzy grupy MultiMesh. Osobne grupy cieni poruszają się razem z kołami i postacią.
+
+Blender 4.3.2 odtwarza zestaw poleceniem `blender -b -t 3 --python-exit-code 1 -P tools/art/generate.py -- first_customer`. Po imporcie w Godocie skrypt `tools/art/render_canopies.gd` zapisuje sześć podglądów wiat. [Ocena ujęcia i pomiary](screenshots/first-customer/README.md).
+
 ## Stacja Północ i regiony
 
 Zbliżenie pokazuje miejsce obsługi, samochód, dystrybutor i łuk wiaty między górnymi licznikami a kartą. Poziomy 1–5 zmieniają profil dachu, emblemat, oświetlenie i panele. Drugi dystrybutor występuje dopiero po odblokowaniu dodatkowego miejsca na poziomie 15. Poziom ceny, możliwość zakupu i stan obsługi wynikają z ekonomii. Ręczne kadrowanie ma pierwszeństwo przed zmianą ujęcia podczas rozbudowy.

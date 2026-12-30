@@ -1,5 +1,11 @@
 # Historia zmian
 
+## Etap 11 · feature/northpoint-first-customer
+
+- Żółty Sprint w Stacji Północ otrzymał zaokrąglone nadwozie, przeszkloną kabinę, nowe koła i światła. Cywilny kierowca tankuje na polecenie gracza. Pistolet śledzi wlew i dłoń.
+- Nowe profile pięciu wiat, bursztynowy znak, dwa warianty pompy, witryna, cienie i grupy roślin. Odświeżono sześć podglądów rozbudowy.
+- Wczesne poziomy mają bliższe ujęcie. Po zapłacie i zakupie samouczek zachowuje ręczne ustawienie zoomu. Dodano porównanie jakości, kontrolę ograniczonego ruchu i test przejazdu.
+
 ## Gałąź feature/northpoint-premium · do przeglądu
 
 - Nowe ujęcia stacji i mapy, pięć wiat, pompy z oddzielnymi przewodami, odświeżone otoczenie, pojazdy i postacie.

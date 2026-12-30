@@ -1,6 +1,7 @@
 extends Node3D
 
 const Batch = preload("res://scripts/art/scenery_batch.gd")
+const Finish = preload("res://scripts/art/north_finish.gd")
 const Art = preload("res://scripts/art/visual_library.gd")
 const Kit = preload("res://scripts/buildings/model_kit.gd")
 const GROUND = preload("res://assets/materials/ground.gdshader")
@@ -37,6 +38,7 @@ func _ready() -> void:
 	landscape_belt()
 	treeline()
 	planting()
+	forecourt_garden()
 	extension_landscaping()
 	for tint in stamps:
 		var shape := BoxMesh.new()
@@ -58,11 +60,11 @@ func pavement() -> void:
 	ground(Vector3(0, -0.016, 10.50), Vector3(127.0, 0.036, 7.34), blacktop, worn, 0.29, 0.65, Vector2.ZERO, true, 0.87, 0.16)
 	ground(Vector3(-0.4, -0.041, -1.70), Vector3(21.27, 0.075, 14.08), concrete, paving, 0.12, 0.87)
 	var plaza := ground(Vector3(0.08, -0.01, 2.21), Vector3(17.58, 0.029, 6.67),
-		Color("#68718a"), Color("#9e9a98"), 0.24, 0.53, Vector2.ZERO, false, 0.82)
+		Color("#938c8e"), Color("#b8abab"), .11, .42, Vector2(1.54, .88), false, .33)
 	forecourt_finishes.append(plaza.material_override as ShaderMaterial)
 	for x in [-8.96, 7.37]:
 		var approach := ground(Vector3(x, -0.010, 5.73), Vector3(4.10, 0.036, 2.51),
-			Color("#68718a"), Color("#9e9a98"), 0.24, 0.53, Vector2.ZERO, false, 0.82)
+			Color("#938c8e"), Color("#b8abab"), .11, .42, Vector2(1.54, .88), false, .33)
 		forecourt_finishes.append(approach.material_override as ShaderMaterial)
 	ground(Vector3(-6.12, -0.004, -1.15), Vector3(7.96, 0.047, 1.36),
 		Color("#bdab92"), Color("#cfba98"), 0.081, 0.43, Vector2(0.62, 0.41))
@@ -435,9 +437,36 @@ func treeline() -> void:
 			layer.append(tree.translated_local(Vector3.UP * (1.43 + i * .82)))
 		batch(cone, layer, Kit.material([Color("12604a"),Color("18814d"),Color("368339")][i]), false)
 	batch(Art.extract_mesh("landscape", "stone"), shore, null, false)
-	var hedges: Array[Transform3D] = []
+
+func forecourt_garden() -> void:
+	var brush: Array[Transform3D] = []
 	for x in [-5.9, -4.7, -3.5, 2.8, 4.0, 5.2]:
-		hedges.append(transform_at(Vector3(x, .05, 5.93), 0, .56))
+		brush.append(transform_at(Vector3(x, .05, 5.93), 0, .56))
 	for x in [-9.7, -9.1, -8.5, -4.2, -3.6]:
-		hedges.append(transform_at(Vector3(x, .07, -1.92), 0, .47))
-	batch(Art.extract_mesh("landscape", "hedge"), hedges, tree_finish(), false)
+		brush.append(transform_at(Vector3(x, .07, -1.92), 0, .47))
+	ground(Vector3(2.32, .001, -4.55), Vector3(8.76,.054,7.36),
+		Color("6fa02b"), Color("c2d751"), .18, .80)
+	var firs: Array[Transform3D] = []
+	var flowers: Array[Transform3D] = []
+	var mix_rng := RandomNumberGenerator.new()
+	mix_rng.seed = 18791
+	for site in [Vector3(-1.39, .87, -2.94), Vector3(-.32, .56, -3.72),
+			Vector3(1.54, 1.23, -6.86), Vector3(3.35, 1.31, -6.22),
+			Vector3(5.43, 1.08, -6.79), Vector3(4.41, .83, -5.53), Vector3(7.21, 1.82, -4.11),
+			Vector3(6.31, 1.37, -3.79), Vector3(4.79, .71, -4.27), Vector3(.68, 1.21, -8.97)]:
+		var at := Vector3(site.x, .02, site.z)
+		firs.append(transform_at(at, mix_rng.randf_range(0,TAU), site.y))
+		Art.contact(self, at, 2.3 * site.y, 1.8 * site.y)
+	for location in [Vector2(-1.35,-1.37),Vector2(.32,-2.14),Vector2(2.36,-2.93),Vector2(.23,-3.47),Vector2(3.6,-4.88),
+			Vector2(6.77,-1.38),Vector2(4.23,5.98),Vector2(1.09,5.98),Vector2(1.89,-7.12)]:
+		for i in 4:
+			var point := Vector3(location.x + (i-1.5)*.49,.056,location.y + mix_rng.randf_range(-.16,.16))
+			brush.append(transform_at(point,mix_rng.randf_range(-.7,.7),mix_rng.randf_range(.62,1.04)))
+			if i != 2:
+				flowers.append(transform_at(point+Vector3(.1,.085,.24),mix_rng.randf_range(0,TAU),.93))
+	# The whole bed fits a single cell, but straddles the origin on both axes.
+	var leaf := Finish.material("Leaf")
+	var off := GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	Batch.add_batch(self, Art.extract_mesh("landscape","north_fir"), firs, leaf, off)
+	Batch.add_batch(self, Art.extract_mesh("landscape","north_heath"), brush, leaf, off)
+	Batch.add_batch(self, Art.extract_mesh("landscape","north_blossom"), flowers, leaf, off)

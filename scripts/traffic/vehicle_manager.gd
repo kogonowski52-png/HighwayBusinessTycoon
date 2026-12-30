@@ -1,5 +1,6 @@
 extends Node3D
 
+const Finish = preload("res://scripts/art/north_finish.gd")
 const Art = preload("res://scripts/art/visual_library.gd")
 const Catalog = preload("res://scripts/traffic/vehicle_catalog.gd")
 const Kit = preload("res://scripts/buildings/model_kit.gd")
@@ -47,7 +48,8 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	radius = float(record.radius)
 	decoration = Node3D.new()
 	add_child(decoration)
-	chassis_art = Art.place(decoration, "vehicles", id)
+	var north_sprint := region == "north" and id == "sprint"
+	chassis_art = Art.place(decoration, "vehicles", "sprint_north" if north_sprint else id)
 	var car := chassis_art
 	eased_speed = 0.0
 	steering = 0.0
@@ -57,7 +59,10 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	if fleet.has(id):
 		palette = fleet[id]
 	var swatch := Color.html(palette[posmod(variant, palette.size())])
-	apply_paint(chassis, swatch)
+	if north_sprint:
+		Finish.enamel(car, swatch)
+	else:
+		apply_paint(chassis, swatch)
 	if local_trim:
 		add_copper_details(id, swatch)
 	if fleet.has(id):
@@ -69,7 +74,7 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	headlamps = car.find_child("Headlamps", true, false) as MeshInstance3D
 	for geometry in [brake_lamps, left_lamps, right_lamps, headlamps]:
 		geometry.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var tire := Art.extract_mesh("vehicles", "wheel_" + str(record.wheel))
+	var tire := Art.extract_mesh("vehicles", "wheel_north" if north_sprint else "wheel_" + str(record.wheel))
 	for side in [-1.0, 1.0]:
 		for axle in record.axles:
 			var wheel := Node3D.new()
@@ -86,7 +91,13 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	rolling.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	decoration.add_child(rolling)
 	update_wheel_transforms()
-	Art.contact(decoration, Vector3(0, 0.016, 0), float(record.width) * 1.96, float(record.length) * 1.40)
+	if north_sprint:
+		var marks: Array[Transform3D] = [Finish.footprint(Vector3(.026,.026,-.09), 2.88, 4.55)]
+		for wheel in wheels:
+			marks.append(Finish.footprint(Vector3(wheel.position.x, .023, wheel.position.z), .74, 1.13))
+		Finish.footprints(decoration, marks)
+	else:
+		Art.contact(decoration, Vector3(0, 0.016, 0), float(record.width) * 1.96, float(record.length) * 1.40)
 	head_pool = Art.light_pool(decoration, Vector3(0, 0.019, float(record.head_z) + 1.56),
 		Vector2(float(record.width) * 1.63, 3.47), Color("#ffdfaf"), 0.81)
 	(head_pool.material_override as ShaderMaterial).set_shader_parameter("headlights", true)

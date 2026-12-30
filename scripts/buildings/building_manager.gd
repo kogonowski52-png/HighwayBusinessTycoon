@@ -1,5 +1,6 @@
 extends Node3D
 
+const Finish = preload("res://scripts/art/north_finish.gd")
 const Art = preload("res://scripts/art/visual_library.gd")
 const CREAM := Color("#fff0c7")
 const GOLD := Color("#ffd081")
@@ -35,19 +36,29 @@ func setup(level: int, study := "") -> void:
 	market = null
 	build_market()
 	var shelter: String = study if study in STUDIES else SHELTERS[clampi(level, 1, SHELTERS.size()) - 1]
-	canopy = Art.place(structure, "architecture", shelter, CANOPY_AT)
+	var starter := level <= 3 and study.is_empty()
+	var shift := Vector3(1.65, 0, 0) if starter else Vector3.ZERO
+	canopy = Art.place(structure, "architecture", shelter, CANOPY_AT + shift)
 	if SIGNAGE.has(shelter):
 		var sign_spec: Array = SIGNAGE[shelter]
 		Art.sign(canopy, sign_spec[0], sign_spec[1], sign_spec[2], CREAM)
 	elif level >= 4:
 		canopy.position.x = -1.30
-	pump = Art.place(structure, "architecture", "pump_vintage" if level == 1 else "pump_north", ISLAND_AT)
+	pump = Art.place(structure, "architecture", "pump_vintage" if level == 1 else "pump_north", ISLAND_AT + shift + (Vector3(0,0,.50) if starter else Vector3.ZERO))
+	Finish.enamel(canopy)
+	Finish.enamel(pump)
+	if starter:
+		var display := Art.place(structure, "architecture", "north_booth", Vector3(5.28, 0, -1.02))
+		Finish.enamel(display)
+		Finish.shade(structure, display.position + Vector3.UP * .043, 3.40, 2.4)
+		Finish.shade(structure, Vector3(2.94, .031, .44), 7.57, 3.21)
 	var price := Art.place(structure, "architecture", "price_sign", PRICE_AT)
 	Art.sign(price, Vector3(0.16, 3.246, 0.246), "NORTHPOINT", 0.198, CREAM)
 	Art.sign(price, Vector3(0, 2.685, 0.298), "95  5.89", 0.226, MINT)
 	Art.sign(price, Vector3(0, 2.291, 0.298), "98  6.39", 0.219, GOLD)
 	Art.contact(structure, Vector3(-6.18, 0.018, -4.65), 8.8, 6.35)
-	Art.contact(structure, Vector3(1.05, 0.020, 0.53), 4.2 if level == 1 else 8.4, 2.08)
+	Finish.shade(structure, pump.position + Vector3(.13,.027,-.08), 3.14, 2.17)
+	Art.contact(structure, canopy.position + Vector3.UP * .020, 4.2 if level == 1 else 8.4, 2.08)
 	Art.contact(structure, Vector3(8.17, 0.018, 3.7), 2.04, 1.88)
 
 	var screen := BoxMesh.new()
@@ -59,7 +70,7 @@ func setup(level: int, study := "") -> void:
 	meter.mesh = screen
 	meter.material_override = finish
 	meter.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	meter.position = ISLAND_AT + Vector3(-0.042, 1.57, 0.48)
+	meter.position = pump.position + Vector3(-.042, 1.556, .524)
 	structure.add_child(meter)
 	newest_module = null
 	for tier in range(2, level + 1):
@@ -91,7 +102,7 @@ func hose_anchor() -> Vector3:
 
 func set_service_progress(progress: float) -> void:
 	meter.scale.x = maxf(progress, 0.055)
-	meter.position.x = ISLAND_AT.x - 0.26 + 0.217 * meter.scale.x
+	meter.position.x = pump.position.x - 0.26 + 0.217 * meter.scale.x
 
 func animate_construction() -> void:
 	if is_instance_valid(newest_module):

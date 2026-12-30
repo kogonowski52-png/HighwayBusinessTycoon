@@ -173,7 +173,7 @@ func drive_on_dust(enabled: bool, at: Vector3) -> void:
 	if dust.emitting:
 		dust.position = at + Vector3(0, 0.14, 0)
 
-func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63), second := false) -> void:
+func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63), second := false, north_guest := false) -> void:
 	var line := second_hose if second else hose
 	for piece in line:
 		piece.visible = connected
@@ -181,6 +181,9 @@ func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63
 		return
 	var guide := start + Vector3(2.14, -0.935, 1.11)
 	var control := grip + Vector3(0.62, -0.84, 0.24)
+	if north_guest:
+		guide = Vector3(2.36, .12, start.z + .51)
+		control = Vector3(2.51, -.18, grip.z + .20)
 	for index in range(line.size()):
 		var from := start.bezier_interpolate(guide, control, grip, index / float(line.size()))
 		var to := start.bezier_interpolate(guide, control, grip, (index + 1) / float(line.size()))

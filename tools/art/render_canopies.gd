@@ -2,6 +2,7 @@ extends SceneTree
 ## One-shot renders of the actual upgrade modules for the directory and preview.
 const Station = preload("res://scripts/buildings/building_manager.gd")
 const Art = preload("res://scripts/art/visual_library.gd")
+const Finish = preload("res://scripts/art/north_finish.gd")
 const Studio = preload("res://scripts/ui/expedition_preview.gd")
 
 func _initialize() -> void:
@@ -24,11 +25,12 @@ func render() -> void:
 		var props := Node3D.new()
 		view.add_child(props)
 		var stage := mini(index, 4)
-		Art.place(props, "architecture", Station.SHELTERS[stage])
+		Finish.enamel(Art.place(props, "architecture", Station.SHELTERS[stage]))
 		var offset := 2.75 if stage >= 3 else .4
-		Art.place(props, "architecture", "pump_vintage" if index == 0 else "pump_north", Vector3(offset, 0, 0))
+		var pump := "pump_vintage" if index == 0 else "pump_north"
+		Finish.enamel(Art.place(props, "architecture", pump, Vector3(offset, 0, .5 if stage < 3 else 0)))
 		if index == 5:
-			Art.place(props, "architecture", "pump_north", Vector3(-2.97, 0, 0))
+			Finish.enamel(Art.place(props, "architecture", "pump_north", Vector3(-2.97, 0, 0)))
 		var at := Vector3(0, 2.1 + .11 * stage, 0)
 		lens.size = maxf(8.5, 6.1 + stage * 1.65)
 		lens.position = at + Vector3(5, 5, 17)
