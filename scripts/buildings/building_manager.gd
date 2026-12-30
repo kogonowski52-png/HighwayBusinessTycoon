@@ -7,18 +7,13 @@ const MINT := Color("#c1f6dd")
 
 const MARKET_AT := Vector3(-6.13, 0.0, -4.73)
 const CANOPY_AT := Vector3(1.05, 0.0, 0.48)
-const ISLAND_AT := Vector3(1.05, 0.0, 0.49)
+const ISLAND_AT := Vector3(1.45, 0.0, 0.49)
 const PRICE_AT := Vector3(8.17, 0.0, 3.70)
-const HOSE_SOCKET := Vector3(0.60, 1.09, 0.145)
+const HOSE_SOCKET := Vector3(0.54, 1.12, 0.15)
 const SHELTERS := ["canopy_worn", "canopy_rehab", "canopy_service", "canopy_cantilever", "canopy_ridge"]
 const STUDIES := ["canopy_arc", "canopy_ridge", "canopy_terrace"]
 const SIGNAGE := {
-	"canopy_worn": [Vector3(-0.30, 2.85, 1.079), "RTE 17", 0.254],
-	"canopy_rehab": [Vector3(0.19, 3.18, 1.347), "NORTHPOINT", 0.265],
-	"canopy_service": [Vector3(-0.54, 3.575, 1.823), "NORTHPOINT", 0.269],
-	"canopy_cantilever": [Vector3(0.14, 3.81, 2.107), "NORTHPOINT", 0.303],
 	"canopy_arc": [Vector3(0.20, 4.28, 2.239), "NORTHPOINT", 0.34],
-	"canopy_ridge": [Vector3(-0.10, 4.018, 2.269), "NORTHPOINT", 0.341],
 	"canopy_terrace": [Vector3(0.16, 4.10, 2.253), "NORTHPOINT", 0.332],
 }
 
@@ -41,11 +36,14 @@ func setup(level: int, study := "") -> void:
 	build_market()
 	var shelter: String = study if study in STUDIES else SHELTERS[clampi(level, 1, SHELTERS.size()) - 1]
 	canopy = Art.place(structure, "architecture", shelter, CANOPY_AT)
-	var sign_spec: Array = SIGNAGE[shelter]
-	Art.sign(canopy, sign_spec[0], sign_spec[1], sign_spec[2], CREAM)
-	pump = Art.place(structure, "architecture", "pump_vintage" if level == 1 else "island", ISLAND_AT)
+	if SIGNAGE.has(shelter):
+		var sign_spec: Array = SIGNAGE[shelter]
+		Art.sign(canopy, sign_spec[0], sign_spec[1], sign_spec[2], CREAM)
+	elif level >= 4:
+		canopy.position.x = -1.30
+	pump = Art.place(structure, "architecture", "pump_vintage" if level == 1 else "pump_north", ISLAND_AT)
 	var price := Art.place(structure, "architecture", "price_sign", PRICE_AT)
-	Art.sign(price, Vector3(0.16, 3.246, 0.246), "RTE 17", 0.234, CREAM)
+	Art.sign(price, Vector3(0.16, 3.246, 0.246), "NORTHPOINT", 0.198, CREAM)
 	Art.sign(price, Vector3(0, 2.685, 0.298), "95  5.89", 0.226, MINT)
 	Art.sign(price, Vector3(0, 2.291, 0.298), "98  6.39", 0.219, GOLD)
 	Art.contact(structure, Vector3(-6.18, 0.018, -4.65), 8.8, 6.35)
@@ -61,7 +59,7 @@ func setup(level: int, study := "") -> void:
 	meter.mesh = screen
 	meter.material_override = finish
 	meter.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	meter.position = ISLAND_AT + (Vector3(-0.042, 1.363, 0.421) if level == 1 else Vector3(-0.042, 1.35, 0.382))
+	meter.position = ISLAND_AT + Vector3(-0.042, 1.57, 0.48)
 	structure.add_child(meter)
 	newest_module = null
 	for tier in range(2, level + 1):

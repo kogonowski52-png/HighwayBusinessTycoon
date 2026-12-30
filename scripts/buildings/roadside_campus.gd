@@ -89,8 +89,10 @@ func _ready() -> void:
 		var first := int(id == "fuel")
 		for index in range(first, 2 if id == "fuel" else 3):
 			var at := Routes.position_of(id, index)
-			var island := Art.place(self, "architecture", "island", at + Vector3(0, 0, -1.55))
-			island.scale = Vector3(0.70, 0.75, 0.75)
+			var island := Art.place(self, "architecture", "pump_north" if id == "fuel" else "island",
+				at + (Vector3(0, 0, -2.53) if id == "fuel" else Vector3(0, 0, -1.55)))
+			if id == "truck":
+				island.scale = Vector3(0.70, 0.75, 0.75)
 			islands.append(island)
 		extra_islands[id] = islands
 	for definition in HbtEconomy.CONFIG.services:
@@ -235,4 +237,4 @@ func focus(id: String) -> Vector3:
 
 func hose_anchor(visit: HbtVisit) -> Vector3:
 	var island: Node3D = extra_islands[visit.service][visit.bay - int(visit.service == "fuel")]
-	return island.to_global(Station.HOSE_SOCKET)
+	return island.to_global(Station.HOSE_SOCKET if visit.service == "fuel" else Vector3(.60, 1.09, .145))

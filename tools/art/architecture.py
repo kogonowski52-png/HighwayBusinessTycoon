@@ -688,11 +688,15 @@ def generate(root, selection=None):
     from station_designs import MODELS as STATION_MODELS
     from premium_facades import ANNEXES, canopy_trim, north_annex, north_detail, roadside_extra, spinner
 
+    from northpoint import NAMES, generate as generate_north
+    custom = NAMES + ["pump_vintage", "pump_north"]
+    if not selection or set(custom).intersection(selection):
+        generate_north(root)
     folder = root / "assets/models/architecture"
     annexes = {f"annex_{service}_{stage}": lambda service=service, stage=stage: north_annex(service, stage)
               for service in ANNEXES for stage in range(2, 6)}
     for name, make in (MODELS | STATION_MODELS | {"wash_brush": spinner} | annexes).items():
-        if selection and name not in selection:
+        if name in custom or (selection and name not in selection):
             continue
         clear_objects()
         model = make()
