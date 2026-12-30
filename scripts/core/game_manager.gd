@@ -280,15 +280,21 @@ func motion_enabled() -> bool:
 func frame_camera() -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
 	var aspect := viewport_size.x / maxf(1.0, viewport_size.y)
+	if not overview and selected == "fuel" and (is_desert() or is_regional()):
+		var origin: Vector3 = station.position
+		var bay: Vector3 = routes.position_of("fuel", 0)
+		var center := origin.lerp(bay, .37) + Vector3(.14, .97, .58)
+		camera_rig.frame(center, Vector3(9, 17, 31), maxf(16.2, aspect * 21), not mounted or not motion_enabled())
+		return
 	if is_regional():
 		var plan: Dictionary = Regions.LAYOUTS[economy.district]
 		var center: Vector3 = plan.center if overview else campus.focus(selected)
-		var width := maxf(94.0, aspect * 81.0) if overview else maxf(float(plan.width), aspect * 38.0)
+		var width := maxf(64.0, aspect * 73.0) if overview else maxf(float(plan.width), aspect * 38.0)
 		camera_rig.frame(center, Vector3(16, 36, 31), width, not mounted or not motion_enabled())
 		return
 	if is_desert():
 		var center: Vector3 = Vector3(6, .0, -9.6) if overview else campus.focus(selected) + Vector3(-.31, .54, -.24)
-		camera_rig.frame(center, Vector3(19, 36, 29), maxf(90.0, aspect * 78.0) if overview else maxf(25.6, aspect * 33.0),
+		camera_rig.frame(center, Vector3(10, 39, 31), maxf(67.0, aspect * 76.0) if overview else maxf(25.6, aspect * 33.0),
 			not mounted or not motion_enabled())
 		return
 	if overview:

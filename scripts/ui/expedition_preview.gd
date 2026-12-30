@@ -16,7 +16,7 @@ static func viewport(size: Vector2i) -> SubViewport:
 	var world := WorldEnvironment.new()
 	var sky := Environment.new()
 	sky.background_mode = Environment.BG_COLOR
-	sky.background_color = Color("#294b50")
+	sky.background_color = Color("#239ace")
 	sky.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	sky.ambient_light_color = Color("#e1eddb")
 	sky.ambient_light_energy = .70
@@ -31,60 +31,62 @@ static func viewport(size: Vector2i) -> SubViewport:
 	return view
 
 static func atlas(parent: Control, expansion: bool) -> TextureRect:
-	var frame := image(parent, Vector2i(792, 522), 514)
+	var frame := image(parent, Vector2i(884, 642), 670)
 	var view: SubViewport = frame.get_child(0)
 	var terrain := Node3D.new()
 	view.add_child(terrain)
 	var camera := Camera3D.new()
 	view.add_child(camera)
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 12.0
-	camera.position = Vector3(0, 21, 0)
-	camera.rotation_degrees.x = -90.0
+	camera.size = 13.2
+	camera.position = Vector3(0, 23, 14)
+	camera.look_at(Vector3.ZERO)
 	camera.current = true
-	land(terrain, Vector3(-4.45, -.85, -.15), Vector2(4.60, 5.0), Color("#b4a778"), Color("#779885"), .22)
-	land(terrain, Vector3(3.0, -.84, -.14), Vector2(5.94, 5.04), Color("#a3a47e"), Color("#77978b"), .64)
+	land(terrain, Vector3(-4.45, -.85, -.15), Vector2(4.60, 6.1), Color("#96bf53"), Color("#fff1ad"), .22)
+	land(terrain, Vector3(3.0, -.84, -.14), Vector2(5.94, 6.14), Color("#82bd63"), Color("#ead48a"), .64)
 	for key: String in Atlas.chapter_routes(expansion):
 		var entry := Atlas.destination(key)
 		var coordinate: Vector2 = entry.position
-		var pos := Vector3((coordinate.x - .5) * 18.20, -.10, (coordinate.y - .5) * 12.0)
-		land(terrain, pos, Vector2(2.43, 1.63), Color(entry.color), Color(entry.color).darkened(.29), coordinate.x * 3.8)
-		var object := pos + Vector3(-.63, .14, -.43)
+		var pos := Vector3((coordinate.x - .5) * 18.20, -.10, (coordinate.y - .5) * 15.45)
+		land(terrain, pos, Vector2(2.62, 2.26), Color(entry.color), Color(entry.color).darkened(.29), coordinate.x * 3.8)
+		var object := pos + Vector3(-.24, .14, -.28)
+		for index in 6:
+			var a := TAU * index / 6.0
+			var edge := pos + Vector3(cos(a)*1.84, .19, sin(a)*1.49)
+			if key in ["desert", "route66"]:
+				Kit.cylinder(terrain, edge, .32, .21, .71, Color("c86539"), 6)
+			elif key in ["metro", "harbor","luxury"]:
+				Kit.box(terrain, edge, Vector3(.35,.91 + sin(a)*.52,.40), Color("6385c7"))
+			else:
+				Kit.cylinder(terrain, edge, .33, .01, .84, Color("167342"), 8)
 		if expansion:
 			if entry.has("scene"):
 				var miniature := Art.place(terrain, "regions", key + "_atlas", pos + Vector3(0, .12, -.31))
-				miniature.scale = Vector3.ONE * .19
+				miniature.scale = Vector3.ONE * .26
 			continue
 		match key:
-			"north": Art.place(terrain, "architecture", "canopy_rehab", object).scale = Vector3.ONE * .21
+			"north": Art.place(terrain, "architecture", "canopy_rehab", object).scale = Vector3.ONE * .31
 			"desert":
 				Art.place(terrain, "desert", "buttress", object + Vector3(-.38, 0, -.25)).scale = Vector3.ONE * .34
-				Art.place(terrain, "desert", "copper_mile", object + Vector3(.33, 0, .14)).scale = Vector3.ONE * .195
+				Art.place(terrain, "desert", "copper_mile", object + Vector3(.33, 0, .14)).scale = Vector3.ONE * .25
 			_:
-				Art.place(terrain, "regions", key + "_fuel", object + Vector3(.2, 0, .14)).scale = Vector3.ONE * .20
+				Art.place(terrain, "regions", key + "_fuel", object + Vector3(.2, 0, .14)).scale = Vector3.ONE * .26
 				if key in ["valley", "alpine"]:
 					Art.place(terrain, "regions", key + "_ridge_25", object + Vector3(-.26, 0, -.37)).scale = Vector3.ONE * .17
 				elif key == "ocean":
-					Art.place(terrain, "regions", "ocean_lighthouse", object + Vector3(-.26, 0, -.37)).scale = Vector3.ONE * .21
+					Art.place(terrain, "regions", "ocean_lighthouse", object + Vector3(-.26, 0, -.37)).scale = Vector3.ONE * .31
 				else:
 					Art.place(terrain, "regions", "metro_tower_1", object + Vector3(.73, 0, -.28)).scale = Vector3.ONE * .14
-	var routes := [
-		[Vector3(-3.65, .05, -2.48), Vector3(-2.95, .05, -1.29), Vector3(-2.65, .05, .25), Vector3(-3.10, .05, 2.82)],
-		[Vector3(.52, .05, .3), Vector3(.69, .05, -1.54), Vector3(.80, .05, -3.64)],
-		[Vector3(.55, .061, .39), Vector3(2.2, .061, 1.32), Vector3(4.84, .061, 2.6)],
-		[Vector3(2.2, .058, 1.21), Vector3(3.45, .058, -.38), Vector3(5.39, .058, -1.49)],
-	]
-	if expansion:
-		var trail: Array[Vector3] = []
-		for id: String in Atlas.chapter_routes(true):
-			var coordinate: Vector2 = Atlas.destination(id).position
-			trail.append(Vector3((coordinate.x - .5) * 18.20, .07, (coordinate.y - .5) * 12.0))
-		routes = [trail]
+	var trail: Array[Vector3] = []
+	for id: String in Atlas.chapter_routes(expansion):
+		var coordinate: Vector2 = Atlas.destination(id).position
+		trail.append(Vector3((coordinate.x - .5) * 18.20, .04, (coordinate.y - .5) * 15.45))
+	var routes := [trail]
 	for marks in routes:
 		for index in range(1, marks.size()):
 			var a: Vector3 = marks[index - 1]
 			var b: Vector3 = marks[index]
-			var strip := Kit.box(terrain, (a + b) * .5, Vector3(.107, .012, a.distance_to(b)), Color("#f6d592"))
+			var strip := Kit.box(terrain, (a + b) * .5, Vector3(.16, .012, a.distance_to(b)), Color("#ffde87"))
 			strip.rotation.y = atan2(b.x - a.x, b.z - a.z)
 	return frame
 

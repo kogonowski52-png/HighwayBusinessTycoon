@@ -66,47 +66,44 @@ func balance(value: int) -> String:
 
 func show_atlas() -> void:
 	var campaign: HbtCampaign = game.campaign
-	panel.feature(hud.ROAD, text("atlas_title"), text("atlas_intro"))
+
 	var chapter_switch := HBoxContainer.new()
 	panel.rows.add_child(chapter_switch)
 	chapter_switch.add_theme_constant_override("separation", 8)
 	for side in [false, true]:
+		if side:
+			var number: Label = hud.caption(chapter_switch, 32, hud.NAVY, hud.HEAVY)
+			number.text = "  %d / 2  " % (2 if expansion_side else 1)
 		var button: Button = panel.button(chapter_switch, text("atlas_frontiers" if side else "atlas_original"),
 			show_chapter.bind(side), false, side == expansion_side)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var ids := Atlas.chapter_routes(expansion_side)
 	var board := Preview.atlas(panel.rows, expansion_side)
+	board.tooltip_text = text("atlas_intro")
 	var index := 0
 	for id: String in ids:
 		var point: Vector2 = Atlas.destination(id).position
-		var pin: Button = hud.action(board, 103, 84, false)
-		hud.button_art(pin, hud.REPUTATION if id == campaign.active else hud.ROAD if campaign.districts.has(id) else hud.NAV.sites, 44)
 		var ready := campaign.available(id)
-		var tint: Texture2D = hud.UPGRADE if id == campaign.active else hud.ACTION if ready else hud.CREAM_BUTTON
-		pin.add_theme_stylebox_override("normal", hud.sculpted(tint, 30, 7))
-		pin.set_anchor(SIDE_LEFT, point.x)
-		pin.set_anchor(SIDE_RIGHT, point.x)
-		pin.set_anchor(SIDE_TOP, point.y)
-		pin.set_anchor(SIDE_BOTTOM, point.y)
-		pin.offset_left = -51
-		pin.offset_right = 52
-		pin.offset_top = -45
-		pin.offset_bottom = 39
-		pin.tooltip_text = game.district_name(id)
-		pin.pressed.connect(open_district.bind(id))
-		var label: Label = hud.caption(board, 23, Color("#fff2d1"), hud.HEAVY)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		for side in [SIDE_LEFT, SIDE_RIGHT]: label.set_anchor(side, point.x)
-		for side in [SIDE_TOP, SIDE_BOTTOM]: label.set_anchor(side, point.y)
-		label.offset_left = -136
-		label.offset_right = 136
-		label.offset_top = 41
-		label.text = game.district_name(id)
+		var pin: Button = hud.action(board, 188, 74, false)
+		var tint: Color = hud.GREEN if id == campaign.active else hud.BLUE if ready else hud.NAVY
+		hud.enamel(pin, tint, hud.CREAM, 30, 7)
+		pin.add_theme_font_size_override("font_size", 22)
+		pin.text = game.district_name(id)
+		pin.tooltip_text = pin.text + " · " + Atlas.destination(id).area
 		if campaign.districts.has(id):
-			label.text += " · %d%%" % campaign.completion(id)
-		label.add_theme_color_override("font_outline_color", Color("#1d3536"))
-		label.add_theme_constant_override("outline_size", 5)
+			pin.tooltip_text += " · %d%%" % campaign.completion(id)
+		elif not ready:
+			hud.button_art(pin, preload("res://assets/ui/business/locked.png"), 29)
+		for side in [SIDE_LEFT, SIDE_RIGHT]:
+			pin.set_anchor(side, point.x)
+		for side in [SIDE_TOP, SIDE_BOTTOM]:
+			pin.set_anchor(side, point.y)
+		pin.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		pin.offset_left = -94
+		pin.offset_right = 94
+		pin.offset_top = 34
+		pin.offset_bottom = 108
+		pin.pressed.connect(open_district.bind(id))
 		if ready and game.motion_enabled():
 			var pulse := pin.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 			pulse.tween_interval(index * .17)
@@ -121,7 +118,8 @@ func show_atlas() -> void:
 		action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for id: String in ids:
 		var estate: Button = panel.button(panel.rows, game.district_name(id), open_district.bind(id), false, id == campaign.active)
-		hud.button_art(estate, hud.ROAD, 56)
+		hud.button_art(estate, panel.business.illustration(game.campaign.districts[id], "fuel", game.campaign.districts[id].level("fuel"))
+			if campaign.districts.has(id) else hud.DOCK_ART.map, 73)
 	var tools: HBoxContainer = HBoxContainer.new()
 	panel.rows.add_child(tools)
 	for key in ["climate", "prestige"]:

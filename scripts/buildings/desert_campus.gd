@@ -15,6 +15,7 @@ const SIGNS := {
 const ROOFLINE := {"fuel": 3.80, "cafe": 2.59, "restrooms": 2.71, "vip_park": 3.04, "truck": 4.96,
 	"showers": 2.71, "motel": 4.31, "truck_park": 4.46, "drive_through": 2.66, "charge": 3.22}
 
+var marques := preload("res://scripts/buildings/service_marques.gd").new()
 var buildings := {}
 var built_venues := {}
 var plots := {}
@@ -56,6 +57,7 @@ func open_venue(id: String) -> void:
 	var building: Node3D = buildings[id]
 	Art.place(building, "desert", id)
 	var placard: Array = SIGNS[id]
+	marques.build(building, "desert", id, Vector3(0, ROOFLINE[id], placard[2] - .65))
 	Art.sign(building, Vector3(0, placard[1], placard[2]), placard[0], .25, Color("#fff0c0"))
 	if id == "charge":
 		setup_charging()
@@ -115,6 +117,7 @@ func hose_anchor(visit: HbtVisit) -> Vector3:
 	return Routes.position_of(visit.service, visit.bay) + Vector3(1.43, 1.10, -.6)
 
 func update_chargers(dispatch: HbtDispatch) -> void:
+	marques.sync(dispatch)
 	for index in lamps.size():
 		var ticket := dispatch.visit_at("charge", index)
 		lamps[index].light_energy = .61 if ticket != null and ticket.phase == HbtVisit.Phase.WORKING else 0.0

@@ -8,7 +8,7 @@ func ground(pigments: Array) -> void:
 		var sea := water_material(true)
 		sea.set_shader_parameter("shallows", Color("#72d4c1"))
 		sea.set_shader_parameter("channel", Color("#2a8daf"))
-		Art.plane(self, Vector3(0, -.151, 0), Vector2(265, 192), sea)
+		Art.plane(self, Vector3(0, -.151, 0), Vector2(540, 610), sea)
 		Art.place(self, "regions", "tropical_shore")
 		return
 	super(pigments)

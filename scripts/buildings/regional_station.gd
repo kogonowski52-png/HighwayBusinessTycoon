@@ -15,6 +15,8 @@ func _init(course: RefCounted) -> void:
 func _ready() -> void:
 	position = routes.origin("fuel")
 	building = Art.place(self, "regions", routes.district + "_fuel")
+	var high: bool = routes.district in ["japan", "wilderness"]
+	Art.place(building, "regions", routes.district + "_marquee", Vector3(0,4.36 if high else 3.93,0))
 	if Regions.FRONTIERS.has(routes.district):
 		var plaque: Array = Regions.art_for(routes.district).fuel
 		Art.sign(building, Vector3(0, plaque[1], plaque[2]), plaque[0], .30, Color("#fff1d6"))

@@ -20,6 +20,7 @@ const SIGNS := {
 }
 
 var routes: RefCounted
+var marques := preload("res://scripts/buildings/service_marques.gd").new()
 var buildings: Dictionary = {}
 var built_venues: Dictionary = {}
 var plots: Dictionary = {}
@@ -70,6 +71,7 @@ func open_venue(id: String) -> void:
 	var region: String = routes.district
 	Art.place(venue, "regions", region + "_" + id)
 	var sign_data: Array = marque[id]
+	marques.build(venue, region, id, Vector3(0, sign_data[3], sign_data[2] - .71))
 	var title_height := .30 if sign_data[0].length() < 14 else .23
 	Art.sign(venue, Vector3(0, sign_data[1], sign_data[2]), sign_data[0], title_height, Color("#fff0d1"))
 	Art.contact(venue, Vector3(0, -.014, -.45), 18.9 if routes.lane_of(id) == "truck" else 10.02, 6.04)
@@ -185,6 +187,7 @@ func active_job(kind: String, dispatch: HbtDispatch) -> HbtVisit:
 	return null
 
 func update_chargers(dispatch: HbtDispatch) -> void:
+	marques.sync(dispatch)
 	for service: Node3D in services.values():
 		if service.is_visible_in_tree():
 			service.advance(dispatch)

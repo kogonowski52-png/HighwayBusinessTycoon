@@ -13,9 +13,9 @@ var pavement: ShaderMaterial
 var markings := Node3D.new()
 
 func _ready() -> void:
-	var sand := finish("#bc865d", "#f2ce96")
+	var sand := finish("#b36544", "#db986e")
 	pavement = finish("#4d514d", "#79726a", .45)
-	surface(Vector3(4, -.095, -13), Vector2(232, 158), sand)
+	surface(Vector3(4, -.095, -13), Vector2(540, 610), sand)
 	surface(Vector3(4, -.055, 11.3), Vector2(156, 10.1), finish("#51524d", "#767166", .83))
 	surface(Vector3(4, -.034, 11.3), Vector2(154, .12), finish("#a97949", "#dfaa69"))
 	stretch(Vector3(4, -.031, 3.72), Vector2(66, 6.1))
@@ -32,6 +32,12 @@ func _ready() -> void:
 	add_child(markings)
 	paint_road()
 	build_geology()
+	var verge: Array[Transform3D] = []
+	for i in 48:
+		var x := i * 2.45 - 53.0
+		verge.append(placed(Vector3(x, -.05, -37 + 3 * sin(i)), Vector3.ONE * (1.2 + .47 * sin(i*4)), i))
+		verge.append(placed(Vector3(x, -.05, 20 + 2 * cos(i)), Vector3.ONE * .7, i))
+	instances("saguaro", verge)
 	build_roadside_furniture()
 	for at in [Vector3(3.9, 0, 5.0), Vector3(-24.5, 0, 5.6), Vector3(49.2, 0, 3.3)]:
 		Art.place(self, "desert", "pylon", at)

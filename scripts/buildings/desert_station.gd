@@ -10,6 +10,7 @@ var status_light: OmniLight3D
 func _ready() -> void:
 	position = Routes.FRONTS.fuel
 	canopy = Art.place(self, "desert", "copper_mile")
+	Art.place(canopy, "desert", "desert_marquee", Vector3(0,4.14,0))
 	Art.contact(self, Vector3(0, -.021, -.87), 10.6, 5.6)
 	Art.sign(self, Vector3(.24, 3.46, 3.150), "COPPER  MILE", .33, Color("#fff0ce"))
 	Art.sign(self, Vector3(-.23, 2.15, -1.38), "FUEL  &  SUPPLIES", .155, Color("#48746a"))

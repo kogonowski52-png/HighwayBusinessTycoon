@@ -108,7 +108,7 @@ const COPY := {
 	"objective_metro_team": ["Zatrudnij pięć osób w Meridian", "Hire five people in Meridian"],
 	"objective_metro_district": ["Otwórz wszystkie biznesy w Meridian", "Open every business in Meridian"],
 	"atlas_button": ["Atlas", "Atlas"],
-	"atlas_header": ["Atlas ekspansji", "Expansion Atlas"],
+	"atlas_header": ["Atlas świata", "World Atlas"],
 	"atlas_title": ["Kolejny przystanek", "The Next Stop"],
 	"atlas_intro": ["Rozwijaj niezależne biznesy. Wróć do każdej otwartej stacji.", "Build independent businesses. Revisit every open district."],
 	"atlas_return": ["Wróć do atlasu", "Back to the Atlas"],

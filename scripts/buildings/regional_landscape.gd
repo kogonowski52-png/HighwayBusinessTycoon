@@ -7,10 +7,10 @@ const GROUND = preload("res://assets/materials/desert_ground.gdshader")
 const FOLIAGE = preload("res://assets/materials/regional_foliage.gdshader")
 const WATER = preload("res://assets/materials/regional_water.gdshader")
 const SURFACES := {
-	"valley": ["#6d8557", "#a1ad70", "#586160", "#7f8271"],
-	"alpine": ["#94a7b3", "#d8e2e7", "#545b65", "#7b858a"],
+	"valley": ["#4d883f", "#a1ad70", "#586160", "#7f8271"],
+	"alpine": ["#acc7e0", "#d8e2e7", "#545b65", "#7b858a"],
 	"ocean": ["#b8a47f", "#dbc39e", "#59696d", "#8d9290"],
-	"metro": ["#6f8075", "#a3aa85", "#4c5963", "#747e7f"],
+	"metro": ["#475271", "#a3aa85", "#4c5963", "#747e7f"],
 }
 
 var routes: RefCounted
@@ -43,6 +43,13 @@ func _ready() -> void:
 		"ocean": ocean()
 		"metro": metro()
 		_: surrounding()
+	if region not in ["tropical","ocean","harbor"]:
+		var skyline: Array[Transform3D] = []
+		for i in 65:
+			var x := i * 1.91 - 62
+			var z := ambient + (13.5 if wide_road else 10.1) + sin(i) * 2.15
+			skyline.append(plant(Vector3(x, -.06, z), .65 + .16 * sin(i * 5), i))
+		instances(Art.extract_mesh("regions", region + "_foliage"), skyline, null, false)
 	var strip := BoxMesh.new()
 	strip.size = Vector3.ONE
 	instances(strip, paint, Kit.material(Color("#e9daba")), false)
@@ -50,7 +57,7 @@ func _ready() -> void:
 
 
 func ground(pigments: Array) -> void:
-	Art.plane(self, Vector3(0, -.12, 0), Vector2(260, 178), surface(pigments[0], pigments[1]))
+	Art.plane(self, Vector3(0, -.12, 0), Vector2(540, 610), surface(pigments[0], pigments[1]))
 
 func surrounding() -> void:
 	pass
