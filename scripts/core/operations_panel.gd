@@ -731,19 +731,20 @@ func show_offline() -> void:
 	var card := feature(theme_source.GIFT, controller.t("offline_panel"), "")
 	var hero := HBoxContainer.new()
 	card.add_child(hero)
-	theme_source.icon(hero, theme_source.CASH, 143)
+	theme_source.icon(hero, theme_source.CASH, 172)
 	var stats := VBoxContainer.new()
 	stats.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hero.add_child(stats)
-	var score: Label = theme_source.caption(stats, 43, Color("#f3cf89"), theme_source.HEAVY)
+	var score: Label = theme_source.caption(stats, 48, Color("#ffde70"), theme_source.HEAVY)
 	score.text = controller.money(value)
 	var elapsed: Label = theme_source.caption(stats, 25, theme_source.CREAM)
 	elapsed.text = controller.t("offline_away") % controller.clock_text(store.offline_away_seconds)
 	var credited: Label = theme_source.caption(card, 24, theme_source.CREAM)
 	credited.text = controller.t("offline_limit") % [controller.clock_text(store.offline_seconds), controller.clock_text(store.offline_limit())]
 	mission_bar(card, store.offline_seconds, store.offline_limit())
-	button(card, controller.t("claim_offline") % controller.money(value), controller.claim_offline,
+	var collect := button(card, controller.t("claim_offline") % controller.money(value), controller.claim_offline,
 		controller.ads.displaying(), true)
+	theme_source.button_art(collect, theme_source.CASH, 68)
 	if controller.ads.available() and controller.ads.playable("offline"):
 		var desc: String = controller.t("claim_bonus") % controller.money(value.plus(store.offline_eligible()))
 		premium.ad_action(card, "offline", {}, true, desc)

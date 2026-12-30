@@ -207,10 +207,8 @@ func shop() -> void:
 		tab.text = text(id)
 		tab.tooltip_text = tab.text
 		var current: bool = id == shop_tab
-		var face: Texture2D = hud.ACTION if current else hud.CREAM_BUTTON
+		hud.enamel(tab, hud.BLUE if current else hud.PANEL, hud.CREAM if current else hud.NAVY, 38, 10)
 		var text_tint: Color = hud.CREAM if current else hud.INK
-		for state in ["normal", "hover", "pressed"]:
-			tab.add_theme_stylebox_override(state, hud.sculpted(face, 40, 11))
 		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			tab.add_theme_color_override(state, text_tint)
 	match shop_tab:
@@ -255,10 +253,13 @@ func shop() -> void:
 		store_status()
 
 func recommended() -> void:
-	var display := market_card(art(PACK_ART + "market_feature.png"), text("shop_feature_title"), text("shop_feature_detail"), "shop_featured")
+	var display: VBoxContainer = panel.feature(art(PACK_ART + "rewards_feature.png"), text("shop_feature_title"), text("shop_feature_detail"))
+	var image: TextureRect = display.get_child(0).get_child(0)
+	image.custom_minimum_size = Vector2(305, 214)
+	display.get_parent().add_theme_stylebox_override("panel", hud.style(Color("087ec5"), hud.BLUE, 38, 20))
 	var rewards: Button = panel.button(display, text("shop_feature_rewards"), game.open_page.bind("free_rewards"), false, true)
-	hud.button_art(rewards, hud.REWARD_VIDEO, 49)
-	panel.button(display, text("shop_feature_special"), choose_tab.bind("shop_special"))
+	hud.button_art(rewards, hud.GIFT, 71)
+
 	if game.purchases.purchasable("starter_pack"):
 		product("starter_pack", product_art("starter_pack", "special"))
 	var shelf: VBoxContainer = panel.box(text("shop_sections"))
@@ -267,11 +268,15 @@ func recommended() -> void:
 	sections.add_theme_constant_override("h_separation", 9)
 	sections.add_theme_constant_override("v_separation", 8)
 	shelf.add_child(sections)
-	for id in SHOP_TABS.slice(2):
+	for id in ["shop_boost", "shop_special", "shop_directors", "shop_cash", "shop_gems", "shop_business", "shop_season", "shop_remove_ads"]:
 		var link: Button = panel.button(sections, text(id), choose_tab.bind(id))
 		link.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		link.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		hud.button_art(link, tab_art(id), 50)
+		hud.button_art(link, tab_art(id), 111)
+		link.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		link.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		link.custom_minimum_size.y = 175
+	panel.button(shelf, text("shop_feature_special"), choose_tab.bind("shop_special"))
 
 func store_status() -> void:
 	var store: Node = game.purchases
@@ -369,7 +374,7 @@ func market_card(icon: Texture2D, title: String, copy: String, palette := "") ->
 	panel.rows.add_child(tile)
 	var section := palette if not palette.is_empty() else shop_tab if panel.page == "shop" else "shop_free" if panel.page == "free_rewards" else "shop_season"
 	var tint: Color = SHOP_TINTS[section]
-	tile.add_theme_stylebox_override("panel", hud.sculpted(art(PACK_ART + "tile_" + SHOP_SKINS[section] + ".png"), 35, 20))
+	tile.add_theme_stylebox_override("panel", hud.style(tint.lerp(hud.BLUE, .42), hud.NAVY, 40, 23))
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 13)
 	tile.add_child(column)
@@ -377,9 +382,9 @@ func market_card(icon: Texture2D, title: String, copy: String, palette := "") ->
 	art_row.add_theme_constant_override("separation", 14)
 	column.add_child(art_row)
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel", hud.style(tint, tint.lightened(.18), 27, 2))
+	frame.add_theme_stylebox_override("panel", hud.style(tint.lightened(.15), Color("88dfff"), 38, 6))
 	art_row.add_child(frame)
-	var picture: TextureRect = hud.icon(frame, icon, 195)
+	var picture: TextureRect = hud.icon(frame, icon, 208)
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.alignment = BoxContainer.ALIGNMENT_CENTER
