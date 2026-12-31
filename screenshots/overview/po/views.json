@@ -1,0 +1,291 @@
+{
+  "close": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {},
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.651474, 13.77361, 28.2254)]",
+    "weather": "clear",
+    "width": 18.2999992370605
+  },
+  "closed": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "market": {
+        "label": "Sklep · Gotowy do budowy",
+        "rect": "[P: (209.604, 709.691), S: (163.0, 83.0)]",
+        "state": "build"
+      },
+      "motel": {
+        "label": "Motel · Zamknięte",
+        "rect": "[P: (60.58125, 296.1051), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]",
+    "weather": "clear",
+    "width": 18.2999992370605
+  },
+  "dark": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Zamknięte",
+        "rect": "[P: (285.0134, 527.4199), S: (102.0, 108.0001)]",
+        "state": "locked"
+      },
+      "parking": {
+        "label": "Parking · Zamknięte",
+        "rect": "[P: (92.24181, 808.6382), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "restaurant": {
+        "label": "Restauracja · Zamknięte",
+        "rect": "[P: (82.09554, 675.0991), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "wash": {
+        "label": "Myjnia · Zamknięte",
+        "rect": "[P: (851.8972, 659.9446), S: (102.0001, 108.0)]",
+        "state": "locked"
+      },
+      "workshop": {
+        "label": "Warsztat · Zamknięte",
+        "rect": "[P: (746.502, 519.6932), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.651511, 13.77299, 28.22573)]",
+    "weather": "clear",
+    "width": 38.434196472168
+  },
+  "market": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Zamknięte",
+        "rect": "[P: (60.58125, 296.1051), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]",
+    "weather": "clear",
+    "width": 18.2999992370605
+  },
+  "middle": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Zamknięte",
+        "rect": "[P: (214.5222, 402.124), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "wash": {
+        "label": "Myjnia · Zamknięte",
+        "rect": "[P: (966.0, 575.607), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "workshop": {
+        "label": "Warsztat · Zamknięte",
+        "rect": "[P: (835.4863, 391.7272), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.651511, 13.77299, 28.22573)]",
+    "weather": "clear",
+    "width": 28.5635566711426
+  },
+  "night": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Zamknięte",
+        "rect": "[P: (60.58125, 296.105), S: (102.0, 108.0001)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]",
+    "weather": "clear",
+    "width": 18.2999992370605
+  },
+  "rain": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Zamknięte",
+        "rect": "[P: (285.0134, 527.4199), S: (102.0, 108.0001)]",
+        "state": "locked"
+      },
+      "parking": {
+        "label": "Parking · Zamknięte",
+        "rect": "[P: (92.24181, 808.6382), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "restaurant": {
+        "label": "Restauracja · Zamknięte",
+        "rect": "[P: (82.09554, 675.0991), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "wash": {
+        "label": "Myjnia · Zamknięte",
+        "rect": "[P: (851.8972, 659.9446), S: (102.0001, 108.0)]",
+        "state": "locked"
+      },
+      "workshop": {
+        "label": "Warsztat · Zamknięte",
+        "rect": "[P: (746.502, 519.6932), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.651511, 13.77299, 28.22573)]",
+    "weather": "rain",
+    "width": 38.434196472168
+  },
+  "reduced": {
+    "quality": 0,
+    "scale": 0.740000009536743,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Closed",
+        "rect": "[P: (285.0134, 767.4198), S: (102.0, 108.0001)]",
+        "state": "locked"
+      },
+      "parking": {
+        "label": "Parking · Closed",
+        "rect": "[P: (92.24181, 1048.638), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "restaurant": {
+        "label": "Restaurant · Closed",
+        "rect": "[P: (82.09554, 915.099), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "wash": {
+        "label": "Car wash · Closed",
+        "rect": "[P: (851.8972, 899.9446), S: (102.0001, 108.0)]",
+        "state": "locked"
+      },
+      "workshop": {
+        "label": "Workshop · Closed",
+        "rect": "[P: (746.502, 759.6932), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 1200)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.651511, 13.77299, 28.22573)]",
+    "weather": "clear",
+    "width": 38.434196472168
+  },
+  "start": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {},
+    "size": "(540, 960)",
+    "transform": "[X: (0.875476, 0.0, 0.483262), Y: (0.161144, 0.942768, -0.291927), Z: (-0.455604, 0.33345, 0.82537), O: (-11.91376, 10.59941, 27.29725)]",
+    "weather": "clear",
+    "width": 7.03000020980835
+  },
+  "tall": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Closed",
+        "rect": "[P: (285.0134, 767.4198), S: (102.0, 108.0001)]",
+        "state": "locked"
+      },
+      "parking": {
+        "label": "Parking · Closed",
+        "rect": "[P: (92.24181, 1048.638), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "restaurant": {
+        "label": "Restaurant · Closed",
+        "rect": "[P: (82.09554, 915.099), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "wash": {
+        "label": "Car wash · Closed",
+        "rect": "[P: (851.8972, 899.9446), S: (102.0001, 108.0)]",
+        "state": "locked"
+      },
+      "workshop": {
+        "label": "Workshop · Closed",
+        "rect": "[P: (746.502, 759.6932), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 1200)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.651511, 13.77299, 28.22573)]",
+    "weather": "clear",
+    "width": 38.434196472168
+  },
+  "wide": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {
+      "motel": {
+        "label": "Motel · Zamknięte",
+        "rect": "[P: (285.0193, 527.4304), S: (102.0, 108.0001)]",
+        "state": "locked"
+      },
+      "parking": {
+        "label": "Parking · Zamknięte",
+        "rect": "[P: (92.25342, 808.6409), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "restaurant": {
+        "label": "Restauracja · Zamknięte",
+        "rect": "[P: (82.10745, 675.1053), S: (102.0, 108.0)]",
+        "state": "locked"
+      },
+      "wash": {
+        "label": "Myjnia · Zamknięte",
+        "rect": "[P: (851.8866, 659.9518), S: (102.0001, 108.0)]",
+        "state": "locked"
+      },
+      "workshop": {
+        "label": "Warsztat · Zamknięte",
+        "rect": "[P: (746.4944, 519.704), S: (102.0, 108.0)]",
+        "state": "locked"
+      }
+    },
+    "size": "(540, 960)",
+    "transform": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.651511, 13.77299, 28.22573)]",
+    "weather": "clear",
+    "width": 38.4353218078613
+  },
+  "worker": {
+    "quality": 1,
+    "scale": 0.879999995231628,
+    "seed": 68427,
+    "shown": {},
+    "size": "(540, 960)",
+    "transform": "[X: (0.875476, 0.0, 0.483262), Y: (0.161144, 0.942768, -0.291927), Z: (-0.455604, 0.33345, 0.82537), O: (-11.94438, 10.42028, 27.35271)]",
+    "weather": "clear",
+    "width": 7.96999979019165
+  }
+}

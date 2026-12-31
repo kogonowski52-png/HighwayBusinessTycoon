@@ -1,0 +1,38 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 15 FPS...
+12 graj Graj
+World 19 at (486, 864) tier 2 spawning true scale 1.0
+31 tankuj Tankuj
+84 ulepsz Ulepsz · 155 zł
+105 misje Misje
+124 pierwsza Odbierz
+141 druga Odbierz
+152 powrot Zamknij
+165 ekipa Ekipa
+186 zatrudnij Zatrudnij · 90 zł
+244 utarg Kasa · Odbierz 48 zł
+331 kolejny utarg Kasa · Odbierz 50 zł
+447 buduj Buduj
+472 sklep Wybuduj – 110 zł
+504 worker (3.571, 0.0, 2.76)
+566 wide 36.4004096984863 notification -3.46666666666665
+566 restaurant
+619 back-restaurant Zamknij
+642 tap market (415.715, 838.8573)
+666 back-market Zamknij
+688 tap fuel (707.0682, 903.47)
+712 back-fuel Zamknij
+768 returned 18.3008613586426
+Checks { &"ready": true, &"payment": true, &"upgrade": true, &"rewards": true, &"employee": true, &"till": true }
+Full shift true frame 789 stage 16 shots { "01-start": 27, "02-wyplata": 78, "03-poziom2": 100, "04-misje": 119, "05-nagroda": 137, "06-ekipa": 182, "06b-powitanie": 192, "07-praca": 209, "08-kasa": 240, "09-portfel": 255, "09b-plac": 442, "10-buduj": 467, "purchase": 489, "worker": 504, "settled": 530, "panorama": 563, "conditions": 600, "return": 619, "market": 659, "fuel": 705, "close": 766, "11-sklep": 779 }
+--------------------------------------------------------------------------------
+Done recording movie at path: /workspace/scratch/15/overview.avi
+790 frames at 15 FPS (movie length: 00:00:52:10), recorded in 00:11:50 (7% of real-time speed).
+CPU render time: 657.62 seconds (average: 832.43 ms/frame)
+GPU render time: 659.44 seconds (average: 834.73 ms/frame)
+Encoding time: 11.62 seconds (average: 14.71 ms/frame)
+--------------------------------------------------------------------------------

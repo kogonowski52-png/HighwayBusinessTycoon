@@ -1,5 +1,41 @@
 # Raport testów
 
+## Etap 15 · panorama Stacji Północ
+
+[Porównania i film](screenshots/overview/README.md) · [Testy](screenshots/overview/testy.txt) · [Pomiary CSV](screenshots/overview/profil/wyniki.csv) · [Dotyk i warunki PL/EN](screenshots/overview/dotyk/run.txt)
+
+Godot 4.7.2, import projektu i 26/26 zestawów Godota wskazanych w README, testy zaplecza 15/15. Zaliczone m.in. regiony 93/93, pełny świat 55/55, galeria 182/182, wydajność 468/468 i audyt zawartości 4288/4288. Zgodność zapisu beta.2 sprawdzono na kopii profilu z 12 regionami (5/5).
+
+- W oknie GL zaliczono test etapu 14 `northpoint_lakeside` 32/32, test pierwszej zmiany `northpoint_shift_checks` 153/153, gesty `mobile_input_window` 65/65 i `northpoint_acceptance` 33/33. W tych czterech testach okienkowych wyłączono ciągłe renderowanie. Test pierwszej zmiany i test etapu 14 rysują klatki na żądanie. Przejście od „Graj” do sklepu obejmuje sześć kroków samouczka, zatrudnienie i odbiór wpływów. Sprawdzono pomijanie, budowę z katalogu, obsługę obu stanowisk i ograniczony ruch.
+- `northpoint_overview_input` 151/151. W szerokim widoku widać parking, restaurację, motel, myjnię i warsztat. Sprawdzono po 281 szerokości kamery od 18,3 do 46,3 w 9:16 PL i 9:20 EN. Przy powolnym oddalaniu nie stwierdzono ponownego znikania tych pięciu oznaczeń ani przeskoku większego niż 5 jednostek interfejsu na krok 0,1. Żadne z widocznych pól nie przecięło innego przycisku ani HUD-u.
+- Dotknięcie każdego z pięciu znaków otworzyło szczegóły właściwego lokalu z wymaganym poziomem, reputacją i kosztem. Przetestowano cztery kolejne miejsca po przesunięciu kamery oraz przeciąganie od znacznika i na znacznik. Oddzielny profil parkingu sprawdza zamknięcie, młotek z ceną, pobranie 245 zł po potwierdzeniu, poziom 1 po wznowieniu i zieloną strzałkę ulepszenia. Przetestowano progi 1, 15, 35, 65 i 90.
+- Porównania przed i po pochodzą z identycznie inicjalizowanych profili. Porównano rozmiar, ustawienie kamery, pogodę, profil, skalę i ziarno dla każdej pary. Nagranie z nowego profilu używa innych, naturalnych warunków rozgrywki. Movie Maker generuje 486 × 864 przy 15 kl./s według ustawienia nagrywania. Brak pomiaru na telefonie, APK i publikacji.
+
+### Czas klatki i obciążenie
+
+Każdy wiersz podaje p95 w ms w trzech naprzemiennych parach 14 → 15 oraz medianę tych p95, medianę liczby wywołań rysowania i medianę pamięci statycznej silnika w MiB. W każdej próbie użyto GL Compatibility, Mesa llvmpipe LLVM 19.1.7, tego samego środowiska chmurowego, okna 540 × 960, profilu 1, skali 0,88, ziarna 68427, dnia i bezchmurnej pogody. Start, pracownik i sklep zachowują dotychczasowe ujęcia. Panoramę zmierzono osobno po pięciu krokach kółka. Symulacja ma stały krok 1/24 s. Czas rzeczywisty mierzono pomiędzy zakończeniami rysowania, po 10 klatkach rozgrzewki na 40 próbkach w każdym ujęciu. Bazą jest `2ff3869`.
+
+| Scena | Etap | p95 · 1 | p95 · 2 | p95 · 3 | Mediana p95 | Wywołania | MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Start | 14 | 232,446 | 300,253 | 312,817 | 300,253 | 232 | 84,90 |
+| Start | 15 | 209,600 | 238,111 | 250,417 | 238,111 | 222 | 85,07 |
+| Pracownik | 14 | 158,481 | 298,899 | 218,780 | 218,780 | 251 | 92,84 |
+| Pracownik | 15 | 204,680 | 209,991 | 216,406 | 209,991 | 240 | 93,02 |
+| Sklep | 14 | 252,398 | 301,722 | 151,819 | 252,398 | 326 | 101,11 |
+| Sklep | 15 | 161,004 | 174,268 | 308,621 | 174,268 | 323 | 101,41 |
+| Panorama | 14 | 236,019 | 230,613 | 166,202 | 230,613 | 458 | 101,09 |
+| Panorama | 15 | 185,614 | 149,745 | 158,221 | 158,221 | 438 | 101,37 |
+
+| Panorama • próba osobna | p95 [ms] | Wywołania | MiB |
+| --- | ---: | ---: | ---: |
+| Całość | 195,651 | 438 | 101,37 |
+| Bez tabliczek | 192,566 | 438 | 101,37 |
+| Bez grupy Woodland | 287,540 | 412 | 101,37 |
+
+W tabelach podano licznik 3D (`RENDER_INFO_TYPE_VISIBLE`). W dodatkowej próbie `RENDER_INFO_TYPE_CANVAS` pięć znaków zwiększyło liczbę wywołań interfejsu o 10 w [etapie 14](screenshots/overview/profil/canvas-przed.txt) i o 1 w [etapie 15](screenshots/overview/profil/canvas-po.txt). Po ukryciu tabliczek w obu wersjach pozostawało 63 wywołań HUD-u.
+
+W panoramie liczba wywołań spadła z 458 do 438, przy wzroście pamięci statycznej o 0,28 MiB. Mediana p95 spadła o 31,4%. Pojedyncze pomiary znacznie się różnią, np. w trzeciej parze sklep wypadł wolniej. W dodatkowej próbie ukrywano kolejno warstwę przycisków i węzeł Woodland zawierający nowe grupy drzew, krzewów i ich cienie. Pozostałe obiekty sceny i przydzielone zasoby pozostały na miejscu. Wartości z tej pojedynczej próby służą do kontroli zakresu rysowania. Nie wyznaczają stałego kosztu w milisekundach.
+
 ## Etap 14 · widok sklepu nad stawem
 
 [Podgląd gry, film i odtworzenie testów](screenshots/lakeside/README.md) · [Wyniki zestawów](screenshots/lakeside/testy.txt) · [Dane każdej próby](screenshots/lakeside/profil/wyniki.csv)

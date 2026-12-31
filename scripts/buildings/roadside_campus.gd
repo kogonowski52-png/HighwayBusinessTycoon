@@ -61,6 +61,7 @@ var roof_slots: Array[Dictionary] = []
 var annexes: Dictionary = {}
 var annex_stages: Dictionary = {}
 var extra_islands: Dictionary = {}
+var roof_ads: Dictionary[String, Node3D] = {}
 var workshop_shutters: Node3D
 var new_bays: Dictionary = {"charge": [], "truck_park": [], "tires": []}
 var charge_shelters: Array[Node3D] = []
@@ -68,6 +69,7 @@ var charge_screens: Array[Label3D] = []
 var charge_links: Array[Node3D] = []
 
 func _ready() -> void:
+	Art.place(self, "architecture", "terrace")
 	var wash := Art.place(self, "architecture", "wash", WASH_AT)
 	Art.sign(wash, Vector3(0, 2.82, 2.926), "CURRENT WASH", 0.281, CREAM)
 	var kitchen := Art.place(self, "architecture", "restaurant", KITCHEN_AT)
@@ -158,6 +160,8 @@ func update_sites(economy: HbtEconomy) -> void:
 	var roofs_changed := false
 	for id in markers:
 		var level := economy.level(id)
+		if roof_ads.has(id):
+			roof_ads[id].visible = level > 0
 		var marker: Label3D = markers[id]
 		marker.text = Strings.phrase(economy.language, "site_closed") if level == 0 else ""
 		marker.visible = level == 0
@@ -241,17 +245,22 @@ func hose_anchor(visit: HbtVisit) -> Vector3:
 	return island.to_global(Station.HOSE_SOCKET if visit.service == "fuel" else Vector3(.60, 1.09, .145))
 
 func roof_signs() -> void:
+	# Before opening, let the plaque point to the bare roof. Install the
+	# advertising props when the business opens, independently of zoom.
+	for id in ["restaurant", "workshop", "wash"]:
+		roof_ads[id] = Node3D.new()
+		add_child(roof_ads[id])
 	var cup := KITCHEN_AT + Vector3(-.2, 4.36, .51)
-	Kit.cylinder(self, cup, .71, .98, 1.91, Color("fe541c"), 28)
-	Kit.cylinder(self, cup + Vector3.UP, 1.08, 1.06, .23, CREAM, 28)
-	Kit.cylinder(self, cup + Vector3.UP * 1.2, .92, .87, .21, CREAM, 28)
-	Kit.cylinder(self, cup - Vector3.UP * .75, .77, .8, .15, CREAM, 28)
+	Kit.cylinder(roof_ads.restaurant, cup, .71, .98, 1.91, Color("fe541c"), 28)
+	Kit.cylinder(roof_ads.restaurant, cup + Vector3.UP, 1.08, 1.06, .23, CREAM, 28)
+	Kit.cylinder(roof_ads.restaurant, cup + Vector3.UP * 1.2, .92, .87, .21, CREAM, 28)
+	Kit.cylinder(roof_ads.restaurant, cup - Vector3.UP * .75, .77, .8, .15, CREAM, 28)
 	var wheel := WORKSHOP_AT + Vector3(0, 3.85, 2.22)
-	Kit.cylinder(self, wheel, .99, .99, .48, Color("1e2941"), 24).rotation.x = PI/2
-	Kit.cylinder(self, wheel, .68, .68, .52, Color("ffeabe"), 24).rotation.x = PI/2
+	Kit.cylinder(roof_ads.workshop, wheel, .99, .99, .48, Color("1e2941"), 24).rotation.x = PI/2
+	Kit.cylinder(roof_ads.workshop, wheel, .68, .68, .52, Color("ffeabe"), 24).rotation.x = PI/2
 	for i in 5:
 		var a := i * TAU / 5
-		Kit.cylinder(self, wheel + Vector3(.39*cos(a), .39*sin(a), .28), .17, .17, .08,
+		Kit.cylinder(roof_ads.workshop, wheel + Vector3(.39*cos(a), .39*sin(a), .28), .17, .17, .08,
 			Color("244568")).rotation.x = PI/2
 	for i in 3:
 		var bubble := SphereMesh.new()
@@ -259,7 +268,7 @@ func roof_signs() -> void:
 		bubble.height = bubble.radius * 2
 		bubble.radial_segments = 12
 		bubble.rings = 6
-		Kit.mesh(self, bubble, WASH_AT + Vector3(-.9+i*.83, 3.6 + sin(i*2)*.34, 2.22), Color("7feaff"))
+		Kit.mesh(roof_ads.wash, bubble, WASH_AT + Vector3(-.9+i*.83, 3.6 + sin(i*2)*.34, 2.22), Color("7feaff"))
 	for i in 4:
 		var deck := MOTEL_AT + Vector3(-3.52 + i * 1.85, 2.32, 2.44)
 		Kit.box(self, deck, Vector3(1.72,.16,.85), CREAM)

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1188" height="342" viewBox="0 0 1188 342">
+<defs>
+  <linearGradient id="navy" x2="0" y2="1"><stop stop-color="#213c60"/><stop offset=".46" stop-color="#102344"/><stop offset="1" stop-color="#050f28"/></linearGradient>
+  <linearGradient id="rim" x2=".28" y2="1"><stop stop-color="#fffcef"/><stop offset=".42" stop-color="#fff1bc"/><stop offset=".8" stop-color="#d6964b"/><stop offset="1" stop-color="#ffdc97"/></linearGradient>
+  <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffac4"/><stop offset=".33" stop-color="#ffda38"/><stop offset="1" stop-color="#f28605"/></linearGradient>
+  <linearGradient id="silver" x2=".28" y2="1"><stop stop-color="#ffffff"/><stop offset=".49" stop-color="#eee9dc"/><stop offset="1" stop-color="#98aec7"/></linearGradient>
+  <linearGradient id="alloy" x2=".7" y2=".6"><stop stop-color="#e6fcff"/><stop offset=".31" stop-color="#839bbb"/><stop offset=".72" stop-color="#f8f6e8"/><stop offset="1" stop-color="#a7b2c1"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ccfcff"/><stop offset=".47" stop-color="#18caff"/><stop offset=".84" stop-color="#0087ec"/><stop offset="1" stop-color="#0449ae"/></linearGradient>
+  <linearGradient id="lime" x2="0" y2="1"><stop stop-color="#e2ff67"/><stop offset=".45" stop-color="#6dd920"/><stop offset="1" stop-color="#098331"/></linearGradient>
+  <linearGradient id="bun" x2="0" y2="1"><stop stop-color="#fff1a7"/><stop offset=".48" stop-color="#ffae30"/><stop offset=".88" stop-color="#ec6811"/><stop offset="1" stop-color="#ffbd41"/></linearGradient>
+  <g id="board">
+    <path fill="#102037" opacity=".34" d="M5 32 Q5 8 30 8 H78 Q103 8 103 32 V74 Q103 97 80 97 H68 L54 113 40 97 H29 Q5 97 5 74Z"/>
+    <path fill="url(#rim)" stroke="#623a1e" stroke-width="2" d="M5 29 Q5 4 30 4 H78 Q103 4 103 29 V70 Q103 93 80 93 H69 L54 110 39 93 H29 Q5 93 5 70Z"/>
+    <rect x="10" y="9" width="88" height="79" rx="20" fill="url(#navy)" stroke="#734621" stroke-width="1.5"/>
+    <path fill="none" stroke="#fff9dc" stroke-width="2.5" d="M7 39 V28 Q7 6 30 6 H78 Q99 6 101 26"/>
+    <path fill="none" stroke="#63829d" stroke-width="1.7" d="M12 43 V31 Q12 11 32 11 H76 Q93 11 95 27"/>
+    <path fill="#c58640" d="M42 93 H66 L54 106Z"/><path fill="#efc177" d="M44 94 H64 L54 105Z"/>
+  </g>
+  <g id="lock">
+    <path d="M74 68 V62 C74 49 92 49 92 62 V68" fill="none" stroke="#061027" stroke-width="11"/>
+    <path d="M74 68 V62 C74 49 92 49 92 62 V68" fill="none" stroke="#ffd03a" stroke-width="5.6"/>
+    <path d="M74 63 Q74 53 83 53" fill="none" stroke="#fff6ac" stroke-width="2"/>
+    <rect x="69" y="64" width="28" height="23" rx="6" fill="url(#gold)" stroke="#251d20" stroke-width="2.5"/>
+    <path stroke="#fff2a1" stroke-width="2" d="M73 67 H92"/>
+    <path fill="#341d18" d="M80 76 A4.5 4.5 0 1 1 86 76 L87 82 H79Z"/>
+  </g>
+  <g id="level"><path d="M64 70 L80 51 98 70 H89 V86 H72 V70Z" fill="url(#lime)" stroke="#fff5c3" stroke-width="3" stroke-linejoin="round"/></g>
+  <g id="parking">
+    <path fill="#030f1b" d="M29 77 V22 H53 Q76 22 76 41 Q76 60 53 60 H45 V77Z"/>
+    <path fill="url(#silver)" fill-rule="evenodd" stroke="#fff9d9" stroke-width="1.4" d="M30 72 V20 H53 Q74 20 74 38 Q74 56 53 56 H45 V72Z M45 32 V45 H53 Q60 45 60 38 Q60 32 53 32Z"/>
+  </g>
+  <g id="restaurant">
+    <rect x="20" y="44" width="61" height="26" rx="12" fill="#401a0f"/>
+    <rect x="21" y="55" width="58" height="11" rx="6" fill="url(#bun)"/>
+    <path fill="#8d3522" d="M21 45 H81 V56 H22Z"/>
+    <path fill="#ffc21e" d="M20 46 H81 L67 51 54 57 42 51 27 51Z"/>
+    <path stroke="#f34318" stroke-width="6" d="M23 45 H78"/>
+    <path d="M19 38 Q24 34 31 37 T46 37 T62 37 T81 37 L83 43 Q74 48 67 43 T52 43 T35 43 T18 43Z" fill="url(#lime)"/>
+    <path d="M19 35 C20 9 78 8 82 35 Q82 40 73 40 H26 Q18 40 19 35" fill="url(#bun)" stroke="#e78324" stroke-width="1.4"/>
+    <path d="M26 30 Q31 20 47 20" fill="none" stroke="#fff5af" stroke-width="3"/>
+    <path d="M39 28 l3 1 M48 24 l3 -1 M56 31 l2 -2 M65 25 l2 1 M34 33 l3 -1 M68 33 l2 -1" stroke="#fff9cc" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <g id="motel">
+    <rect x="24" y="37" width="54" height="20" rx="7" fill="#bc7441"/>
+    <rect x="25" y="29" width="20" height="15" rx="7" fill="url(#silver)"/>
+    <path fill="url(#rim)" d="M43 32 H64 Q78 32 78 45 V50 H42Z"/>
+    <rect x="24" y="44" width="55" height="10" rx="3" fill="url(#silver)"/>
+    <path d="M22 65 V26 M22 56 H77 M77 56 V32" fill="none" stroke="#a75925" stroke-width="8" stroke-linecap="round"/>
+    <path d="M22 63 V24 M22 55 H77 M77 55 V30" fill="none" stroke="#ffca78" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g id="wash">
+    <path fill="url(#sky)" stroke="#75eaff" stroke-width="2" d="M45 17 C40 32 24 43 24 53 A21 20 0 0 0 66 53 C66 41 50 31 45 17Z"/>
+    <path d="M43 32 Q28 47 33 55" stroke="#d7ffff" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path fill="#fffada" d="M74 15 Q76 29 86 30 Q76 32 74 47 Q71 33 61 30 Q72 27 74 15 M26 20 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z"/>
+  </g>
+  <g id="workshop">
+    <path d="M55 38 Q49 18 71 16 L62 28 69 36 83 26 Q84 48 64 48 L38 73 Q31 80 24 72 Q18 65 25 58Z" stroke="#f3f2e7" stroke-width="1.8" fill="url(#alloy)" stroke-linejoin="round"/>
+    <circle cx="32" cy="65" r="4.3" fill="#0b1930"/><path stroke="#5d708c" stroke-width="3" d="M39 59 L56 42"/>
+  </g>
+  <g id="market">
+    <rect x="24" y="32" width="50" height="35" rx="5" fill="#ffcf83"/>
+    <path fill="#3f7b90" d="M30 43 H47 V57 H30Z M52 42 H66 V67 H52Z"/>
+    <path fill="url(#bun)" d="M18 37 L27 21 H72 L82 37 Q82 46 71 43 Q62 48 56 42 Q46 47 39 43 Q28 47 18 42Z"/>
+    <path fill="#fff9d0" d="M34 21 L30 39 Q33 47 40 41 L43 21Z M55 21 L57 41 Q62 47 68 41 L64 21Z"/>
+  </g>
+  <g id="fuel">
+    <path stroke="#f0ddbe" stroke-width="5" fill="none" d="M58 43 Q72 42 70 56 Q76 62 77 52 V32 L70 25"/>
+    <rect x="26" y="19" width="36" height="48" rx="6" fill="url(#bun)"/>
+    <rect x="32" y="26" width="24" height="15" rx="3" fill="#192739" stroke="white" stroke-width="3"/>
+    <path stroke="#ffdf91" stroke-width="7" d="M21 68 H66"/>
+  </g>
+  <g id="tires">
+    <circle cx="49" cy="45" r="26" fill="#131b24" stroke="#ccdeee" stroke-width="4"/>
+    <circle cx="49" cy="45" r="16" fill="url(#alloy)"/><circle cx="49" cy="45" r="6" fill="#24354d"/>
+    <circle cx="49" cy="45" r="21" fill="none" stroke="#71819c" stroke-width="4" stroke-dasharray="6 7"/>
+  </g>
+  <g id="truck">
+    <rect x="17" y="24" width="38" height="33" rx="5" fill="url(#silver)"/>
+    <path d="M58 30 H72 L84 45 V57 H58Z" fill="url(#bun)"/><path d="M62 35 H70 L77 44 H62Z" fill="#234260"/>
+    <circle cx="30" cy="58" r="7" fill="#121622" stroke="#e4ecfc" stroke-width="4"/>
+    <circle cx="60" cy="58" r="7" fill="#121622" stroke="#e4ecfc" stroke-width="4"/>
+  </g>
+  <g id="layover">
+    <use xlink:href="#parking" transform="translate(22 3) scale(.67)"/>
+    <use xlink:href="#truck" transform="translate(11 31) scale(.66)"/>
+  </g>
+  <g id="charge">
+    <path d="M46 19 H69 L54 39 H73 L34 74 43 51 H25Z" fill="url(#gold)" stroke="#fff2ad" stroke-width="2"/>
+  </g>
+  <g id="boards">
+    <use xlink:href="#board" x="0"/>
+    <use xlink:href="#board" x="108"/>
+    <use xlink:href="#board" x="216"/>
+    <use xlink:href="#board" x="324"/>
+    <use xlink:href="#board" x="432"/>
+    <use xlink:href="#board" x="540"/>
+    <use xlink:href="#board" x="648"/>
+    <use xlink:href="#board" x="756"/>
+    <use xlink:href="#board" x="864"/>
+    <use xlink:href="#board" x="972"/>
+    <use xlink:href="#board" x="1080"/>
+  </g>
+  <g id="locks">
+    <use xlink:href="#lock" x="0"/>
+    <use xlink:href="#lock" x="108"/>
+    <use xlink:href="#lock" x="216"/>
+    <use xlink:href="#lock" x="324"/>
+    <use xlink:href="#lock" x="432"/>
+    <use xlink:href="#lock" x="540"/>
+    <use xlink:href="#lock" x="648"/>
+    <use xlink:href="#lock" x="756"/>
+    <use xlink:href="#lock" x="864"/>
+    <use xlink:href="#lock" x="972"/>
+    <use xlink:href="#lock" x="1080"/>
+  </g>
+  <g id="levels">
+    <use xlink:href="#level" x="0"/>
+    <use xlink:href="#level" x="108"/>
+    <use xlink:href="#level" x="216"/>
+    <use xlink:href="#level" x="324"/>
+    <use xlink:href="#level" x="432"/>
+    <use xlink:href="#level" x="540"/>
+    <use xlink:href="#level" x="648"/>
+    <use xlink:href="#level" x="756"/>
+    <use xlink:href="#level" x="864"/>
+    <use xlink:href="#level" x="972"/>
+    <use xlink:href="#level" x="1080"/>
+  </g>
+  <g id="row">
+    <use xlink:href="#boards"/>
+    <use xlink:href="#parking" x="0"/>
+    <use xlink:href="#restaurant" x="108"/>
+    <use xlink:href="#motel" x="216"/>
+    <use xlink:href="#wash" x="324"/>
+    <use xlink:href="#workshop" x="432"/>
+    <use xlink:href="#market" x="540"/>
+    <use xlink:href="#fuel" x="648"/>
+    <use xlink:href="#tires" x="756"/>
+    <use xlink:href="#truck" x="864"/>
+    <use xlink:href="#layover" x="972"/>
+    <use xlink:href="#charge" x="1080"/>
+  </g>
+</defs>
+<use xlink:href="#row"/>
+<use xlink:href="#locks"/>
+<use xlink:href="#row" y="114"/>
+<use xlink:href="#row" y="228"/>
+<use xlink:href="#levels" y="228"/>
+</svg>

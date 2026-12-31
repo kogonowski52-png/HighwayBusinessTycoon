@@ -608,11 +608,11 @@ func locate_market() -> void:
 	operations.hide_page()
 	select_site("fuel")
 
-func manage_site(id: String) -> void:
+func manage_site(id: String, keep_camera := false) -> void:
 	if economy.district == "north" and id == "market" and economy.tutorial_step == 5:
 		open_page("sites")
 		return
-	select_site(id)
+	select_site(id, keep_camera)
 	open_page("upgrades")
 
 func select_quantity(count: int) -> void:

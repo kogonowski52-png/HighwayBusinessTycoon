@@ -1,5 +1,11 @@
 # Stan projektu
 
+## Etap 15 · panorama i kolejny biznes
+
+Na gałęzi `feature/northpoint-overview` od etapu 14 (`2ff3869`) można po otwarciu sklepu oddalić kamerę i rozpoznać pięć najbliższych miejsc. Również po przesunięciu mapy działają tabliczki kolejnych placówek. Wiersze wymagań i ceny pochodzą z dotychczasowego panelu. Obowiązują te same zasady budowy, progi rozwoju oraz format zapisów. Zmiany wyglądu i zachowania kamery dotyczą Stacji Północ. Bez zmian w pozostałych regionach, monetyzacji i wydaniu.
+
+[Galeria, film i odtwarzanie testów](screenshots/overview/README.md) obejmują działającą scenę 3D i oddzielny profil testowy parkingu. Pomiar na urządzeniu mobilnym pozostaje otwarty. Etap bez APK i scalania z `main`.
+
 ## Etap 14 · sklep nad stawem
 
 Gałąź `feature/northpoint-lakeside` rozwija etap 13 z `57778b8`. W dotychczasowym kadrze widać wejście do sklepu, pracownika i brzeg stawu. Zmienione modele i materiały działają podczas gry, również po wczytaniu. Plan placu, drogi, sterowanie, kamera gry, zapis, ekonomia, samouczek, monetyzacja i inne regiony pozostały bez zmian. Gałąź jest oddzielna od `main`. Bez APK i publikacji wydania.

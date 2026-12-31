@@ -8,6 +8,11 @@ const Geometry = preload("res://data/visual/business_bounds.gd")
 const HAMMER = preload("res://assets/ui/business/hammer.png")
 const ARROW = preload("res://assets/icons/upgrade.svg")
 const LOCK = preload("res://assets/ui/business/locked.png")
+const SIGNS = preload("res://assets/ui/northpoint/signs.svg")
+const COLUMNS := ["parking", "restaurant", "motel", "wash", "workshop", "market",
+	"fuel", "tires", "truck", "truck_park", "charge"]
+const ROWS := ["locked", "built", "upgrade"]
+const TILE := Vector2(108, 114)
 const ELEVATION := {"fuel": 4.55, "market": 3.6, "parking": 2.9, "wash": 3.5, "truck": 5.7,
 	"workshop": 4.2, "restaurant": 3.6, "tires": 3.55, "truck_park": 3.12, "motel": 4.7, "charge": 2.12}
 
@@ -26,9 +31,21 @@ func bind_to(game: Node3D) -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for id in game.economy.facilities:
 		var pin: Button = hud.action(root, 86, 83, false)
-		pin.pressed.connect(controller.manage_site.bind(id))
+		pin.pressed.connect(open_site.bind(id))
 		pin.hide()
 		buttons[id] = pin
+
+func open_site(id: String) -> void:
+	# Leave the other venues in reach when closing a sheet on a player-zoomed map.
+	var keep: bool = controller.economy.district == "north" and controller.camera_rig.adjusted and controller.camera_rig.zoom >= 27.0
+	controller.manage_site(id, keep)
+
+func sign_tile(id: String, state: String) -> AtlasTexture:
+	var tile := AtlasTexture.new()
+	tile.atlas = SIGNS
+	tile.region = Rect2(TILE * Vector2(COLUMNS.find(id), ROWS.find(state)), TILE)
+	tile.filter_clip = true
+	return tile
 
 func refresh() -> void:
 	var store: HbtEconomy = controller.economy
@@ -40,27 +57,56 @@ func refresh() -> void:
 		var pin: Button = buttons[id]
 		var changed: bool = states.get(id) != state
 		if changed:
+			pin.remove_theme_constant_override("outline_size")
 			var tint: Texture2D = hud.ACTION if state == "build" else hud.UPGRADE if state == "upgrade" else hud.CREAM_BUTTON
 			var skin: StyleBox = hud.style(Color("#dddccf"), Color("#929b91"), 20, 7) if state == "locked" else hud.sculpted(tint, 32, 8)
-			if state == "upgrade":
+			var plaque := store.district == "north" and id in COLUMNS and state in ROWS
+			if plaque or state == "upgrade":
 				skin = StyleBoxEmpty.new()
 			for mode in ["normal", "hover", "pressed"]:
 				pin.add_theme_stylebox_override(mode, skin)
 			var picture: Texture2D = HAMMER if state == "build" else LOCK if state == "locked" else ARROW if state == "upgrade" else hud.ROAD
-			hud.button_art(pin, picture, 58 if state == "upgrade" else 48)
+			pin.custom_minimum_size = Vector2(163 if state == "build" else 82, 83)
+			pin.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER if plaque else HORIZONTAL_ALIGNMENT_LEFT
+			if plaque:
+				pin.custom_minimum_size = Vector2(102, 108)
+				hud.button_art(pin, sign_tile(id, state), 102)
+			else:
+				hud.button_art(pin, picture, 58 if state == "upgrade" else 48)
 			for color_key in ["font_color", "font_hover_color", "font_pressed_color"]:
 				pin.add_theme_color_override(color_key, hud.CREAM if state == "build" else hud.INK)
-			pin.custom_minimum_size.x = 163 if state == "build" else 82
 			states[id] = state
 		var amount: String = controller.money(quote.cost) if state == "build" else ""
 		if state == "locked" and id == "market" and store.district == "north" and store.tutorial_step == 5:
 			amount = controller.site_name(id)
+		if id == "market" and state == "locked" and store.district == "north":
+			pin.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER if amount.is_empty() else HORIZONTAL_ALIGNMENT_LEFT
+			if not amount.is_empty():
+				pin.add_theme_color_override("font_color", hud.CREAM)
+				pin.add_theme_color_override("font_outline_color", hud.INK)
+				pin.add_theme_constant_override("outline_size", 9)
+			else:
+				pin.remove_theme_constant_override("outline_size")
 		if changed or pin.text != amount:
 			pin.text = amount
 			pin.reset_size()
 		var description := "site_ready" if state == "build" else "site_closed" if state == "locked" \
 			else "site_upgrade_pin" if state == "upgrade" else "site_manage"
 		pin.tooltip_text = controller.site_name(id) + " · " + controller.t(description)
+		pin.accessibility_name = pin.tooltip_text
+
+# Solve in screen units. Sliding up against an earlier sign instead of skipping
+# a whole row keeps both pointers close to their roofs during a slow pinch.
+func near_roof(rect: Rect2, occupied: Array[Rect2], safe: Rect2) -> Rect2:
+	var desired := rect.position
+	rect.position = desired.clamp(safe.position, safe.end - rect.size)
+	for earlier in occupied:
+		if rect.intersects(earlier):
+			var shift := earlier.end.y if rect.get_center().y > earlier.get_center().y else earlier.position.y - rect.size.y
+			rect.position.y = shift
+	if rect.position.distance_to(desired) > 46.0:
+		return Rect2()
+	return rect
 
 func _process(_delta: float) -> void:
 	if controller == null:
@@ -78,6 +124,7 @@ func _process(_delta: float) -> void:
 		if id not in order and (controller.overview or states.get(id) == "locked"):
 			order.append(id)
 	var occupied: Array[Rect2] = []
+	var safe := get_viewport().get_visible_rect().grow(-12.0)
 	var shown := {}
 	for id: String in order:
 		var pin: Button = buttons[id]
@@ -86,7 +133,11 @@ func _process(_delta: float) -> void:
 			target.y += 1.65
 		var center := lens.unproject_position(target)
 		var rect := Rect2(center - pin.size * 0.5, pin.size)
-		if lens.is_position_behind(target) or not get_viewport().get_visible_rect().grow(-12.0).encloses(rect) \
+		if controller.economy.district == "north":
+			if states.get(id) == "locked":
+				rect.position.y -= 2 if id in ["parking", "wash"] else 16
+			rect = near_roof(rect, occupied, safe)
+		if not rect.has_area() or lens.is_position_behind(target) or not safe.encloses(rect) \
 			or hud.overlaps_world(rect) or occupied.any(func(other: Rect2) -> bool: return other.intersects(rect)):
 			continue
 		pin.position = rect.position
@@ -95,7 +146,18 @@ func _process(_delta: float) -> void:
 	for id: String in buttons:
 		buttons[id].visible = shown.has(id)
 
+func pin_at(point: Vector2) -> Button:
+	for pin: Button in buttons.values():
+		if pin.is_visible_in_tree() and pin.get_global_rect().has_point(point):
+			return pin
+	return null
+
 func tap_world(point: Vector2) -> bool:
+	if controller.economy.district == "north":
+		var pin := pin_at(point)
+		if pin:
+			pin.pressed.emit()
+			return true
 	var lens: Camera3D = controller.camera
 	var from := lens.project_ray_origin(point)
 	var to := from + lens.project_ray_normal(point) * lens.far
@@ -124,7 +186,7 @@ func tap_world(point: Vector2) -> bool:
 	if picked == controller.selected and hud.management_collapsed:
 		controller.select_site(picked)
 	else:
-		controller.manage_site(picked)
+		open_site(picked)
 	return true
 
 func hits_station(from: Vector3, to: Vector3) -> bool:

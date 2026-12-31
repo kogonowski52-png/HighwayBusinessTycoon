@@ -1,0 +1,47 @@
+Godot 4.7.2 · Stacja Północ · etap 15
+
+README
+0 economy_checks Economy, save and offline: 70/70 passed
+0 dispatch_routes Traffic and reservations: 30/30 passed
+0 art_gallery Visual QA: 182/182 passed
+0 station_smoke Station gameplay: 28/28 passed
+0 career_checks Career, specialists and migration: 210/210 passed
+0 presentation_checks Presentation data and persistence: 278/278 passed
+0 career_window Career playthrough: 46/46 passed
+0 presentation_recording Cold title launch: passed
+0 presentation_window Presentation playthrough: 50/50 passed
+0 expedition_checks World expansion, accounting and special programs: 82/82 passed
+0 expedition_window Expansion window: 51/51 passed
+0 regional_checks Regional routes, trades and independent estates: 93/93 passed
+0 balance_simulation Balance regression: 45/45 passed
+0 desert_balance Desert balance: 45/45 passed
+0 campaign_balance Free campaign balance: 45/45 passed
+0 frontier_rules World Expansion accounting, events and sustained traffic: 151/151 passed
+0 estate_checks Estate design, infrastructure, marketing and satisfaction: 95/95 passed
+0 transport_checks Transport fleet and contracts: 104/104 passed
+0 practice_checks Precision refueling, wash and cargo practice: 22/22 passed
+0 interior_loading Canceled interior stream: 2/2 passed
+0 monetization_checks Monetization, saves and SDK boundaries: 120/120 passed
+0 commerce_window Commerce, first-touch ads and native boundaries: 54/54 passed
+0 performance_checks Stage 7 rendering, lifecycle, arithmetic and stressed traffic: 468/468 passed
+0 fleet_profile Fleet CPU comparison: 4/4 passed
+0 world Free campaign balance: 55/55 passed
+0 monetization_balance Four monetization balance scenarios: 20/20 passed
+
+EXTRA
+0 northpoint_upgrade Northpoint first upgrade: 30/30 passed
+0 northpoint_acceptance Northpoint acceptance: 33/33 passed
+0 release_inventory Release resource and locale audit: 4288/4288 passed
+0 mobile_input_window Mobile gestures and business construction: 62/62 passed
+0 northpoint_shift_hose Northpoint attendant hose: 33/33 passed
+0 northpoint_shift_checks Northpoint first shift: 134/134 passed
+15/python.log  Ran 15 tests in 1.591s OK
+15/save.log  Beta.2 save compatibility: 5/5 passed
+15/shift.log  Full shift true frame 1783 stage 16 shots {  } Checks { &"ready": true, &"payment": true, &"upgrade": true, &"rewards": true, &"employee": true, &"till": true }
+on-demand/northpoint_shift_checks.log  Northpoint first shift: 153/153 passed
+testy/mobile_input_window.log  Mobile gestures and business construction: 65/65 passed
+testy/northpoint_acceptance.log  Northpoint acceptance: 33/33 passed
+lakeside/run.log  Northpoint: 32/32 passed
+po/run.log  Northpoint: 23/23 passed
+dotyk/run.log  Northpoint: 151/151 passed
+film/run.log  Full shift true frame 789 stage 16 shots { "01-start": 27, "02-wyplata": 78, "03-poziom2": 100, "04-misje": 119, "05-nagroda": 137, "06-ekipa": 182, "06b-powitanie": 192, "07-praca": 209, "08-kasa": 240, "09-portfel": 255, "09b-plac": 442, "10-buduj": 467, "purchase": 489, "worker": 504, "settled": 530, "panorama": 563, "conditions": 600, "return": 619, "market": 659, "fuel": 705, "close": 766, "11-sklep": 779 }

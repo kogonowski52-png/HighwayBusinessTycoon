@@ -1,5 +1,9 @@
 # Licencje zasobów
 
+## Etap 15 · panorama Stacji Północ
+
+Autorski atlas wektorowy `assets/ui/northpoint/signs.svg` zawiera 11 symboli w trzech wariantach. Stan budowy nadal korzysta z młotka projektu. Modele `landscape/overview.glb` i `architecture/terrace.glb` powstają w Blenderze z `tools/art/overview.py` i narzędzi projektu. Materiał `north_woods.gdshader` wykorzystuje istniejące sterowanie ruchem. Film i zrzuty powstały w Godocie. Ilustracja użytkownika służy wyłącznie do porównania poza repozytorium. Nie dodano zewnętrznych bibliotek ani zasobów.
+
 ## Etap 14 · sklep nad stawem
 
 Modele sklepu, motelu i warsztatu wykorzystują autorskie bryły z `tools/art/architecture.py` i `premium_facades.py`. Nowa witryna, chodnik i roślinność powstają w Blenderze z `tools/art/lakeside.py`. Miniatury sklepu do HUD-u i katalogu wyrenderowano w Godocie z tych samych modeli za pomocą `render_shift.gd` i `render_business_cards.gd`. Materiał stawu korzysta z istniejącej tekstury `paving_noise.png`. Obrazy w repozytorium i film pochodzą z gry. Dostarczona ilustracja pozostała poza repozytorium.

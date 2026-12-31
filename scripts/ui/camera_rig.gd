@@ -142,6 +142,12 @@ func zoom_at(multiplier: float, position: Vector2) -> void:
 func _input(event: InputEvent) -> void:
 	if is_instance_valid(controller) and controller.practice_open():
 		return
+	# A touch beginning on a North sign can still become a pan or a pinch.
+	# Let the same gesture recognizer resolve it on release, before Button grabs it.
+	if event is InputEventScreenTouch and event.pressed and controller != null and controller.mounted \
+			and controller.economy.district == "north" and controller.site_buttons.pin_at(event.position):
+		_unhandled_input(event)
+		return
 	if event is InputEventScreenTouch and not event.pressed and pointers.has(event.index):
 		var tap: bool = not event.canceled and pointers.size() == 1 and not touch_moved \
 			and touch_origin.distance_to(event.position) < TAP_DISTANCE

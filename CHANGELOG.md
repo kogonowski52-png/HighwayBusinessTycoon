@@ -1,5 +1,11 @@
 # Historia zmian
 
+## Etap 15 · feature/northpoint-overview
+
+- Na Stacji Północ każda z 11 placówek ma własny symbol. Kłódka oznacza brakujące warunki, młotek z ceną pozwala przejść do budowy, a zielona strzałka oznacza dostępne ulepszenie. Dotknięcie tabliczki otwiera szczegóły. Wydatek zatwierdza się w panelu.
+- Przy ręcznym oddaleniu wybór obiektu zachowuje widok placu. Przeciąganie od tabliczki korzysta z gestów mapy. Przy krawędzi ekranu i blisko drugiego symbolu tabliczka może przesunąć się o niewielką odległość.
+- Za stawem pojawiły się grupy świerków z prześwitami, złote drzewa, kwitnące krzewy i głazy. Na placu widać nowe pasy parkingowe, markizę, kwietniki, obramowanie myjni i słupki warsztatu. Kubek, koło i bąbelki pojawiają się na dachach po otwarciu lokali.
+
 ## Etap 14 · feature/northpoint-lakeside
 
 - Po zakupie sklep zyskuje szyld z zaokrąglonym obramowaniem i pasiastą markizę. Za szybą widać półki, opakowania i oświetlone wnętrze. Przy wejściu stoją skrzynka owoców i donica. Zaktualizowano też miniatury w HUD-zie, katalogu i panelu przebudowy.
