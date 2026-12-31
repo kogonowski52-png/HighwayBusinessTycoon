@@ -1,5 +1,23 @@
 # Raport testów
 
+## Etap 13 · pierwsza zmiana
+
+Od „Graj” do zatrudnienia minęło 11,60 s, a do zakupu sklepu 30,67 s. Pierwsze 120 zł i 35 zł od klienta dały 155 zł. Po zakupie poziomu 2 portfel pokazał 0 zł. W osobnym przejściu z drugim ręcznym tankowaniem liczba klatek z rozbieżnym saldem po pierwszej wypłacie wyniosła 0.
+
+- Import projektu, 26 zestawów Godota z README i 15 testów zaplecza zakończone powodzeniem. Kopia zapisu beta.2 przeszła 5/5, kontrola zasobów i języków 4276/4276.
+- W oknie graficznym próba pełnej zmiany i wznawiania przeszła 153/153, pierwsza rozbudowa 40/40, odbiór stacji 59/59, a gesty i katalog 72/72. Testy w oknie obejmują zapis zrzutów.
+- Próba kroków 3–6 bez okna przeszła 134/134. Sprawdzono obie kolejności nagród, wznowienie po jednej z nich, zatrudnienie w trakcie ręcznej obsługi, przychód po wznowieniu, dwukrotne dotknięcia i zakup z ręcznym zoomem.
+- Kontrola obsługi i dwóch stanowisk przeszła 33/33. Pierwsza próba ujawniła przecinanie tyłu sześciu dłuższych nadwozi. Po zmianie przebiegu węża nie wykryto wejścia w sprawdzane obrysy. Badano siedem modeli aut w 362 pozycjach tankowania. Kontrola obejmuje próbki odcinków i uproszczone bryły.
+- [Filmy, surowe dane, porównania i procedura](screenshots/first-shift/README.md). Godot 4.7.2, GL Compatibility i programowy Mesa llvmpipe w Xvfb. Strzałki prowadzą od wersji `c5bd579` do etapu 13.
+
+| Scena | Rysowania | Pamięć statyczna MiB | p95 klatki w ms |
+|---|---:|---:|---:|
+| Start | 237 → 237 | 85,14 → 85,30 | 231,95 → 245,68 |
+| Pracownik przy aucie | 260 → 256 | 91,74 → 93,18 | 161,06 → 149,00 |
+| Otwarty sklep | 341 → 344 | 97,03 → 101,45 | 240,94 → 370,94 |
+
+Pomiary dotyczą całego okna. Współdzielony procesor wpływa na p95. Xvfb zgłosił brak obsługi ustawienia V-Sync. Nie wykonano pomiaru na telefonie, eksportu APK ani wydania.
+
 ## Etap 12 · wypłata i rozbudowa
 
 - Import zakończony. Wszystkie 26 zestawów Godota z głównego bloku README i 15 testów zaplecza przeszło. Po ostatnich poprawkach aut powtórzono pięć zestawów dotyczących stacji, grafiki, kariery, prezentacji i wydajności. Audyt zasobów i lokalizacji przeszedł 4233/4233.

@@ -199,7 +199,7 @@ func drive_on_dust(enabled: bool, at: Vector3) -> void:
 	if dust.emitting:
 		dust.position = at + Vector3(0, 0.14, 0)
 
-func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63), second := false, north_guest := false) -> void:
+func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63), second := false, north_guest := false, filler_x := 0.0) -> void:
 	var line := second_hose if second else hose
 	var reel: MultiMeshInstance3D = reels[int(second)] if batch_hoses else null
 	if reel:
@@ -213,9 +213,21 @@ func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63
 	if north_guest:
 		guide = Vector3(2.36, .12, start.z + .51)
 		control = Vector3(2.51, -.18, grip.z + .20)
+	# Longer cars fill the gap next to the cabinet. Run the hose along the
+	# island first, then turn around the rear bumper before lifting the handle.
+	var long_car := north_guest and filler_x > 2.5
+	var corner := Vector3(filler_x + .13, .45, 1.625)
+	var to := start
 	for index in range(line.size()):
-		var from := start.bezier_interpolate(guide, control, grip, index / float(line.size()))
-		var to := start.bezier_interpolate(guide, control, grip, (index + 1) / float(line.size()))
+		var from := to
+		if not long_car:
+			to = start.bezier_interpolate(guide, control, grip, (index + 1) / float(line.size()))
+		elif index < 5:
+			to = start.bezier_interpolate(Vector3(start.x - .28, .96, 1.62),
+				Vector3(start.x - .04, .6, 1.625), corner, (index + 1) / 5.0)
+		else:
+			to = corner.bezier_interpolate(corner + Vector3(.38, -.12, .01),
+				grip + Vector3(-.25, -1.02, -.64), grip, (index - 4) / float(line.size() - 5))
 		var span := to - from
 		var piece := line[index]
 		piece.position = (from + to) * 0.5

@@ -19,6 +19,7 @@ const Practice = preload("res://scripts/challenges/service_practice.gd")
 const Logistics = preload("res://scripts/ui/logistics_pages.gd")
 const Expedition = preload("res://scripts/ui/expedition_pages.gd")
 const TouchScroll = preload("res://scripts/ui/touch_scroll.gd")
+const Shift = preload("res://scripts/ui/first_shift.gd")
 const BusinessDirectory = preload("res://scripts/ui/business_directory.gd")
 
 var controller: Node3D
@@ -276,6 +277,10 @@ func refresh() -> void:
 	upgrade_counts.clear()
 	header.text = controller.t(page + "_header")
 	page_icon.texture = theme_source.NAV.get(page, theme_source.CASH if page == "offline" else theme_source.UPGRADE_ART)
+	if store.district == "north" and ((page == "goals" and store.tutorial_step in [2,3]) \
+			or (page == "team" and store.tutorial_step == 3) or (page == "sites" and store.tutorial_step == 5)):
+		header.text = controller.t("nav_" + page)
+		page_icon.texture = theme_source.DOCK_ART[page]
 	back.text = controller.t("close")
 	if page == "manager_detail":
 		back.text = "←"
@@ -504,6 +509,9 @@ func show_team() -> void:
 	var employees: Array = store.crew[id]
 	var cap := store.capacity(id)
 	apply_layout()
+	if id == "fuel" and store.district == "north" and store.tutorial_step == 3 and employees.is_empty():
+		Shift.hire(self, store)
+		return
 	var summary := feature(theme_source.STAFF, controller.site_name(id),
 		controller.t("crew_capacity") % [employees.size(), cap, controller.t("role_" + facility.role)])
 	var cost := store.recruit_cost(id)
@@ -560,15 +568,20 @@ func show_goals() -> void:
 	if controller.ads.available() and controller.ads.playable("mission", controller.last_mission):
 		button(rows, controller.t("offer_mission"), premium.select_offer.bind("mission", controller.last_mission))
 	section_tabs(["career", "chapters", "events_tab"], goals_tab, switch_goals)
+	var store: HbtEconomy = controller.economy
+	var guided := store.district == "north" and store.tutorial_step in [2,3] and goals_tab == "career"
+	if guided:
+		Shift.rewards(self, store)
 	var award_shelf := button(rows, controller.t("achievements_header"), show_page.bind("achievements"))
 	theme_source.button_art(award_shelf, theme_source.REPUTATION, 58)
-	var store: HbtEconomy = controller.economy
 	match goals_tab:
 		"chapters": show_chapter(store)
 		"events_tab": show_event(store)
 		"career":
 			show_player_rank(store)
 			for item in store.milestones:
+				if guided and item.id in ["first", "upgrade"]:
+					continue
 				show_mission(store, item, controller.t("objective_" + item.id), true)
 
 func show_player_rank(store: HbtEconomy) -> void:

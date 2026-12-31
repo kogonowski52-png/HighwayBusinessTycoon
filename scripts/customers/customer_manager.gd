@@ -13,6 +13,7 @@ const ROLE_PROPS := {"driver": "Nozzle", "attendant": "Nozzle", "wash_worker": "
 @export var role := "driver"
 
 var north_guest := false
+var north_attendant := false
 var skeleton: Skeleton3D
 var animation := AnimationPlayer.new()
 var prop: BoneAttachment3D
@@ -26,9 +27,10 @@ var stripe: BoneAttachment3D
 var marking := ""
 
 func _ready() -> void:
-	var visual := Art.place(self, "characters", "driver_north" if north_guest else role)
+	var model := "driver_north" if north_guest else "attendant_north" if north_attendant else role
+	var visual := Art.place(self, "characters", model)
 	visual.scale = Vector3(1.055, 1.095, 1.055)
-	if north_guest:
+	if north_guest or north_attendant:
 		Finish.enamel(visual)
 		visual.scale = Vector3(1.13, .933, 1.13)
 		Finish.footprints(self, [
@@ -40,7 +42,7 @@ func _ready() -> void:
 	skeleton = visual.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	skeleton.add_child(animation)
 	animation.root_node = NodePath("..")
-	animation.add_animation_library("", Clips.library(skeleton))
+	animation.add_animation_library("", Clips.attendant_library(skeleton) if north_attendant else Clips.library(skeleton))
 	var tool: String = ROLE_PROPS.get(role, "Clipboard" if Managers.ROSTER.has(role) else "")
 	if not tool.is_empty():
 		attach_prop(tool)

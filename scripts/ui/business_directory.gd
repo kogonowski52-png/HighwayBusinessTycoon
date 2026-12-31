@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Shift = preload("res://scripts/ui/first_shift.gd")
 const FILTERS := ["sites_all", "sites_available", "sites_built", "sites_locked"]
 
 var panel: CanvasLayer
@@ -48,6 +49,10 @@ func draw() -> void:
 		var tier := economy.level(id)
 		var quote := economy.construction_quote(id)
 		var group := "sites_built" if tier > 0 else "sites_available" if quote.ready else "sites_locked"
+		if id == "market" and economy.district == "north" and economy.tutorial_step == 5 and tier == 0:
+			if filter in ["sites_all", group]:
+				Shift.market(panel, quote)
+			continue
 		groups[group].append({"id": id, "tier": tier, "quote": quote})
 	var sections: Array = groups.keys() if filter == "sites_all" else [filter]
 	for section: String in sections:

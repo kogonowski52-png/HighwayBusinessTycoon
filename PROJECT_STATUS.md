@@ -1,5 +1,11 @@
 # Stan projektu
 
+## Etap 13 · pierwsza zmiana na Stacji Północ
+
+Na gałęzi `feature/northpoint-first-shift` można przejść od „Graj” do otwarcia sklepu. W Misjach gracz odbiera po kolei nagrody za pierwszego klienta i drugi poziom stacji. W Ekipie zatrudnia pracownika, który sam obsługuje samochody. Utarg pozostaje w kasie do odbioru. Ostatni krok prowadzi przez Buduj do sklepu na placu. Można nadal wybrać ręczne tankowanie albo pominąć samouczek.
+
+[Zrzuty z Godota, nagrania obu ścieżek i pomiary](screenshots/first-shift/README.md) dotyczą gałęzi wyprowadzonej z `c5bd579`. Bez zmian gospodarki, zapisów, pozostałych regionów, zakupów i konfiguracji wydania. Nie przygotowano APK ani wydania. Pomiary wykonano na programowym rendererze, weryfikacja na telefonie pozostaje otwarta.
+
 ## Etap 12 · wypłata i pierwsze ulepszenie
 
 Gałąź `feature/northpoint-first-upgrade` rozwija Stację Północ z `8b35dc9`. Po pierwszej sprzedaży gracz widzi całe 155 zł razem z aktywnym zakupem. Po wydaniu pieniędzy saldo spada do zera. Od poziomu 2 na wiacie świeci znak z sześcioma lampami. Poziom 15 pozostaje progiem drugiego stanowiska.

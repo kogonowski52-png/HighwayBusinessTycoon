@@ -16,6 +16,7 @@ var staff: Dictionary = {}
 var directors: Dictionary = {}
 var manual: Dictionary = {}
 var visitors: Dictionary = {}
+var welcome_left := 0.0
 var visual_area := ViewVolume.new()
 
 func actor_count() -> int:
@@ -30,7 +31,12 @@ func roster(economy: HbtEconomy) -> void:
 			staff[id] = []
 		for index in range(staff[id].size(), economy.crew[id].size()):
 			var profile: HbtService = economy.facilities[id]
-			staff[id].append(person(profile.role, standby(id, index)))
+			var local: bool = routes == Routes and id == "fuel"
+			var actor := person(profile.role, standby(id, index), local)
+			staff[id].append(actor)
+			if local:
+				actor.rotation.y = -.36
+				actor.skeleton.skeleton_updated.connect(get_parent().sync_guest_tool)
 		for index in economy.crew[id].size():
 			var details: Dictionary = economy.crew[id][index]
 			staff[id][index].show_rank(details.rank, details.get("specialty", ""))
@@ -77,11 +83,45 @@ func update(economy: HbtEconomy, dispatch: HbtDispatch, delta: float) -> void:
 	for id in staff:
 		for index in range(staff[id].size()):
 			var job: HbtVisit = jobs.get(identity(id, index))
-			walk_to_work(staff[id][index], job, standby(id, index), economy.facilities[id].task, delta)
+			var actor: Actor = staff[id][index]
+			if actor.north_attendant:
+				attend(actor, job, index, delta, economy.low_power)
+			else:
+				walk_to_work(actor, job, standby(id, index), economy.facilities[id].task, delta)
 	for id in directors:
 		var job: HbtVisit = assignments.get(id)
 		var task: String = "service" if job == null else economy.facilities[job.service].task
 		walk_to_work(directors[id], job, manager_post(id), task, delta)
+
+func greet() -> void:
+	welcome_left = .68
+	staff.fuel[0].play("service", 0.0)
+
+func attend(actor: Actor, job: HbtVisit, index: int, delta: float, still: bool) -> void:
+	set_detail(actor)
+	if index == 0 and welcome_left > 0.0:
+		welcome_left = maxf(0, welcome_left - delta) if not still else 0.0
+		if welcome_left > 0.0:
+			return
+	var target := standby("fuel", index)
+	if job:
+		target = get_parent().filler_position(job) if job.bay == 0 else routes.worker_at("fuel", job.bay)
+	# Pass in front of parked cars if the dispatcher switches bays.
+	var way := target
+	if absf(target.x - actor.position.x) > .42 and (actor.position.x < 0 or target.x < 0):
+		way.z = 4.30
+		if actor.position.z < 4.24:
+			way.x = actor.position.x
+	var offset := way - actor.position
+	actor.position = target if still else actor.position.move_toward(way, delta * 3.24)
+	var walking := actor.position.distance_to(target) > .04
+	var yaw := atan2(offset.x, offset.z) if walking else -.36
+	if job and not walking:
+		yaw = -1.34 if job.bay == 0 else -2.22
+	if walking and job and way == target:
+		yaw = lerp_angle(yaw, -1.34 if job.bay == 0 else -2.22, 1.0 - smoothstep(.08, .73, offset.length()))
+	actor.rotation.y = yaw if still else lerp_angle(actor.rotation.y, yaw, minf(delta * 14, 1.0))
+	actor.play("walk" if walking else "fuel" if job else "idle")
 
 func walk_to_work(actor: Actor, job: HbtVisit, post: Vector3, task: String, delta: float) -> void:
 	set_detail(actor)
@@ -126,9 +166,10 @@ func performer(visit: HbtVisit) -> Node3D:
 		return staff[visit.service][visit.worker]
 	return directors.get(visit.director, manual.get(visit.number))
 
-func person(role: String, at: Vector3) -> Actor:
+func person(role: String, at: Vector3, local := false) -> Actor:
 	var figure := Actor.new()
 	figure.role = role
+	figure.north_attendant = local
 	figure.position = at
 	add_child(figure)
 	return figure
@@ -137,6 +178,8 @@ func identity(id: String, index: int) -> String:
 	return "%s:%d" % [id, index]
 
 func standby(id: String, index: int) -> Vector3:
+	if routes == Routes and id == "fuel":
+		return Vector3(4.09, 0, 3.91) if index == 0 else Vector3(-2.2, 0, 4.26)
 	return routes.worker_at(id, index) + Vector3(0.63, 0, -0.76)
 
 func manager_post(id: String) -> Vector3:

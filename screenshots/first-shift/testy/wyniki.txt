@@ -1,0 +1,169 @@
+README · Godot 4.7.2 · status procesu 0 oznacza powodzenie
+0 economy_checks Economy, save and offline: 70/70 passed
+0 dispatch_routes Traffic and reservations: 30/30 passed
+0 station_smoke Station gameplay: 28/28 passed
+0 art_gallery Visual QA: 182/182 passed
+0 career_checks Career, specialists and migration: 210/210 passed
+0 presentation_checks Presentation data and persistence: 278/278 passed
+0 career_window Career playthrough: 46/46 passed
+0 presentation_recording Cold title launch: passed
+0 presentation_window Presentation playthrough: 50/50 passed
+0 expedition_checks World expansion, accounting and special programs: 82/82 passed
+0 expedition_window Expansion window: 51/51 passed
+0 regional_checks Regional routes, trades and independent estates: 93/93 passed
+0 balance_simulation Balance regression: 45/45 passed
+0 desert_balance Desert balance: 45/45 passed
+0 frontier_rules World Expansion accounting, events and sustained traffic: 151/151 passed
+0 transport_checks Transport fleet and contracts: 104/104 passed
+0 estate_checks Estate design, infrastructure, marketing and satisfaction: 95/95 passed
+0 practice_checks Precision refueling, wash and cargo practice: 22/22 passed
+0 interior_loading Canceled interior stream: 2/2 passed
+0 campaign_balance Free campaign balance: 45/45 passed
+0 monetization_checks Monetization, saves and SDK boundaries: 120/120 passed
+0 commerce_window Commerce, first-touch ads and native boundaries: 54/54 passed
+0 performance_checks Stage 7 rendering, lifecycle, arithmetic and stressed traffic: 468/468 passed
+0 fleet_profile Fleet CPU comparison: 4/4 passed
+0 world Free campaign balance: 55/55 passed
+0 monetization_balance Four monetization balance scenarios: 20/20 passed
+
+Kontrole po poprawkach
+0 station_smoke Station gameplay: 28/28 passed
+0 career_window Career playthrough: 46/46 passed
+0 presentation_window Presentation playthrough: 50/50 passed
+0 art_gallery Visual QA: 182/182 passed
+0 performance_checks Stage 7 rendering, lifecycle, arithmetic and stressed traffic: 468/468 passed
+0 northpoint_shift_hose Northpoint attendant hose: 33/33 passed
+0 northpoint_upgrade Northpoint first upgrade: 30/30 passed
+0 northpoint_acceptance Northpoint acceptance: 33/33 passed
+0 release_inventory Release resource and locale audit: 4276/4276 passed
+0 northpoint_shift_checks Northpoint first shift: 134/134 passed
+0 mobile_input_window Mobile gestures and business construction: 62/62 passed
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Beta.2 save compatibility: 5/5 passed
+......Purchase finalization deferred
+.Purchase finalization deferred
+........
+----------------------------------------------------------------------
+Ran 15 tests in 1.739s
+
+OK
+
+Okno GL
+mobile_input_window · Mobile gestures and business construction: 72/72 passed
+northpoint_acceptance · Northpoint acceptance: 59/59 passed
+northpoint_shift_checks · Northpoint first shift: 153/153 passed
+northpoint_upgrade · Northpoint first upgrade: 40/40 passed
+
+przed/run
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 15 FPS...
+12 graj Graj
+31 tankuj Tankuj
+84 ulepsz Ulepsz · 155 zł
+105 misje Misje
+124 pierwsza Odbierz
+141 druga Odbierz
+152 powrot Zamknij
+165 ekipa Ekipa
+186 zatrudnij Zatrudnij · 90 zł
+193 zamknij Zamknij
+244 utarg Odbierz 50 zł
+331 kolejny utarg Odbierz 50 zł
+343 buduj Buduj
+368 sklep Wybuduj – 110 zł
+Full shift true frame 415 stage 16 shots { "01-start": 27, "02-wyplata": 72, "03-poziom2": 100, "04-misje": 119, "05-nagroda": 137, "06-ekipa": 182, "07-praca": 209, "08-kasa": 240, "09-portfel": 255, "10-buduj": 363, "11-sklep": 405 }
+--------------------------------------------------------------------------------
+Done recording movie at path: przed.avi
+416 frames at 15 FPS (movie length: 00:00:27:11), recorded in 00:04:09 (10% of real-time speed).
+CPU render time: 228.28 seconds (average: 548.74 ms/frame)
+GPU render time: 228.25 seconds (average: 548.68 ms/frame)
+Encoding time: 4.01 seconds (average: 9.63 ms/frame)
+--------------------------------------------------------------------------------
+
+po/run
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 15 FPS...
+12 graj Graj
+World 19 at (486, 864) tier 2 spawning true scale 1.0
+31 tankuj Tankuj
+84 ulepsz Ulepsz · 155 zł
+105 misje Misje
+124 pierwsza Odbierz
+141 druga Odbierz
+152 powrot Zamknij
+165 ekipa Ekipa
+186 zatrudnij Zatrudnij · 90 zł
+244 utarg Kasa · Odbierz 48 zł
+331 kolejny utarg Kasa · Odbierz 50 zł
+447 buduj Buduj
+472 sklep Wybuduj – 110 zł
+Checks { &"ready": true, &"payment": true, &"upgrade": true, &"rewards": true, &"employee": true, &"till": true }
+Full shift true frame 519 stage 16 shots { "01-start": 27, "02-wyplata": 78, "03-poziom2": 100, "04-misje": 119, "05-nagroda": 137, "06-ekipa": 182, "06b-powitanie": 192, "07-praca": 209, "08-kasa": 240, "09-portfel": 255, "09b-plac": 442, "10-buduj": 467, "11-sklep": 509 }
+--------------------------------------------------------------------------------
+Done recording movie at path: ostatni.avi
+520 frames at 15 FPS (movie length: 00:00:34:10), recorded in 00:07:33 (7% of real-time speed).
+CPU render time: 410.17 seconds (average: 788.79 ms/frame)
+GPU render time: 410.62 seconds (average: 789.66 ms/frame)
+Encoding time: 9.08 seconds (average: 17.47 ms/frame)
+--------------------------------------------------------------------------------
+
+recznie/film
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 20 FPS...
+play frame 16  0.8s
+world frame 23  1.15s
+default (486, 864) tier 2 auto false spawning true scale 1.0
+ready frame 23  1.15s
+First vehicle sprint
+fuel frame 41  2.05s
+paid frame 96  4.8s
+upgrade frame 118  5.9s
+second frame 171  8.55s
+Next vehicle pine
+fuel2 frame 187  9.35s
+paid2 frame 235  11.75s
+Mismatched frames: 0. Events: { "play": 16, "world": 23, "ready": 23, "fuel": 41, "paid": 96, "upgrade": 118, "second": 171, "fuel2": 187, "paid2": 235 }
+--------------------------------------------------------------------------------
+Done recording movie at path: recznie.avi
+252 frames at 20 FPS (movie length: 00:00:12:12), recorded in 00:04:30 (4% of real-time speed).
+CPU render time: 237.42 seconds (average: 942.14 ms/frame)
+GPU render time: 237.67 seconds (average: 943.12 ms/frame)
+Encoding time: 6.27 seconds (average: 24.89 ms/frame)
+--------------------------------------------------------------------------------
+
+przed/profil
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+start { "p95_ms": 231.95, "draws": 237, "mib": 85.1411409378052, "camera": "[X: (0.875476, 0.0, 0.483262), Y: (0.161144, 0.942768, -0.291927), Z: (-0.455604, 0.33345, 0.82537), O: (-11.91555, 10.5889, 27.3005)]", "width": 7.03000020980835, "size": "(540, 960)", "scale": 0.87999999523163 }
+worker trail 0.50904456251344
+worker { "p95_ms": 161.056, "draws": 260, "mib": 91.7439889907837, "camera": "[X: (0.875476, 0.0, 0.483262), Y: (0.161144, 0.942768, -0.291927), Z: (-0.455604, 0.33345, 0.82537), O: (-11.94438, 10.42028, 27.35271)]", "width": 7.96999979019165, "size": "(540, 960)", "scale": 0.87999999523163 }
+market { "p95_ms": 240.942, "draws": 341, "mib": 97.0333070755005, "camera": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]", "width": 18.2999992370605, "size": "(540, 960)", "scale": 0.87999999523163 }
+Northpoint: 14/14 passed
+
+po/profil
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+start { "p95_ms": 245.683, "draws": 237, "mib": 85.3033714294434, "camera": "[X: (0.875476, 0.0, 0.483262), Y: (0.161144, 0.942768, -0.291927), Z: (-0.455604, 0.33345, 0.82537), O: (-11.91555, 10.5889, 27.3005)]", "width": 7.03000020980835, "size": "(540, 960)", "scale": 0.87999999523163 }
+worker trail 0.50904456251344
+worker { "p95_ms": 149.003, "draws": 256, "mib": 93.1832132339478, "camera": "[X: (0.875476, 0.0, 0.483262), Y: (0.161144, 0.942768, -0.291927), Z: (-0.455604, 0.33345, 0.82537), O: (-11.94438, 10.42028, 27.35271)]", "width": 7.96999979019165, "size": "(540, 960)", "scale": 0.87999999523163 }
+market { "p95_ms": 370.945, "draws": 344, "mib": 101.451508522034, "camera": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]", "width": 18.2999992370605, "size": "(540, 960)", "scale": 0.87999999523163 }
+Northpoint: 14/14 passed

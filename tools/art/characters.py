@@ -349,8 +349,8 @@ def generate_expansion(root):
         export(folder / f"{role.key}.glb")
 
 
-def north_driver():
-    """A civilian in a hooded jacket and baseball cap, on the shared Biped rig."""
+def north_driver(employee=False):
+    """Northpoint guest and attendant on the shared Biped rig."""
     m = Model()
     skin, cheek, hair = "ffbf87", "f58762", "572924"
     jacket, rib, denim = "fc793c", "be4227", "324666"
@@ -362,39 +362,43 @@ def north_driver():
     def trim(bone, curve, radius, tint):
         m.pipe(curve, radius, tint, sides=9, bone=bone)
 
-    for suffix, s in (("l",1),("r",-1)):
-        foot, leg, knee = [name+"_"+suffix for name in ("foot","leg","knee")]
-        arm, elbow, hand = [name+"_"+suffix for name in ("arm","elbow","hand")]
-        x=.164*s
-        # Jeans, rolled seams and high tops.
-        trim(leg,[(s*.133,.97,0),(x,.824,0),(x,.55,.02),(x,.49,.024)],
-             [.142,.158,.147,.13],denim)
-        trim(knee,[(x,.565,.024),(x,.487,.025),(x,.249,.01),(x,.182,0)],
-             [.132,.149,.136,.11],denim)
-        trim(knee,[(x,.295,0),(x,.231,0)],.142,"53739b")
-        part(foot,(x,.074,.072),(.167,.074,.262),cream,18)
-        part(foot,(x,.146,.066),(.162,.11,.244),"167681",18)
-        part(foot,(x,.127,.216),(.142,.075,.119),cream)
-        trim(foot,[(x-.068,.235,.133),(x,.248,.142),(x+.068,.235,.133)],.017,cream)
-        part(arm,(s*.264,1.368,0),(.127,.14,.132),jacket)
-        trim(arm,[(s*.258,1.38,0),(s*.307,1.245,.009),(s*.307,1.169,.016)],
-             [.123,.129,.114],jacket)
-        part(elbow,(s*.31,1.178,.015),(.121,.122,.121),jacket)
-        trim(elbow,[(s*.31,1.184,.015),(s*.32,1.088,.04),(s*.32,1.035,.047)],
-             [.118,.123,.104],jacket)
-        trim(elbow,[(s*.32,1.073,.046),(s*.32,1.015,.046)],.107,rib)
-        part(hand,(s*.325,.951,.063),(.103,.118,.098),skin)
-        part(hand,(s*.265,.967,.142),(.059,.068,.054),skin)
-    part("pelvis",(0,.943,0),(.286,.162,.179),denim)
-    body_profile(m,[(.879,.245,.164,0),(.912,.292,.219,0),(1.05,.313,.232,0),
-                    (1.33,.291,.205,0),(1.443,.249,.164,0),(1.48,.146,.093,0)],jacket,"spine",22)
-    part("spine",(0,1.425,-.074),(.363,.182,.266),rib)
-    part("spine",(0,1.482,-.066),(.363,.157,.266),jacket)
-    part("spine",(0,1.447,.134),(.183,.114,.081),cream)
-    trim("spine",[(0,.91,.214),(0,1.064,.235),(0,1.33,.205),(0,1.442,.184)],.015,cream)
-    for s in (-1,1):
-        trim("spine",[(s*.121,1.441,.197),(s*.117,1.33,.203),(s*.117,1.212,.228)],.013,cream)
-        trim("spine",[(s*.242,1.021,.151),(s*.166,1.136,.20)],.019,rib)
+    if employee:
+        skin, cheek, hair = "f1a365", "e76e46", "73321b"
+        uniform(m, part, trim, skin, cream)
+    else:
+        for suffix, s in (("l",1),("r",-1)):
+            foot, leg, knee = [name+"_"+suffix for name in ("foot","leg","knee")]
+            arm, elbow, hand = [name+"_"+suffix for name in ("arm","elbow","hand")]
+            x=.164*s
+            # Jeans, rolled seams and high tops.
+            trim(leg,[(s*.133,.97,0),(x,.824,0),(x,.55,.02),(x,.49,.024)],
+                 [.142,.158,.147,.13],denim)
+            trim(knee,[(x,.565,.024),(x,.487,.025),(x,.249,.01),(x,.182,0)],
+                 [.132,.149,.136,.11],denim)
+            trim(knee,[(x,.295,0),(x,.231,0)],.142,"53739b")
+            part(foot,(x,.074,.072),(.167,.074,.262),cream,18)
+            part(foot,(x,.146,.066),(.162,.11,.244),"167681",18)
+            part(foot,(x,.127,.216),(.142,.075,.119),cream)
+            trim(foot,[(x-.068,.235,.133),(x,.248,.142),(x+.068,.235,.133)],.017,cream)
+            part(arm,(s*.264,1.368,0),(.127,.14,.132),jacket)
+            trim(arm,[(s*.258,1.38,0),(s*.307,1.245,.009),(s*.307,1.169,.016)],
+                 [.123,.129,.114],jacket)
+            part(elbow,(s*.31,1.178,.015),(.121,.122,.121),jacket)
+            trim(elbow,[(s*.31,1.184,.015),(s*.32,1.088,.04),(s*.32,1.035,.047)],
+                 [.118,.123,.104],jacket)
+            trim(elbow,[(s*.32,1.073,.046),(s*.32,1.015,.046)],.107,rib)
+            part(hand,(s*.325,.951,.063),(.103,.118,.098),skin)
+            part(hand,(s*.265,.967,.142),(.059,.068,.054),skin)
+        part("pelvis",(0,.943,0),(.286,.162,.179),denim)
+        body_profile(m,[(.879,.245,.164,0),(.912,.292,.219,0),(1.05,.313,.232,0),
+                        (1.33,.291,.205,0),(1.443,.249,.164,0),(1.48,.146,.093,0)],jacket,"spine",22)
+        part("spine",(0,1.425,-.074),(.363,.182,.266),rib)
+        part("spine",(0,1.482,-.066),(.363,.157,.266),jacket)
+        part("spine",(0,1.447,.134),(.183,.114,.081),cream)
+        trim("spine",[(0,.91,.214),(0,1.064,.235),(0,1.33,.205),(0,1.442,.184)],.015,cream)
+        for s in (-1,1):
+            trim("spine",[(s*.121,1.441,.197),(s*.117,1.33,.203),(s*.117,1.212,.228)],.013,cream)
+            trim("spine",[(s*.242,1.021,.151),(s*.166,1.136,.20)],.019,rib)
     # Full cheeks and an open smile. All features follow the animated head bone.
     def face(at,size,tint,n=16):
         part("head",at,size,tint,n)
@@ -417,7 +421,7 @@ def north_driver():
     face((0,1.691,.478),(.093,.047,.021),"f9675c",18)
     trim("head",[(-.128,1.791,.466),(-.084,1.782,.49),(0,1.777,.495),
                  (.084,1.782,.49),(.128,1.791,.466)],[.012,.022,.023,.022,.012],cream)
-    # Soft crown, two-tone visor, a small sunrise patch (no employee badge).
+    # Soft crown, two-tone visor, and cap insignia.
     face((0,2.268,-.026),(.513,.327,.495),"13536a",32)
     face((0,2.284,-.014),(.51,.32,.49),"19838c",32)
     face((0,2.595,-.002),(.074,.042,.065),"ffae32")
@@ -425,7 +429,56 @@ def north_driver():
         face((s*.316,2.154,.284),(.101,.104,.087),hair)
     face((0,2.235,.337),(.501,.053,.335),"12495c",26)
     face((0,2.259,.341),(.501,.046,.342),"24aba6",26)
-    face((0,2.419,.409),(.117,.103,.042),cream)
-    face((0,2.421,.43),(.075,.066,.03),"ff9d22")
-    trim("head",[(-.084,2.40,.451),(0,2.40,.462),(.084,2.40,.451)],.017,"157887")
-    bake_occlusion(m.mesh("Visitor", create_rig()),.17,.29)
+    if employee:
+        # Gold wings and four-point compass on a midnight enamel cap pin.
+        for side in (-1, 1):
+            face((side*.208,2.38,.422),(.135,.047,.034),"ffbc20")
+            face((side*.173,2.314,.432),(.089,.026,.033),"ff8b0d")
+            trim("head",[(side*.365,2.261,.54),(side*.25,2.256,.629),(0,2.251,.675)],.012,"ffbf29")
+        face((0,2.408,.452),(.147,.14,.044),"ffba22")
+        face((0,2.408,.481),(.117,.115,.029),"10375a")
+        for a,b in ((.035,.112),(.101,.032)):
+            face((0,2.408,.513),(a,b,.015),"fff098")
+        for x,y,z in ((-.36,2.119,.235),(-.28,2.189,.346),(.35,2.15,.286)):
+            face((x,y,z),(.081,.091,.068),hair)
+    else:
+        face((0,2.419,.409),(.117,.103,.042),cream)
+        face((0,2.421,.43),(.075,.066,.03),"ff9d22")
+        trim("head",[(-.084,2.40,.451),(0,2.40,.462),(.084,2.40,.451)],.017,"157887")
+    bake_occlusion(m.mesh("Attendant" if employee else "Visitor", create_rig()),.17,.29)
+
+
+def uniform(m, part, trim, skin, cream):
+    orange, amber, teal, leather = "ff5a0b", "ffb42c", "046067", "67342a"
+    part("pelvis",(0,.943,0),(.295,.177,.212),orange)
+    body_profile(m,[(.88,.251,.18,0),(.93,.305,.228,0),(1.05,.319,.242,0),
+                    (1.25,.29,.221,0),(1.31,.284,.21,0)],orange,"spine",22)
+    part("spine",(0,1.34,0),(.313,.239,.21),cream)
+    part("spine",(0,1.47,0),(.237,.09,.181),teal)
+    m.box((0,1.18,.219),(.307,.166,.043),"de420e",.02,bone="spine")
+    m.box((0,1.21,.244),(.226,.083,.013),cream,.006,bone="spine")
+    trim("spine",[(-.068,1.205,.257),(.063,1.205,.257)],.014,teal)
+    for suffix, side in (("l",1),("r",-1)):
+        foot, leg, knee = [name+"_"+suffix for name in ("foot","leg","knee")]
+        arm, elbow, hand = [name+"_"+suffix for name in ("arm","elbow","hand")]
+        x=.164*side
+        trim(leg,[(side*.133,.97,0),(x,.824,0),(x,.55,.02),(x,.49,.024)],
+             [.142,.162,.151,.13],orange)
+        trim(knee,[(x,.565,.024),(x,.487,.025),(x,.28,.01),(x,.173,0)],
+             [.134,.155,.145,.12],orange)
+        trim(knee,[(x,.339,.014),(x,.284,.01)],.15,amber)
+        part(foot,(x,.074,.072),(.173,.072,.272),"322531",18)
+        part(foot,(x,.155,.066),(.168,.127,.254),leather,18)
+        part(foot,(x,.127,.216),(.154,.092,.119),"93503c")
+        trim(foot,[(x-.068,.235,.133),(x,.268,.142),(x+.068,.235,.133)],.017,amber)
+        part(arm,(side*.27,1.378,0),(.145,.141,.15),cream)
+        trim(arm,[(side*.268,1.378,0),(side*.307,1.235,.009)],[.138,.144],cream)
+        trim(arm,[(side*.302,1.268,.008),(side*.31,1.222,.012)],.146,teal)
+        part(elbow,(side*.31,1.178,.015),(.113,.143,.112),skin)
+        trim(elbow,[(side*.31,1.184,.015),(side*.32,1.088,.04),(side*.32,1.035,.047)],
+             [.112,.103,.091],skin)
+        part(hand,(side*.325,.951,.063),(.103,.118,.098),skin)
+        part(hand,(side*.265,.967,.142),(.059,.068,.054),skin)
+        trim("spine",[(side*.178,1.19,-.155),(side*.183,1.43,-.144),
+                      (side*.198,1.482,.071),(side*.169,1.421,.166),(x,1.282,.197)],.051,orange)
+        part("spine",(x,1.324,.236),(.041,.041,.016),amber)

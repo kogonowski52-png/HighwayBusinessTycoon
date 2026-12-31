@@ -1,5 +1,12 @@
 # Historia zmian
 
+## Etap 13 · feature/northpoint-first-shift
+
+- Wskazówki używają nazw z dolnego paska. Obie karty nagród zostają na swoich miejscach niezależnie od kolejności ich odbioru.
+- Pierwsza oferta zatrudnienia pokazuje portret, rolę, koszt i sposób odbierania utargu. Pracownik ma pomarańczowy kombinezon i czapkę ze znakiem stacji. Po zatrudnieniu na chwilę podnosi rękę, o ile gracz nie ograniczył ruchu.
+- Wąż biegnie do pistoletu trzymanego przez osobę obsługującą auto. Przy dłuższych nadwoziach omija tylny zderzak. Ręczne tankowanie w toku zachowuje dotychczasową obsługę.
+- Buduj pokazuje wymagania sklepu i bieżący stan portfela. Wspólny kadr odsłania miejsce budowy, a potem witrynę i szyld. Gracz z własnym zbliżeniem może sam wywołać podgląd.
+
 ## Etap 12 · feature/northpoint-first-upgrade
 
 - Na Stacji Północ saldo od razu zgadza się z odblokowanym zakupem i wydatkiem. Przy wpływie kolor na chwilę podkreśla kwotę.

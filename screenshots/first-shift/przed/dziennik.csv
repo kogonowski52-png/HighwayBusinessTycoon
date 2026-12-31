@@ -1,0 +1,20 @@
+﻿Od Graj [s];Zdarzenie;Krok;Portfel [zł];Kasa [zł];Diamenty;Misje;Reputacja;Ekipa;Sklep;Klatka
+0,47;Wejście na stację;1;120;0;0;—;0;0;0;19
+1,27;Tankuj;1;120;0;0;—;0;0;0;31
+4,00;Zapłata klienta 1;2;155;0;0;—;1;0;0;72
+4,80;Ulepszenie stacji;3;0;0;0;—;1;0;0;84
+6,20;Wejście w Misje;3;0;0;0;—;1;0;0;105
+7,47;Nagroda za obsługę;3;40;0;0;first;1;0;0;124
+8,60;Nagroda za poziom 2;4;105;0;2;first,upgrade;1;0;0;141
+9,33;Powrót na plac;4;105;0;2;first,upgrade;1;0;0;152
+10,20;Wejście w Ekipę;4;105;0;2;first,upgrade;1;0;0;165
+11,60;Zatrudnienie;5;15;0;2;first,upgrade;1;1;0;186
+11,67;Obsługa przez pracownika;5;15;0;2;first,upgrade;1;1;0;187
+12,07;Zamknięcie karty;5;15;0;2;first,upgrade;1;1;0;193
+14,60;Zapłata klienta 2;5;15;50;2;first,upgrade;3;1;0;231
+15,47;Odbiór utargu;6;65;0;2;first,upgrade;3;1;0;244
+18,33;Obsługa przez pracownika;6;65;0;2;first,upgrade;3;1;0;287
+21,27;Zapłata klienta 3 i odbiór;6;115;0;2;first,upgrade;4;1;0;331
+22,07;Wejście w Buduj;6;115;0;2;first,upgrade;4;1;0;343
+23,73;Budowa sklepu;6;5;0;2;first,upgrade;4;1;1;368
+25,07;Obsługa przez pracownika;6;5;0;2;first,upgrade;4;1;1;388

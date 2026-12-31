@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="968" height="368" viewBox="0 0 968 368">
+ <defs>
+  <linearGradient id="frame" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset="1" stop-color="#72cfff"/>
+  </linearGradient>
+  <radialGradient id="sky" cx="23%" cy="59%" r="85%">
+   <stop stop-color="#baffff"/><stop offset=".18" stop-color="#25c6ff"/>
+   <stop offset=".59" stop-color="#0872ed"/><stop offset="1" stop-color="#1036ad"/>
+  </radialGradient>
+  <clipPath id="window"><rect x="11" y="12" width="946" height="338" rx="39"/></clipPath>
+ </defs>
+ <rect x="1" y="1" width="966" height="366" rx="50" fill="#062757"/>
+ <rect x="4" y="3" width="960" height="354" rx="46" fill="url(#frame)"/>
+ <g clip-path="url(#window)">
+  <rect x="10" y="10" width="948" height="341" fill="url(#sky)"/>
+  <path fill="#fff" opacity=".14" d="M212 216L-12 169V96ZM212 216L-12 305V246ZM212 216L38 385H-28ZM212 216L160 385H98ZM212 216L272 385H231ZM212 216L438 380H342ZM212 216L758 380H557ZM212 216L912 265V319ZM212 216L938 38V140ZM212 216L653 0H529ZM212 216L445 0H366ZM212 216L292 0H239ZM212 216L182 0H135ZM212 216L48 0H-24Z"/>
+  <path fill="#fff" opacity=".14" d="M0 0H968V55Q300 17 0 157Z"/>
+  <path fill="#fff" opacity=".9" d="M91 96l6 19 16 6-16 5-6 18-6-18-17-5 17-6ZM377 59l4 15 13 3-13 5-4 14-4-14-12-5 12-3ZM57 212l3 9 10 3-10 3-3 10-3-10-10-3 10-3ZM395 195l3 12 10 3-10 4-3 12-4-12-10-4 10-3Z"/>
+ </g>
+</svg>

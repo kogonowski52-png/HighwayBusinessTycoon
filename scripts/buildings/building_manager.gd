@@ -33,16 +33,19 @@ static func mount_lights(roof: Node3D, tier: int) -> Node3D:
 	var centre := [Vector3(0,3.73,1.51), Vector3(0,3.65,1.66),
 		Vector3(0,3.84,1.81), Vector3(0,4.03,1.96)]
 	var sign := Art.place(roof, "architecture", "north_marquee", centre[clampi(tier,2,5)-2])
+	lit_trim(sign, "Skyline")
+	return sign
+
+static func lit_trim(sign: Node3D, part: String) -> void:
 	Finish.enamel(sign)
 	var lenses := ShaderMaterial.new()
 	lenses.shader = preload("res://assets/materials/north_lamps.gdshader")
 	lenses.set_shader_parameter("gain", 1.0)
-	var face: MeshInstance3D = sign.find_child("Skyline", true, false)
+	var face: MeshInstance3D = sign.find_child(part, true, false)
 	for i in face.mesh.get_surface_count():
 		if face.mesh.surface_get_material(i).resource_name == "Light":
 			face.set_surface_override_material(i, lenses)
 	sign.set_meta(&"lamps", lenses)
-	return sign
 
 func setup(level: int, study := "") -> void:
 	if is_instance_valid(structure):
@@ -114,9 +117,15 @@ func build_market() -> void:
 		market.queue_free()
 	market = Art.place(structure, "architecture", "market" if market_open else "market_shuttered", MARKET_AT)
 	if market_open:
-		Art.sign(market, Vector3(0.1, 2.662, 2.728), "NORTHPOINT MARKET", 0.255, CREAM)
+		dress_market(market)
 	else:
 		Art.sign(market, Vector3(-0.57, 2.145, 1.775), "NORTHPOINT", 0.225, CREAM)
+
+static func dress_market(building: Node3D) -> void:
+	lit_trim(Art.place(building, "architecture", "market_front"), "Storefront")
+	var sign := Art.sign(building, Vector3(0, 3.43, 3.029), "MARKET", .92, CREAM)
+	sign.outline_size = 5
+	sign.outline_modulate = Color("#713624")
 
 func hose_anchor() -> Vector3:
 	return pump.to_global(HOSE_SOCKET)

@@ -6,6 +6,7 @@ const DURATIONS := {
 }
 
 static var shared: AnimationLibrary
+static var crew_clips: AnimationLibrary
 
 static func library(skeleton: Skeleton3D) -> AnimationLibrary:
 	if shared != null:
@@ -39,6 +40,20 @@ static func library(skeleton: Skeleton3D) -> AnimationLibrary:
 						rest.origin + Vector3(balance, bounce, 0))
 		shared.add_animation(clip, animation)
 	return shared
+
+# The attendant keeps an eye on the pump display while holding the same grip.
+static func attendant_library(skeleton: Skeleton3D) -> AnimationLibrary:
+	if crew_clips != null:
+		return crew_clips
+	crew_clips = library(skeleton).duplicate()
+	var fuel: Animation = shared.get_animation("fuel").duplicate()
+	var head := fuel.find_track(".:head", Animation.TYPE_ROTATION_3D)
+	for key in fuel.track_get_key_count(head):
+		var rotation: Quaternion = fuel.track_get_key_value(head, key)
+		fuel.track_set_key_value(head, key, rotation * Quaternion.from_euler(Vector3(-.26, .32, 0)))
+	crew_clips.remove_animation("fuel")
+	crew_clips.add_animation("fuel", fuel)
+	return crew_clips
 
 static func pose(clip: String, phase: float) -> Dictionary:
 	var wave := sin(phase)

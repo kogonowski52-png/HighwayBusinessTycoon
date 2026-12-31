@@ -1,5 +1,9 @@
 # Licencje zasobów
 
+## Etap 13 · pracownik i witryna Stacji Północ
+
+Własne modele `attendant_north.glb` oraz `market_front.glb` wygenerowano w Blenderze z `tools/art/characters.py`, `tools/art/first_shift.py` i narzędzi projektu. Wykorzystują dotychczasowy szkielet, animacje, model sklepu oraz materiały Stacji Północ. Portret i widok sklepu w `assets/ui/northpoint/` renderuje Godot za pomocą `tools/art/render_shift.gd`. Tło `spotlight.svg` powstało w projekcie. Zrzuty i nagrania pochodzą z gry. Nie dołączono grafik referencyjnych ani zewnętrznych zasobów.
+
 ## Etap 12 · pierwsza rozbudowa
 
 Własne modele `north_marquee.glb` oraz północne wersje Coast, Crest, Meridian, Pine, Regency i Trail powstają w Blenderze z `tools/art/first_upgrade.py`. Wykorzystują funkcje modelowania i dane wymiarowe projektu. Ikona pistoletu, dwie grafiki przycisków SVG i materiał lamp powstały w projekcie. Podglądy wiat, kadry porównawcze oraz filmy pochodzą z Godota. Nagrania nie zawierają ścieżki audio. Materiały referencyjne użytkownika służyły do przeglądu poza repozytorium.

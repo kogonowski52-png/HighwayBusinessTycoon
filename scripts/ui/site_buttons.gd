@@ -53,6 +53,8 @@ func refresh() -> void:
 			pin.custom_minimum_size.x = 163 if state == "build" else 82
 			states[id] = state
 		var amount: String = controller.money(quote.cost) if state == "build" else ""
+		if state == "locked" and id == "market" and store.district == "north" and store.tutorial_step == 5:
+			amount = controller.site_name(id)
 		if changed or pin.text != amount:
 			pin.text = amount
 			pin.reset_size()

@@ -72,6 +72,14 @@ godot --headless --path . --script tests/fleet_profile.gd
 python -m unittest discover -s backend/play
 ```
 
+[Stacja Północ · pierwsza zmiana](screenshots/first-shift/README.md) zawiera porównania, nagrania i polecenia do odtworzenia etapów od „Graj” do sklepu. Dodatkowe testy zapisów pośrednich, dotyku i obsługi samochodów można uruchomić bez okna.
+
+```sh
+godot --headless --path . --script tests/northpoint_shift_checks.gd
+godot --headless --path . --script tests/northpoint_shift_hose.gd
+godot --headless --fixed-fps 15 --path . --script tests/northpoint_shift.gd -- --capture-dir=/tmp/hbt-shift
+```
+
 Testy używają oddzielnych plików zapisu. Przebieg z galerią wymaga działającego okna graficznego. Godot Movie Maker zapisuje obraz i miks z działającej gry. [Wyniki testów](TEST_REPORT.md)
 
 ```sh

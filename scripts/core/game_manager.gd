@@ -118,6 +118,7 @@ var closing := false
 var fuel_art_level := 1
 var displayed_rank := 1
 var guided_step := 0
+var restored_shop := false
 
 func _ready() -> void:
 	if campaign == null:
@@ -138,6 +139,7 @@ func _ready() -> void:
 	calendar_day = economy.day_index()
 	displayed_rank = economy.player_level()
 	guided_step = economy.tutorial_step
+	restored_shop = economy.district == "north" and economy.level("market") == 1
 	simulation_clock = float(economy.clock)
 	add_child(lighting)
 	setup_camera()
@@ -304,7 +306,18 @@ func frame_camera() -> void:
 		camera_rig.frame(Vector3(-1, 0, -6.5), Vector3(7, 42, 32), maxf(46.0, aspect * 53.0), not mounted or not motion_enabled())
 	else:
 		var subject: Vector3 = campus.focus(selected) + Vector3(-0.54, 0.62, -0.88)
-		if selected == "fuel":
+		var opening_shop := economy.tutorial_step == 5 and selected == "fuel"
+		var small_shop := economy.level("market") == 1 and economy.level("fuel") < 4
+		if opening_shop or (small_shop and (selected == "market" or (restored_shop and selected == "fuel"))):
+			# Leave the foreground for controls, with both facades above the sheet.
+			var inset: Vector4 = hud.inset
+			var width := 18.3 * viewport_size.x / maxf(1, viewport_size.x - inset.x - inset.z)
+			var offset := Vector3(-3.2, 15, 28)
+			var view := Basis.looking_at(-offset)
+			var center := Vector3(-2.3, 1.28, -1.1) - view.y * 2.84
+			center += (view.y * (inset.y - inset.w) + view.x * (inset.z - inset.x)) * (.5 * width / viewport_size.x)
+			camera_rig.frame(center, offset, width, not mounted or not motion_enabled())
+		elif selected == "fuel":
 			# Keep the entire customer, pump and fascia in the playable part of the window.
 			var level := economy.level("fuel")
 			var close := level < 4 and economy.capacity("fuel") == 1
@@ -415,6 +428,10 @@ func tick_game(delta: float) -> void:
 		hud_time = 0.0
 		refresh()
 
+func filler_position(ticket: HbtVisit) -> Vector3:
+	var port: Vector3 = traffic.vehicles[ticket.number].north_socket
+	return Vector3(3.04 + maxf(0.0, -port.z - 1.469), 0, 2.76)
+
 func update_scene(delta: float) -> void:
 	var primary := traffic.dispatch.visit_at("fuel", 0)
 	var primary_ready := primary != null and primary.phase == Phase.READY
@@ -423,10 +440,7 @@ func update_scene(delta: float) -> void:
 	if economy.district == "north" and driver.visible:
 		var speed := 1.0 - exp(-12 * delta) if motion_enabled() else 1.0
 		driver.rotation.y = lerp_angle(driver.rotation.y, -1.58 if primary_manual else -.32, speed)
-		var pose := Vector3(3.04, 0, 2.76) if primary_manual else Vector3(3.99, 0, 2.67)
-		if primary_manual:
-			var port: Vector3 = traffic.vehicles[primary.number].north_socket
-			pose.x += maxf(0.0, -port.z - 1.469)
+		var pose := filler_position(primary) if primary_manual else Vector3(3.99, 0, 2.67)
 		driver.position = driver.position.lerp(pose, speed)
 	var second := traffic.dispatch.visit_at("fuel", 1)
 	if second != null and second.phase == Phase.WORKING:
@@ -442,7 +456,7 @@ func update_scene(delta: float) -> void:
 		var worker: Node3D = driver if filling == primary and primary_manual else crew.performer(filling)
 		var has_prop: bool = is_instance_valid(worker) and is_instance_valid(worker.prop) and worker.prop.visible
 		var source: Vector3 = station.hose_anchor() if filling == primary else campus.hose_anchor(filling)
-		if has_prop and driver.north_guest and primary_manual and traffic.vehicles[primary.number].north_socket != Vector3.ZERO:
+		if has_prop and driver.north_guest and filling == primary and filling.worker >= -1 and traffic.vehicles[primary.number].north_socket != Vector3.ZERO:
 			sync_guest_tool()
 		else:
 			effects.set_hose(has_prop, worker.prop.global_position if has_prop else Vector3.ZERO, source)
@@ -475,19 +489,22 @@ func update_scene(delta: float) -> void:
 # Bone attachments can move between simulation steps. Keep the two hose ends
 # on the real socket and animated grip even on a high-refresh display.
 func sync_guest_tool() -> void:
-	if not mounted or not driver.visible or not driver.prop.visible:
+	if not mounted or not driver.north_guest:
 		return
 	var ticket: HbtVisit = traffic.dispatch.visit_at("fuel", 0)
-	if ticket == null or ticket.phase != Phase.WORKING or ticket.worker != -1:
+	if ticket == null or ticket.phase != Phase.WORKING or ticket.worker < -1:
+		return
+	var actor: Node3D = driver if ticket.worker == -1 else crew.performer(ticket)
+	if not is_instance_valid(actor) or not actor.visible or not actor.prop.visible:
 		return
 	var car: Node3D = traffic.vehicles[ticket.number]
 	if car.north_socket == Vector3.ZERO:
 		return
 	var filler := car.to_global(car.north_socket)
-	var end: Vector3 = driver.align_nozzle(filler)
+	var end: Vector3 = actor.align_nozzle(filler)
 	var starter := economy.level("fuel") < 4
 	var outlet: Vector3 = station.pump.to_global(Vector3(-.557, 1.29, .287)) if starter else station.hose_anchor()
-	effects.set_hose(true, end, outlet, false, true)
+	effects.set_hose(true, end, outlet, false, true, filler.x)
 
 func update_soundscape() -> void:
 	var focus := camera_rig.focus
@@ -573,6 +590,7 @@ func _exit_tree() -> void:
 		economy.save_hook = Callable()
 
 func select_site(id: String, keep_camera := false) -> void:
+	restored_shop = false
 	selected = id
 	overview = false
 	hud.set_collapsed(false, motion_enabled())
@@ -582,7 +600,18 @@ func select_site(id: String, keep_camera := false) -> void:
 		frame_camera()
 	refresh()
 
+func return_to_pump() -> void:
+	operations.hide_page()
+	select_site("fuel", camera_rig.adjusted)
+
+func locate_market() -> void:
+	operations.hide_page()
+	select_site("fuel")
+
 func manage_site(id: String) -> void:
+	if economy.district == "north" and id == "market" and economy.tutorial_step == 5:
+		open_page("sites")
+		return
 	select_site(id)
 	open_page("upgrades")
 
@@ -630,6 +659,8 @@ func open_page(name: String) -> void:
 		log_commercial("free_rewards_opened")
 	camera_rig.release_gestures()
 	camera_rig.cancel_film(true)
+	if economy.district == "north" and economy.tutorial_step == 3 and name == "team" and selected != "fuel":
+		select_site("fuel", camera_rig.adjusted)
 	if economy.tutorial_step == 2 and name == "goals":
 		operations.goals_tab = "career"
 	operations.show_page(name)
@@ -652,11 +683,12 @@ func invest_in(id: String, opening: bool) -> void:
 	var before_art := fuel_art_level
 	var previous_bays := economy.capacity(id)
 	var finishes_guide := opening and id == "market" and economy.tutorial_step == 5
+	var manual_view := finishes_guide and camera_rig.adjusted
 	var bought := int(economy.unlock(id)) if opening else economy.buy_levels(id, quantity)
 	if bought <= 0:
 		return
-	if opening and selected != id:
-		select_site(id)
+	if opening and (selected != id or finishes_guide):
+		select_site(id, manual_view)
 	campaign.ledger.increment(economy, {"building": bought})
 	campaign.premium.record_season(economy.clock, {"building": bought}, bought * 4)
 	log_commercial("building_upgrade", id)
@@ -684,7 +716,7 @@ func invest_in(id: String, opening: bool) -> void:
 			if after_bays > previous_bays:
 				caption += "\n" + t("venue_capacity") % after_bays
 			hud.announce(caption, hud.UPGRADE_ART, motion_enabled())
-		if first_lights:
+		if first_lights or manual_view:
 			# The new sign is already in frame. Keep the customer's exit and manual zoom.
 			announce.call()
 		else:
@@ -696,7 +728,13 @@ func invest_in(id: String, opening: bool) -> void:
 	economy.checkpoint()
 
 func hire_worker() -> void:
+	var first: bool = economy.district == "north" and selected == "fuel" and economy.crew.fuel.is_empty()
+	var guided: bool = first and economy.tutorial_step == 3
 	if economy.hire(selected):
+		if guided and operations.page == "team":
+			operations.hide_page()
+		if first and motion_enabled():
+			crew.greet()
 		economy.checkpoint()
 
 func train_worker(index: int) -> void:
@@ -992,6 +1030,8 @@ func on_economy_changed() -> void:
 		guided_step = economy.tutorial_step
 		if guided_step == economy.TUTORIAL_DONE:
 			log_commercial("tutorial_completed")
+		if guided_step == 5 and economy.district == "north" and not overview and not camera_rig.adjusted:
+			frame_camera()
 		if guided_step < 5:
 			# The tutorial reselects fuel on payment, even if the player is already there.
 			var keep_camera: bool = economy.district == "north" and selected == "fuel" and not overview and camera_rig.adjusted
@@ -1121,6 +1161,8 @@ func refresh() -> void:
 		hud.upgrade_preview.text = "MAX" if quantity == 0 else "+%d" % quantity
 	var pumps := selected == "fuel" or (selected == "truck" and economy.district == "north")
 	hud.detail_icon.texture = hud.PUMP if pumps else hud.NAV.sites
+	if driver.north_guest and selected == "market":
+		hud.detail_icon.texture = load("res://assets/ui/northpoint/market.png")
 	hud.serve.icon = hud.NOZZLE if driver.north_guest and selected == "fuel" else (hud.PUMP if pumps else hud.NAV.sites)
 	var tier := economy.level(selected)
 	hud.level.text = t("level") % [tier, economy.CONFIG.max_level] if tier > 0 else t("site_closed").to_upper()
@@ -1142,7 +1184,12 @@ func refresh() -> void:
 		hud.upgrade.disabled = not estimate.affordable
 	# Publish the wallet and the quote from the same refresh.
 	var north_fuel := economy.district == "north" and selected == "fuel"
-	hud.update_cash(economy.amount("cash"), economy.language, t("money"), motion_enabled(), north_fuel)
+	if driver.north_guest:
+		var price_size := 31 if economy.language == "en" else 39
+		if hud.upgrade.get_theme_font_size("font_size") != price_size:
+			hud.upgrade.add_theme_font_size_override("font_size", price_size)
+	var shift := north_fuel and economy.tutorial_step in [2, 3, 4, 5]
+	hud.update_cash(economy.amount("cash"), economy.language, t("money"), motion_enabled() and not shift, north_fuel)
 	hud.set_upgrade_ready(not hud.upgrade.disabled, motion_enabled())
 	var waiting: int = traffic.dispatch.queued_by_service().get(selected, 0) - traffic.dispatch.bays[selected].size()
 	hud.station.tooltip_text = t("site_state") % [traffic.dispatch.bays[selected].size(), economy.capacity(selected), maxi(0, waiting)]
@@ -1160,7 +1207,7 @@ func refresh() -> void:
 		hud.status.text = t("arrivals") % waiting if waiting > 0 else t("idle_site")
 	var till := economy.holding()
 	hud.income.visible = not till.empty() or not economy.offline_pending.empty()
-	hud.income.text = t("offline_banner") % money(economy.offline_pending) if not economy.offline_pending.empty() else t("collect_action") % money(till)
+	hud.income.text = t("offline_banner") % money(economy.offline_pending) if not economy.offline_pending.empty() else t("shift_collect" if shift else "collect_action") % money(till)
 
 func district_name(id: String) -> String:
 	return Atlas.location_name(id, economy.language)

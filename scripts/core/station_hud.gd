@@ -662,6 +662,13 @@ func style_forecourt() -> void:
 	rate.add_theme_font_size_override("font_size", 26)
 	progress.custom_minimum_size.y = 14
 	progress.add_theme_stylebox_override("fill", style(Color("18cc82"), Color("067c65"), 10, 0))
+	button_art(income, CASH, 79)
+	income.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	for state in ["normal", "hover", "pressed"]:
+		var face := sculpted(preload("res://assets/ui/northpoint/serve.svg"), 45, 8)
+		if state == "pressed":
+			face.modulate_color = Color(.82,.88,.86)
+		income.add_theme_stylebox_override(state, face)
 	button_art(serve, NOZZLE, 105)
 	button_art(upgrade, UP_ARROW, 90)
 	serve.add_theme_font_size_override("font_size", 47)
