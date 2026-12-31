@@ -1,5 +1,39 @@
 # Raport testów
 
+## Etap 14 · widok sklepu nad stawem
+
+[Podgląd gry, film i odtworzenie testów](screenshots/lakeside/README.md) · [Wyniki zestawów](screenshots/lakeside/testy.txt) · [Dane każdej próby](screenshots/lakeside/profil/wyniki.csv)
+
+- Godot 4.7.2 zaimportował zasoby. Zaliczone 26/26 zestawów z README oraz 15/15 testów zaplecza. W zestawie znajdują się m.in. galeria 182/182, regiony 93/93, kampania 12 regionów 55/55, reguły ekspansji 151/151 i obciążenie 468/468. Audyt zasobów i języków przeszedł 4282/4282.
+- Na osobnym profilu zaliczono pełną zmianę od „Graj” przez zatrudnienie do otwarcia sklepu. Wczytanie starszego zapisu beta.2 przeszło 5/5. Kontrola etapów, kolejności odbioru nagród i zapisu pośredniego 134/134 bez okna, 153/153 w oknie.
+- Wąż, pracownik i oba stanowiska 33/33. Pierwsze ulepszenie 30/30 bez okna i 40/40 w oknie. Odbiór stacji 33/33 oraz 59/59. Gesty i budowa 62/62 oraz 72/72. W testach podano zdarzenia dotyku do okna Godota.
+- Dodatkowe ujęcia i kontrola materiałów przeszły 32/32 w każdym z profili 1 i 2. Próby objęły 9∶16, 9∶20, PL i EN, zakup i odtworzenie otwartego lokalu po zapisie, ręczne oddalenie, dzień, deszcz, noc i ograniczony ruch. Przed zmianami zarejestrowano po 24/24 z pierwotnego zestawu ujęć, następnie dodano asercje stanu i materiału.
+- W pierwszym filmie przy wyborze sklepu pojawił się nieaktualny obraz z katalogu. Po pomiarach zaktualizowano również tę miniaturę 2D i ponowiono import, audyt, galerię, testy sterowania, stacji i nagranie. Geometria 3D i obszary dotyku pozostały takie same.
+- Film z Godot Movie Maker pokazuje zakup, zniknięcie komunikatu, gest dwoma palcami w obie strony i wybór sklep → stacja. Ruch pozostał automatyczny. Zapis CSV zawiera pełną zmianę.
+
+### Koszt renderowania
+
+Sześć przebiegów po 14/14 oraz osobna próba diagnostyczna 14/14. Dla każdej pary wykonano kolejno wersję 13 i 14, używając niezmienionego `tests/northpoint_shift_profile.gd`. Stałe parametry to 540 × 960, profil 1, skala 0,88, MSAA wyłączone, ziarno 68427, 10 klatek rozgrzewki i 40 próbek na ujęcie. Wszystkie macierze kamery i szerokości zgadzały się z pomiarem bazowym. Czasy p95 w ms, wywołania i pamięć statyczna w MiB podane jako mediany trzech prób.
+
+| Scena | Etap | p95 · 1 | p95 · 2 | p95 · 3 | Mediana p95 | Wywołania | MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Start | 13 | 345,921 | 434,678 | 427,212 | 427,212 | 237 | 85,31 |
+| Start | 14 | 319,720 | 452,371 | 278,768 | 319,720 | 232 | 84,86 |
+| Pracownik | 13 | 382,061 | 320,623 | 323,436 | 323,436 | 256 | 93,19 |
+| Pracownik | 14 | 323,620 | 347,340 | 331,395 | 331,395 | 251 | 92,80 |
+| Sklep | 13 | 417,621 | 268,488 | 398,434 | 398,434 | 344 | 101,45 |
+| Sklep | 14 | 294,288 | 258,446 | 342,731 | 294,288 | 326 | 101,07 |
+
+| Sklep w jednej próbie | p95 [ms] | Wywołania | MiB |
+| --- | ---: | ---: | ---: |
+| Całość | 319,469 | 326 | 101,09 |
+| Bez fasady | 330,929 | 322 | 101,04 |
+| Bez grupy roślin i kamieni | 217,076 | 302 | 101,04 |
+
+Dla sklepu mediana p95 spadła o 26,1%, przy 18 wywołaniach mniej. Dla startu spadła o 25,2%, dla pracownika wzrosła o 2,5%. Pierwsza iteracja sklepu osiągnęła 531,769 ms wobec 464,237 ms w lokalnej próbie bazowej. Przed serią końcową uproszczono przekroje gałęzi i zmniejszono rozmiar grup drzew liściastych do odrzucania poza kadrem. Próby rozwojowe podczas generowania i oceny grafiki pozostają poza serią końcową.
+
+W diagnozie widoczności ukrycie fasady zmniejszyło liczbę wywołań o 4, a grupy zieleni i kamieni o 24. Obiekty pozostały w pamięci. Wyniki pojedynczych prób podlegają wahaniom, zwłaszcza w przypadku małych różnic czasu. Pomiary wykonano w chmurze na Mesa llvmpipe w trybie Compatibility. Nie wykonano testów na urządzeniu fizycznym, prób długotrwałego obciążenia telefonu, opcjonalnych nagrań innych map ani eksportu Androida.
+
 ## Etap 13 · pierwsza zmiana
 
 Od „Graj” do zatrudnienia minęło 11,60 s, a do zakupu sklepu 30,67 s. Pierwsze 120 zł i 35 zł od klienta dały 155 zł. Po zakupie poziomu 2 portfel pokazał 0 zł. W osobnym przejściu z drugim ręcznym tankowaniem liczba klatek z rozbieżnym saldem po pierwszej wypłacie wyniosła 0.

@@ -176,7 +176,8 @@ def existing_buildings(root):
     models = root / "assets/models"
     for pattern in ("annex_*.glb", "station_*.glb", "fuel_*.glb", "market*.glb", "workshop*.glb",
                     "restaurant*.glb", "wash*.glb", "motel*.glb", "parking*.glb"):
-        yield from (models / "architecture").glob(pattern)
+        # Keep the lit stock and trim distinct on the Northpoint shopfront.
+        yield from (p for p in (models / "architecture").glob(pattern) if p.stem != "market_front")
     yield from (models / "desert").glob("*.glb")
     for region in REGIONS:
         yield from (models / "regions").glob(f"{region}_*.glb")

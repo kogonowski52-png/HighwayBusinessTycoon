@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+worker trail 0.50904456251344
+market { "p95_ms": 319.469, "draws": 326, "mib": 101.086983680725, "camera": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]", "width": 18.2999992370605, "size": "(540, 960)", "scale": 0.87999999523163 }
+without_facade { "p95_ms": 330.929, "draws": 322, "mib": 101.036400794983, "camera": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]", "width": 18.2999992370605, "size": "(540, 960)", "scale": 0.87999999523163 }
+without_grove { "p95_ms": 217.076, "draws": 302, "mib": 101.037964820862, "camera": "[X: (0.993533, 0.0, 0.113547), Y: (0.053349, 0.88275, -0.466805), Z: (-0.100233, 0.469843, 0.877041), O: (-5.5, 16.28, 26.9)]", "width": 18.2999992370605, "size": "(540, 960)", "scale": 0.87999999523163 }
+Northpoint: 14/14 passed

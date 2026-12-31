@@ -2,6 +2,7 @@ extends SceneTree
 ## Rasterize the original building meshes for the investment directory.
 
 const Art = preload("res://scripts/art/visual_library.gd")
+const Station = preload("res://scripts/buildings/building_manager.gd")
 const Atlas = preload("res://data/world/atlas.gd")
 const NORTH_MODELS := {"fuel": "canopy_rehab", "market": "market", "wash": "wash", "restaurant": "restaurant",
 	"workshop": "workshop", "motel": "motel", "parking": "parking", "truck": "truck_canopy",
@@ -81,6 +82,9 @@ func render_all() -> void:
 			var id := district + "_" + site
 			file.store_line('\t"%s": AABB(Vector3(%.3f, %.3f, %.3f), Vector3(%.3f, %.3f, %.3f)),' % [id, bounds.position.x, bounds.position.y,
 				bounds.position.z, bounds.size.x, bounds.size.y, bounds.size.z])
+			# The detachable front is artwork only. Keep its projection out of the tap bounds.
+			if district == "north" and site == "market":
+				Station.dress_market(model)
 			lens.size = maxf(1.2, bounds.size.length() * 1.045)
 			lens.position = bounds.get_center() + Vector3(9.4, 8.7, 14.5)
 			lens.look_at(bounds.get_center())

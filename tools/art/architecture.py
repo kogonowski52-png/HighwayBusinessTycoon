@@ -256,71 +256,14 @@ def market():
         for row in range(3):
             tint = ("b2a183", "c0aa87", "ccb899")[row]
             model.box((x + .09 * (row % 2), .39 + row * .145, -2.249), (.58, .128, .053), tint, .019)
-    for x in [-3.48, -1.95, -0.62, 0.71, 2.02, 3.51]:
-        trim(model, (x, 1.37, 2.209), (0.099, 2.19, 0.114))
-    for y in [0.37, 2.47]:
-        trim(model, (0, y, 2.207), (7.09, 0.088, 0.132))
-    for x in [-2.72, -1.29, 1.36, 2.77]:
-        model.box((x, 1.41, 2.208), (1.19, 1.98, 0.041), GLASS, 0, "Glass")
-        trim(model, (x, 0.97, 2.238), (1.21, 0.035, 0.021), "62998d")
-        model.box((x - 0.35, 1.76, 2.231), (0.038, 1.24, 0.012), "b7efe2", 0, "Glass")
-    for x in [-0.282, 0.37]:
-        model.box((x, 1.39, 2.231), (0.61, 2.02, 0.045), GLASS, 0, "Glass")
-        trim(model, (x, 0.413, 2.238), (0.62, 0.16, 0.075))
-        trim(model, (x, 2.388, 2.238), (0.62, 0.096, 0.075))
-    trim(model, (0.044, 1.39, 2.244), (0.05, 2.02, 0.105))
-    for x in [-0.113, 0.188]:
-        model.box((x, 1.26, 2.304), (0.057, 0.38, 0.089), CREAM, 0.026, "Metal")
-    for z in [0.94, 1.68]:
-        model.box((3.606, 1.53, z), (0.036, 1.60, 0.63), GLASS, 0, "Glass")
-    for z in [0.58, 1.31, 2.0]:
-        trim(model, (3.61, 1.39, z), (0.082, 2.13, 0.092))
-    trim(model, (3.61, 0.68, 1.30), (0.085, 0.10, 1.48))
-    # Sign band over a separate rounded awning.
-    model.custom_box((0, 2.64, 2.35), (6.87, 0.31, 0.73), DARK, 0.22, 0.063, "Paint")
-    model.custom_box((-.06, 2.86, 2.239), (7.26, .181, 1.189), CREAM, .32, .062, "Paint")
-    for x in [-3.05, 3.04]:
-        model.pipe([(x, 1.957, 2.258), (x, 2.42, 2.61), (x, 2.763, 2.77)], .049, SEA, "Metal", 10)
-    strip(model, (0, 2.478, 2.59), (6.27, 0.029, 0.06))
-    north_mark(model, -2.28, 2.662, 2.726, 0.28)
-    slab(model, (0.08, 0.125, 2.98), (2.0, 0.25, 0.83), CONCRETE)
-    model.box((0.07, 0.256, 2.96), (1.21, 0.026, 0.53), COAL, 0.012, "Rubber")
-    for j in range(8):
-        trim(model, (-0.45 + j * 0.15, 0.273, 2.96), (0.027, 0.014, 0.43), COOL)
-    planter(model, -2.48, 2.78, 1.40)
-    bin_unit(model, 2.87, 2.74, DARK)
-    # Shelving visible through the front and side glazing.
-    for x in [-2.47, -0.78]:
-        shelves(model, x, -0.86)
-    shelves(model, -2.07, 0.67, 1.04)
-    model.custom_box((2.25, 0.724, 0.07), (1.32, 0.95, 0.76), WOOD, 0.085, 0.042)
-    model.box((2.25, 1.21, 0.07), (1.40, 0.10, 0.82), CREAM, 0.031)
-    model.box((2.18, 1.339, 0.03), (0.37, 0.19, 0.25), COAL, 0.040, "Paint")
-    strip(model, (2.18, 1.36, 0.166), (0.25, 0.072, 0.02), AQUA)
-    for x in [-2.2, 0, 2.2]:
-        strip(model, (x, 2.508, 1.63), (1.43, 0.049, 0.105))
-    for x in [-3.21, 3.2]:
-        strip(model, (x, 2.408, 2.218), (0.24, 0.051, 0.093))
-    for x in [-2.70, -2.19, -1.72]:
-        model.box((x, .283, .99), (.32, .014, .24), "a99776", .004)
+    # Front is fitted separately. Keep the two wings clear of the displays.
+    for side in (-1, 1):
+        model.box((side*3.554,1.455,1.401),(.319,2.318,1.832),"996136",.07)
+        model.box((side*3.549,1.43,2.269),(.291,2.365,.29),"84502d",.063)
+        model.box((side*3.716,1.50,1.405),(.095,1.46,1.12),"284349",.028)
+        for z in (1.16,1.65):
+            model.box((side*3.765,1.52,z),(.04,1.211,.419),"538789",0)
     return model
-
-
-def shelves(model, x, z, height=1.89):
-    model.box((x, 0.29 + height / 2, z - 0.18), (1.35, height, 0.072), DARK, 0.028)
-    for dx in [-0.65, 0.65]:
-        model.box((x + dx, 0.29 + height / 2, z), (0.067, height, 0.47), WOOD, 0.021)
-    for row in range(3):
-        y = 0.33 + height * (row + 0.3) / 3.3
-        model.box((x, y, z), (1.38, 0.068, 0.47), CREAM, 0.020)
-        for j in range(5):
-            colors = (OCHRE, CORAL, MINT, COOL, SAND)
-            color = colors[(row * 3 + j) % len(colors)]
-            dy = 0.12 + 0.065 * ((row * 3 + j) % 3)
-            model.box((x - 0.49 + j * 0.243, y + dy / 2 + 0.037, z + 0.09),
-                      (0.16, dy, 0.13), color, 0.014, "Paint")
-            model.box((x - 0.49 + j * 0.243, y + dy * 0.52, z + 0.155),
-                      (0.11, 0.055, 0.006), CREAM, 0.001)
 
 
 def solar(model, x, y, z, width, length):
@@ -491,11 +434,14 @@ def workshop():
         model.box((x, 1.45, -0.20), (0.32, 2.62, 4.48), COOL, 0.10)
     model.box((0, 1.46, 2.04), (0.35, 2.58, 0.27), DARK, 0.055, "Paint")
     model.custom_box((0, 2.73, -0.16), (7.42, 0.36, 5.02), COAL, 0.29, 0.087, "Metal")
+    model.custom_box((0, 2.913, -.16), (7.37, .091, 4.97), "99ae9f", .27, .034)
+    model.custom_box((0, 2.534, -.16), (7.30, .09, 4.92), "192e34", .245, .029)
     model.custom_box((0, 2.971, -0.65), (7.12, 0.22, 3.49), "6f8e91", 0.26, 0.079, "Paint")
     for j in range(12):
         x = -3.12 + j * 0.569
         trim(model, (x, 3.086, -0.65), (0.055, 0.047, 3.36), "426971")
     model.custom_box((-0.36, 3.34, -0.49), (5.47, 0.52, 1.48), WINDOW, 0.24, 0.095, "Tint")
+    model.box((-.36,3.43,.252),(5.19,.112,.025),"85bab5",0)
     for j in range(7):
         trim(model, (-2.80 + j * 0.83, 3.34, 0.261), (0.10, 0.49, 0.060), COOL)
     model.custom_box((-0.36, 3.64, -0.49), (5.67, 0.20, 1.64), "658c87", 0.29, 0.066, "Paint")
@@ -547,7 +493,11 @@ def motel():
     model.box((-0.41, 2.1, -0.64), (8.88, 3.62, 3.63), "d4ae86", 0.145)
     for y in [0.283, 2.17]:
         model.custom_box((-0.41, y, 1.53), (9.19, 0.26, 1.64), "b4ab97", 0.24, 0.053)
+    # Shadow line below the eaves and warm reflected light on balcony fascia.
+    model.custom_box((-0.41, 3.774, -0.15), (9.41, .105, 4.77), "213637", .39, .03)
+    model.custom_box((-0.41, 2.248, 1.94), (9.25, .127, .935), "eac597", .17, .031)
     model.custom_box((-0.41, 3.961, -0.15), (9.56, 0.35, 4.94), TEAL, 0.47, 0.087, "Paint")
+    model.custom_box((-0.41, 4.129, -0.15), (9.46, .082, 4.86), "91ad94", .44, .03)
     model.custom_box((-0.43, 4.197, -0.38), (9.25, 0.24, 4.32), "719f8f", 0.35, 0.065)
     model.custom_box((1.77, 4.36, -0.75), (3.60, 0.15, 2.03), SAND, 0.24, 0.045)
     model.custom_box((1.77, 4.452, -0.75), (3.42, 0.064, 1.81), WOOD, 0.21, 0.023)
@@ -561,7 +511,7 @@ def motel():
             model.box((x + 0.70, y + 0.93, 1.198), (0.58, 0.78, 0.12), COAL, 0.056)
             model.box((x + 0.70, y + 0.93, 1.267), (0.48, 0.65, 0.037), "517779", 0.022, "Tint")
             for dx in [-.11, .11]:
-                strip(model, (x + .70 + dx, y + .985, 1.290), (.104, .39, .016), "e7b282")
+                strip(model, (x + .70 + dx, y + .985, 1.290), (.179, .485, .019), "d69345")
             trim(model, (x + .70, y + .596, 1.278), (.55, .067, .13), CREAM)
             trim(model, (x + 0.15, y + 0.79, 1.273), (0.041, 0.16, 0.05), CREAM)
             strip(model, (x + 0.27, y + 1.53, 1.264), (0.16, 0.073, 0.075))

@@ -155,10 +155,6 @@ def garage_portal(m, x, y, z, width, height, color=COPPER):
 def north_detail(name, m):
     if name == "market":
         sawlight(m,.08,3.515,-.56,4.25,1.25,.70,DARK_JADE,6)
-        awning(m,.33,2.57,2.42,3.42,.94,(COPPER,"ebc482","f5db9e"),9)
-        cooler(m,.87,-1.62,1.54)
-        cold_case(m,.87,.77,.267)
-        counter(m,2.42,1.30)
         gutter(m,3.769,2.89,-.28,4.1,False)
     elif name == "wash":
         sawlight(m,-.70,3.28,-.43,2.64,3.03,.81,JADE,5)

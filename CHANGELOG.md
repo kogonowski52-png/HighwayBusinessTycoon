@@ -1,5 +1,11 @@
 # Historia zmian
 
+## Etap 14 · feature/northpoint-lakeside
+
+- Po zakupie sklep zyskuje szyld z zaokrąglonym obramowaniem i pasiastą markizę. Za szybą widać półki, opakowania i oświetlone wnętrze. Przy wejściu stoją skrzynka owoców i donica. Zaktualizowano też miniatury w HUD-zie, katalogu i panelu przebudowy.
+- Przy sklepie i wiacie dodano wspólny chodnik, obniżenie krawężnika na przejściu, drobniejszą kostkę i cienie styku. Motel i warsztat mają wyraźniejsze krawędzie dachów i okien.
+- Na Stacji Północ zmieniły się zarysy koron i grupy drzew. Płycizny stawu biegną wzdłuż brzegu z kamieniami i pałkami wodnymi. Ograniczony ruch zatrzymuje falowanie.
+
 ## Etap 13 · feature/northpoint-first-shift
 
 - Wskazówki używają nazw z dolnego paska. Obie karty nagród zostają na swoich miejscach niezależnie od kolejności ich odbioru.

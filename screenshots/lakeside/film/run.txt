@@ -1,0 +1,37 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 15 FPS...
+12 graj Graj
+World 19 at (486, 864) tier 2 spawning true scale 1.0
+31 tankuj Tankuj
+84 ulepsz Ulepsz · 155 zł
+105 misje Misje
+124 pierwsza Odbierz
+141 druga Odbierz
+152 powrot Zamknij
+165 ekipa Ekipa
+186 zatrudnij Zatrudnij · 90 zł
+244 utarg Kasa · Odbierz 50 zł
+331 kolejny utarg Kasa · Odbierz 50 zł
+358 buduj Buduj
+383 sklep Wybuduj – 110 zł
+407 worker (3.571, 0.0, 2.76)
+477 wide 36.4004096984863
+641 shopper (-8.440001, 0.017356, 0.199368)
+642 returned 18.3008613586426
+663 tap market (294.5774, 719.0473)
+687 back-market Zamknij
+709 tap fuel (870.6736, 847.5566)
+733 back-fuel Zamknij
+Checks { &"ready": true, &"payment": true, &"upgrade": true, &"rewards": true, &"employee": true, &"till": true }
+Full shift true frame 759 stage 16 shots { "01-start": 27, "02-wyplata": 78, "03-poziom2": 100, "04-misje": 119, "05-nagroda": 137, "06-ekipa": 182, "06b-powitanie": 192, "07-praca": 209, "08-kasa": 240, "09-portfel": 255, "09b-plac": 353, "10-buduj": 378, "purchase": 400, "worker": 407, "settled": 441, "panorama": 474, "return": 490, "shopper": 641, "market": 680, "fuel": 726 }
+--------------------------------------------------------------------------------
+Done recording movie at path: /workspace/scratch/14/lakeside-card.avi
+760 frames at 15 FPS (movie length: 00:00:50:10), recorded in 00:10:18 (8% of real-time speed).
+CPU render time: 576.15 seconds (average: 758.10 ms/frame)
+GPU render time: 578.59 seconds (average: 761.30 ms/frame)
+Encoding time: 8.90 seconds (average: 11.72 ms/frame)
+--------------------------------------------------------------------------------

@@ -1,5 +1,11 @@
 # Stan projektu
 
+## Etap 14 · sklep nad stawem
+
+Gałąź `feature/northpoint-lakeside` rozwija etap 13 z `57778b8`. W dotychczasowym kadrze widać wejście do sklepu, pracownika i brzeg stawu. Zmienione modele i materiały działają podczas gry, również po wczytaniu. Plan placu, drogi, sterowanie, kamera gry, zapis, ekonomia, samouczek, monetyzacja i inne regiony pozostały bez zmian. Gałąź jest oddzielna od `main`. Bez APK i publikacji wydania.
+
+[Zrzuty z Godota, film i próby wydajności](screenshots/lakeside/README.md) obejmują chmurowe środowisko z programowym rendererem. Weryfikacja na telefonie pozostaje otwarta.
+
 ## Etap 13 · pierwsza zmiana na Stacji Północ
 
 Na gałęzi `feature/northpoint-first-shift` można przejść od „Graj” do otwarcia sklepu. W Misjach gracz odbiera po kolei nagrody za pierwszego klienta i drugi poziom stacji. W Ekipie zatrudnia pracownika, który sam obsługuje samochody. Utarg pozostaje w kasie do odbioru. Ostatni krok prowadzi przez Buduj do sklepu na placu. Można nadal wybrać ręczne tankowanie albo pominąć samouczek.

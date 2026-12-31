@@ -8,6 +8,7 @@ const GROUND = preload("res://assets/materials/ground.gdshader")
 const CONTACT = preload("res://assets/materials/contact.gdshader")
 const PAVING_NOISE = preload("res://assets/textures/paving_noise.png")
 const WATER = preload("res://assets/materials/retention_water.gdshader")
+const GROVE = preload("res://assets/materials/north_grove.gdshader")
 const WIND = preload("res://assets/materials/foliage_wind.gdshader")
 const POND_AT := Vector3(3.5, -0.007, -26.55)
 const POND_SCALE := Vector3(12.2, 1.0, 4.50)
@@ -22,12 +23,15 @@ var breeze := ShaderMaterial.new()
 var terrain_finish: Material
 var forecourt_finishes: Array[ShaderMaterial] = []
 var oil_marks: ShaderMaterial
+var grove := Node3D.new()
 
 func _ready() -> void:
 	rng.seed = 174126
+	grove.name = "LakesideGrove"
+	add_child(grove)
 	breeze.shader = WIND
 	var plain := ground(Vector3(0, -0.35, -2), Vector3(544, 0.61, 580),
-		Color("#45803e"), Color("#8dbb54"), 0.26)
+		Color("#537d26"), Color("#adbc40"), 0.30)
 	terrain_finish = plain.material_override
 	pavement()
 	extension_paving()
@@ -60,14 +64,22 @@ func pavement() -> void:
 	ground(Vector3(0, -0.016, 10.50), Vector3(127.0, 0.036, 7.34), blacktop, worn, 0.29, 0.65, Vector2.ZERO, true, 0.87, 0.16)
 	ground(Vector3(-0.4, -0.041, -1.70), Vector3(21.27, 0.075, 14.08), concrete, paving, 0.12, 0.87)
 	var plaza := ground(Vector3(0.08, -0.01, 2.21), Vector3(17.58, 0.029, 6.67),
-		Color("#938c8e"), Color("#b8abab"), .11, .42, Vector2(1.54, .88), false, .33)
+		Color("#9f846f"), Color("#d9b393"), .133, .78, Vector2(.852, .512), false, .33)
 	forecourt_finishes.append(plaza.material_override as ShaderMaterial)
 	for x in [-8.96, 7.37]:
 		var approach := ground(Vector3(x, -0.010, 5.73), Vector3(4.10, 0.036, 2.51),
-			Color("#938c8e"), Color("#b8abab"), .11, .42, Vector2(1.54, .88), false, .33)
+			Color("#9f846f"), Color("#d9b393"), .133, .78, Vector2(.852, .512), false, .33)
 		forecourt_finishes.append(approach.material_override as ShaderMaterial)
-	ground(Vector3(-6.12, -0.004, -1.15), Vector3(7.96, 0.047, 1.36),
-		Color("#bdab92"), Color("#cfba98"), 0.081, 0.43, Vector2(0.62, 0.41))
+	Art.place(self, "landscape", "promenade")
+	var shade: Array[Transform3D] = [
+		Finish.footprint(Vector3(-6.11,.018,-.93),11.54,1.86),
+		Finish.footprint(Vector3(-6.11,.179,-1.98),10.85,1.63),
+		Finish.footprint(Vector3(-8.1,.181,-1.51),2.44,1.03),
+		Finish.footprint(Vector3(-3.32,.181,-1.54),1.76,1.56),
+		Finish.footprint(Vector3(-7.81,.019,-13.49),13.1,2.1),
+		Finish.footprint(Vector3(8.68,.016,-13.15),9.48,1.54),
+		Finish.footprint(Vector3(-.2,.018,-15.47),2.23,1.63)]
+	Finish.footprints(self, shade)
 	ground(Vector3(-12.08, -0.014, -3.51), Vector3(2.92, 0.035, 20.78), blacktop, worn, 0.19, 0.67, Vector2.ZERO, false, 0.47)
 	ground(Vector3(-1.40, -0.013, -11.79), Vector3(27.30, 0.037, 2.75), blacktop, worn, 0.19, 0.62, Vector2.ZERO, false, 0.45)
 	ground(Vector3(12.01, -0.013, -2.59), Vector3(3.13, 0.037, 18.97), blacktop, worn, 0.17, 0.62, Vector2.ZERO, false, 0.41)
@@ -97,10 +109,6 @@ func road_marking() -> void:
 		stamp(Vector3(0, -0.001, z + signf(z - 10.5) * 0.34), Vector3(89, 0.015, 0.07), Color("#777d6d"))
 	for x in [-6.15, -3.06, 0.0, 3.04, 9.93]:
 		stamp(Vector3(x, 0.048, 5.68), Vector3(2.85 if x < 9.0 else 0.52, 0.101, 0.22), CURB)
-	for i in range(33):
-		var x := -8.6 + i * 0.44
-		if x < -5.96 or x > -4.95:
-			stamp(Vector3(x, 0.053, -0.47), Vector3(0.428, 0.105, 0.165), CURB)
 	for i in range(7):
 		stamp(Vector3(-9.63 + i * 1.18, 0.019, 0.54), Vector3(0.071, 0.014, 1.80), WHITE)
 	for i in range(5):
@@ -176,7 +184,8 @@ func furniture() -> void:
 	for i in range(4):
 		var next := Vector3(-22.0 + i * 13.65, 0.0, -10.62)
 		Art.place(self, "landscape", "pole", next)
-		if i > 0:
+		# Underground crossing between the two rear poles.
+		if i == 1 or i == 3:
 			for dz in [-0.54, 0.43]:
 				var start := wire_point + Vector3(0, 4.24, dz)
 				for j in range(1, 6):
@@ -231,16 +240,17 @@ func scenic_edge() -> void:
 	pond.scale = POND_SCALE
 	var surface := ShaderMaterial.new()
 	surface.shader = WATER
+	surface.set_shader_parameter("wave_field", PAVING_NOISE)
 	var water := pond.find_child("Water", true, false) as MeshInstance3D
 	water.material_override = surface
 	water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var marsh: Array[Transform3D] = []
-	for degrees in [11, 18, 36, 55, 65, 73, 126, 138, 148, 169, 210, 222, 258, 273, 308, 326]:
+	for degrees in [11, 16, 36, 56, 70, 87, 97, 118, 120, 146, 171, 194, 212, 226, 249, 290]:
 		var angle := deg_to_rad(degrees)
-		var ripple := 0.948 * (1.0 + 0.081 * sin(3.0 * angle + 0.5) + 0.062 * cos(5.0 * angle))
+		var ripple := 0.925 * (1.0 + 0.081 * sin(3.0 * angle + 0.5) + 0.062 * cos(5.0 * angle))
 		var at := POND_AT + Vector3(cos(angle) * POND_SCALE.x * ripple, 0.042, sin(angle) * POND_SCALE.z * ripple)
 		marsh.append(transform_at(at, angle, rng.randf_range(0.66, 1.04)))
-	batch(Art.extract_mesh("landscape", "reeds"), marsh, breeze, false)
+	plant_group("Sedges", marsh)
 	Art.place(self, "landscape", "overlook", Vector3(-3.68, -0.034, 18.67), -0.11)
 	ground(Vector3(-3.68, -0.043, 16.56), Vector3(8.75, 0.031, 1.54),
 		Color("#bfb198"), Color("#cfbd92"), 0.22, 0.50, Vector2(0.68, 0.46))
@@ -251,17 +261,24 @@ func scenic_edge() -> void:
 		cacti.append(transform_at(at, rng.randf_range(-PI, PI), rng.randf_range(0.69, 1.22)))
 	batch(Art.extract_mesh("landscape", "cactus"), cacti)
 
+func plant_group(part: String, poses: Array[Transform3D]) -> void:
+	var shape := Art.extract_mesh("landscape", "lakeside", part)
+	# Keep the more detailed deciduous stands local even in small batches.
+	var cell := 18.0 if part in ["Linden", "October"] else Batch.CELL
+	Batch.instances(grove, shape, poses, Art.surface_shader("lakeside_grove", GROVE),
+		GeometryInstance3D.SHADOW_CASTING_SETTING_OFF, cell)
+
 func planting() -> void:
 	var plots := {
-		"broadleaf": [Vector3(-11.0, 0, -7.7), Vector3(2.42, 0, -8.52),
+		"Linden": [Vector3(-11.0, 0, -7.7), Vector3(2.42, 0, -8.52),
 			Vector3(-22, 0, -13.7), Vector3(16.0, 0, -14.8), Vector3(-9.9, 0, 16.56),
 			Vector3(14.2, 0, 16.8), Vector3(17.70, 0.0, -1.1), Vector3(-4.2, 0.0, -19.6)],
-		"golden_tree": [Vector3(-10.54, 0, -3.87), Vector3(15.94, 0, -8.09),
-			Vector3(-22.4, 0, -8.9), Vector3(8.68, 0, 16.42), Vector3(-0.3, 0, -15.55),
+		"October": [Vector3(-10.54, 0, -3.87), Vector3(15.94, 0, -8.09),
+			Vector3(-22.4, 0, -8.9), Vector3(8.68, 0, 16.42), Vector3(-0.32, 0, -15.55),
 			Vector3(20.72, 0, -12.58), Vector3(-17.52, 0, -16.10), Vector3(15.51, 0, -17.66)],
-		"pine": [Vector3(-3.43, 0, -8.37), Vector3(9.27, 0, -7.40),
+		"Spruce": [Vector3(-3.43, 0, -8.37), Vector3(9.27, 0, -7.40),
 			Vector3(-9.42, 0, -14.44), Vector3(-18.16, 0, 3.32), Vector3(17.32, 0, 2.3),
-			Vector3(1.14, 0, 17.10), Vector3(3.71, 0, 18.8), Vector3(1.04, 0, -15.10)],
+			Vector3(1.14, 0, 17.10), Vector3(3.71, 0, 18.8), Vector3(1.39, 0, -14.52), Vector3(2.64, 0, -16.78), Vector3(-2.87, 0, -19.01)],
 		"hedge": [Vector3(-9.53, 0, -6.93), Vector3(-9.44, 0, -2.23),
 			Vector3(8.25, 0, -1.64), Vector3(9.77, 0, 1.5), Vector3(9.93, 0, 4.83),
 			Vector3(7.84, 0, 4.12), Vector3(-10.19, 0, -6.41), Vector3(0.03, 0, -8.52),
@@ -275,10 +292,17 @@ func planting() -> void:
 		var transforms: Array[Transform3D] = []
 		for at in plots[species]:
 			var factor := rng.randf_range(0.73, 1.08)
+			if species == "October" and at.x > -1 and at.x < 1:
+				factor = .988
+			elif species == "Spruce":
+				factor *= .921
 			transforms.append(transform_at(at, rng.randf_range(-PI, PI), factor))
-			var size := factor * (2.2 if species == "hedge" else 5.0)
+			var size := factor * (2.2 if species == "hedge" else 4.42)
 			contact_transforms.append(Transform3D(Basis.from_scale(Vector3(size, 1.0, size * 0.77)), at + Vector3(0, 0.016, 0)))
-		batch(Art.extract_mesh("landscape", species), transforms, tree_finish())
+		if species == "hedge":
+			batch(Art.extract_mesh("landscape", species), transforms, tree_finish())
+		else:
+			plant_group(species, transforms)
 
 	var grass: Array[Transform3D] = []
 	var stones: Array[Transform3D] = []
@@ -406,37 +430,33 @@ func transform_at(at: Vector3, yaw: float, scale: float) -> Transform3D:
 func batch(mesh: Mesh, transforms: Array[Transform3D], surface: Material = null, shadows := true) -> void:
 	Batch.instances(self, mesh, transforms, surface, GeometryInstance3D.SHADOW_CASTING_SETTING_ON if shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 
-# Three overlapping crowns share one mesh per colour, culled in scenery cells.
+# Distant silhouettes use one low-detail mesh per cell. Keep a window over the water.
 func treeline() -> void:
 	var crowns: Array[Transform3D] = []
 	var shore: Array[Transform3D] = []
 	var woods := RandomNumberGenerator.new()
 	woods.seed = 1817
-	for i in 560:
+	for i in 380:
 		var x := woods.randf_range(-74, 74)
 		var z := woods.randf_range(17, 57) if i % 2 else woods.randf_range(-62, -23)
 		if absf(x - POND_AT.x) < 12.8 and absf(z - POND_AT.z) < 5.3:
 			continue
 		if z > 0 and z < 22 and absf(x+4) < 5:
 			continue
-		var h := woods.randf_range(.66, 1.53)
+		var h := woods.randf_range(.68, 1.39)
 		crowns.append(transform_at(Vector3(x, -.1, z), woods.randf_range(0, TAU), h))
-	for i in 54:
-		var a := i * TAU / 54
-		var at := POND_AT + Vector3(12.1 * cos(a), 0, 4.49 * sin(a))
-		shore.append(transform_at(at, a, woods.randf_range(.4, .94)))
-	for i in 3:
-		var layer: Array[Transform3D] = []
-		var cone := CylinderMesh.new()
-		cone.radial_segments = 8
-		cone.rings = 0
-		cone.bottom_radius = 1.48 - i * .29
-		cone.top_radius = .038
-		cone.height = 2.45
-		for tree in crowns:
-			layer.append(tree.translated_local(Vector3.UP * (1.43 + i * .82)))
-		batch(cone, layer, Kit.material([Color("12604a"),Color("18814d"),Color("368339")][i]), false)
-	batch(Art.extract_mesh("landscape", "stone"), shore, null, false)
+	for degrees in [19,28,44,65,68,83,98,101,115,129,137,139,145,164,187,209,224,237,254,286,317]:
+		var a := deg_to_rad(degrees)
+		var radius := (.858 if degrees in [44,101,209] else .97) * (1.0+.081*sin(3*a+.5)+.062*cos(5*a))
+		var at := POND_AT + Vector3(POND_SCALE.x * cos(a), .047, POND_SCALE.z * sin(a))*radius
+		shore.append(transform_at(at, a, woods.randf_range(.43, 1.11)))
+	plant_group("Skyline", crowns)
+	plant_group("Granite", shore)
+	var edge: Array[Transform3D] = []
+	for i in 15:
+		var pos := Vector3(-9.43 + i*1.58, -.03, woods.randf_range(-34.9,-31.85))
+		edge.append(transform_at(pos, i*1.64, woods.randf_range(.598, 1.35)))
+	plant_group("Spruce", edge)
 
 func forecourt_garden() -> void:
 	var brush: Array[Transform3D] = []
@@ -445,20 +465,22 @@ func forecourt_garden() -> void:
 	for x in [-9.7, -9.1, -8.5, -4.2, -3.6]:
 		brush.append(transform_at(Vector3(x, .07, -1.92), 0, .47))
 	ground(Vector3(2.32, .001, -4.55), Vector3(8.76,.054,7.36),
-		Color("6fa02b"), Color("c2d751"), .18, .80)
+		Color("507525"), Color("aac43c"), .18, .80)
 	var firs: Array[Transform3D] = []
+	var roots: Array[Transform3D] = []
 	var flowers: Array[Transform3D] = []
 	var mix_rng := RandomNumberGenerator.new()
 	mix_rng.seed = 18791
-	for site in [Vector3(-1.39, .87, -2.94), Vector3(-.32, .56, -3.72),
-			Vector3(1.54, 1.13, -6.86), Vector3(3.35, .92, -6.22),
-			Vector3(5.43, .49, -6.79), Vector3(4.41, .71, -5.53), Vector3(8.76, 1.57, -4.11),
-			Vector3(7.13, .92, -3.79), Vector3(4.79, .47, -4.27), Vector3(.68, 1.21, -8.97)]:
+	for site in [Vector3(-1.39, .63, -2.94), Vector3(-.32, .56, -3.72),
+			Vector3(1.45, .803, -6.86), Vector3(3.64, .686, -6.22),
+			Vector3(5.43, .49, -6.79), Vector3(4.41, .71, -5.53), Vector3(8.76, 1.23, -4.11),
+			Vector3(7.13, .92, -3.79), Vector3(4.79, .47, -4.27), Vector3(.334, .93, -8.97)]:
 		var at := Vector3(site.x, .02, site.z)
 		firs.append(transform_at(at, mix_rng.randf_range(0,TAU), site.y))
-		Art.contact(self, at, 2.3 * site.y, 1.8 * site.y)
-	for location in [Vector2(-1.35,-1.37),Vector2(.32,-2.14),Vector2(2.36,-2.93),Vector2(.23,-3.47),Vector2(3.6,-4.88),
-			Vector2(6.77,-1.38),Vector2(4.23,5.98),Vector2(1.09,5.98),Vector2(1.89,-7.12)]:
+		roots.append(Finish.footprint(at + Vector3.UP*.021, 3.32*site.y, 2.43*site.y))
+	Finish.footprints(grove, roots)
+	for location in [Vector2(-1.27,-1.614),Vector2(-.047,-13.802),Vector2(-2.01,-13.661),Vector2(4.29,-18.96),Vector2(-.28,-8.6),Vector2(.32,-2.14),Vector2(2.36,-2.93),Vector2(.23,-3.47),Vector2(3.6,-4.88),
+			Vector2(6.77,-1.72),Vector2(4.23,5.98),Vector2(1.09,5.98),Vector2(1.89,-7.12)]:
 		for i in 4:
 			var point := Vector3(location.x + (i-1.5)*.49,.056,location.y + mix_rng.randf_range(-.16,.16))
 			brush.append(transform_at(point,mix_rng.randf_range(-.7,.7),mix_rng.randf_range(.62,1.04)))
@@ -467,6 +489,6 @@ func forecourt_garden() -> void:
 	# The whole bed fits a single cell, but straddles the origin on both axes.
 	var leaf := Finish.material("Leaf")
 	var off := GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	Batch.add_batch(self, Art.extract_mesh("landscape","north_fir"), firs, Finish.material("Fir"), off)
-	Batch.add_batch(self, Art.extract_mesh("landscape","north_heath"), brush, leaf, off)
-	Batch.add_batch(self, Art.extract_mesh("landscape","north_blossom"), flowers, leaf, off)
+	plant_group("Spruce", firs)
+	Batch.add_batch(grove, Art.extract_mesh("landscape","north_heath"), brush, leaf, off)
+	plant_group("Daisies", flowers)

@@ -1,5 +1,9 @@
 # Licencje zasobów
 
+## Etap 14 · sklep nad stawem
+
+Modele sklepu, motelu i warsztatu wykorzystują autorskie bryły z `tools/art/architecture.py` i `premium_facades.py`. Nowa witryna, chodnik i roślinność powstają w Blenderze z `tools/art/lakeside.py`. Miniatury sklepu do HUD-u i katalogu wyrenderowano w Godocie z tych samych modeli za pomocą `render_shift.gd` i `render_business_cards.gd`. Materiał stawu korzysta z istniejącej tekstury `paving_noise.png`. Obrazy w repozytorium i film pochodzą z gry. Dostarczona ilustracja pozostała poza repozytorium.
+
 ## Etap 13 · pracownik i witryna Stacji Północ
 
 Własne modele `attendant_north.glb` oraz `market_front.glb` wygenerowano w Blenderze z `tools/art/characters.py`, `tools/art/first_shift.py` i narzędzi projektu. Wykorzystują dotychczasowy szkielet, animacje, model sklepu oraz materiały Stacji Północ. Portret i widok sklepu w `assets/ui/northpoint/` renderuje Godot za pomocą `tools/art/render_shift.gd`. Tło `spotlight.svg` powstało w projekcie. Zrzuty i nagrania pochodzą z gry. Nie dołączono grafik referencyjnych ani zewnętrznych zasobów.

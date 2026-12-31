@@ -122,10 +122,15 @@ func build_market() -> void:
 		Art.sign(market, Vector3(-0.57, 2.145, 1.775), "NORTHPOINT", 0.225, CREAM)
 
 static func dress_market(building: Node3D) -> void:
-	lit_trim(Art.place(building, "architecture", "market_front"), "Storefront")
-	var sign := Art.sign(building, Vector3(0, 3.43, 3.029), "MARKET", .92, CREAM)
-	sign.outline_size = 5
-	sign.outline_modulate = Color("#713624")
+	var facade := Art.place(building, "architecture", "market_front")
+	var face: MeshInstance3D = facade.find_child("Storefront", true, false)
+	var display := Art.surface_shader("north_display", preload("res://assets/materials/north_display.gdshader"))
+	for i in face.mesh.get_surface_count():
+		var finish := face.mesh.surface_get_material(i).resource_name
+		face.set_surface_override_material(i, display if finish == "Tint" else Finish.material("Ceramic"))
+	var sign := Art.sign(building, Vector3(0, 3.8, 3.24), "MARKET", 1.026, CREAM)
+	sign.outline_size = 7
+	sign.outline_modulate = Color("#482918")
 
 func hose_anchor() -> Vector3:
 	return pump.to_global(HOSE_SOCKET)

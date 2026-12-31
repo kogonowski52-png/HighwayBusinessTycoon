@@ -21,6 +21,8 @@ func render() -> void:
 	lens.keep_aspect = Camera3D.KEEP_WIDTH
 	lens.current = true
 	for item: String in ["attendant", "market"]:
+		if item != "market" and "--market" in OS.get_cmdline_user_args():
+			continue
 		var props := Node3D.new()
 		view.add_child(props)
 		if item == "market":

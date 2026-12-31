@@ -72,6 +72,8 @@ godot --headless --path . --script tests/fleet_profile.gd
 python -m unittest discover -s backend/play
 ```
 
+[Stacja Północ · sklep nad stawem](screenshots/lakeside/README.md) zawiera porównania z etapu 14, film z zakupu i sterowania dotykiem, pomiary trzech par oraz polecenia do odtworzenia ujęć w Godocie i modeli w Blenderze.
+
 [Stacja Północ · pierwsza zmiana](screenshots/first-shift/README.md) zawiera porównania, nagrania i polecenia do odtworzenia etapów od „Graj” do sklepu. Dodatkowe testy zapisów pośrednich, dotyku i obsługi samochodów można uruchomić bez okna.
 
 ```sh
