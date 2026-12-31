@@ -1,5 +1,13 @@
 # Kierunek artystyczny
 
+## Etap 12 · pierwsza rozbudowa Stacji Północ
+
+Na pierwszym poziomie kremowa krawędź turkusowego dachu ma lekki pomarańczowy emblemat. Od poziomu 2 pośrodku znajduje się wypukły medalion z kompasem, po bokach po trzy złote lampy. W dzień oprawę podkreśla ciemny kontur, nocą jasne soczewki zachowują czytelność. Na zakup reaguje sam znak. Tryb oszczędny od razu pokazuje stan końcowy. Widok kolejnego progu w katalogu korzysta z tych samych modeli.
+
+Na placu stacji trzy cienie kontaktowe tworzą jedną grupę. Świerki mają wspólną geometrię i materiał, a odcień igieł zależy od położenia. Lokalne nadwozia zachowują wymiary, osie, barwy i osobne węzły sygnałów świetlnych. Ruchem pistoletu kieruje położenie wlewu w danym modelu.
+
+Po wygenerowaniu modeli poleceniem `blender -b -t 3 --python-exit-code 1 -P tools/art/generate.py -- first_upgrade` zaimportuj je w Godocie. Podglądy tworzy `godot --path . --script tools/art/render_canopies.gd` z aktywnym ekranem graficznym. Po odświeżeniu PNG ponów import.
+
 ## Etap 11 · zbliżenie kierowcy
 
 Kamera patrzy od przodu żółtego Sprinta, dzięki czemu widać drzwi i obie osie. Pod kremowym łukiem stoi pomarańczowa pompa. Klient w bluzie z kapturem korzysta z istniejącego szkieletu. Materiał szkła symuluje odbicie nieba, a materiał karoserii przyjmuje kolor z katalogu. Świerki, krzewy i kwiaty tworzą trzy grupy MultiMesh. Osobne grupy cieni poruszają się razem z kołami i postacią.

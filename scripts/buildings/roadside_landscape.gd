@@ -253,13 +253,13 @@ func scenic_edge() -> void:
 
 func planting() -> void:
 	var plots := {
-		"broadleaf": [Vector3(-11.0, 0, -7.7), Vector3(5.52, 0, -8.52),
+		"broadleaf": [Vector3(-11.0, 0, -7.7), Vector3(2.42, 0, -8.52),
 			Vector3(-22, 0, -13.7), Vector3(16.0, 0, -14.8), Vector3(-9.9, 0, 16.56),
 			Vector3(14.2, 0, 16.8), Vector3(17.70, 0.0, -1.1), Vector3(-4.2, 0.0, -19.6)],
 		"golden_tree": [Vector3(-10.54, 0, -3.87), Vector3(15.94, 0, -8.09),
 			Vector3(-22.4, 0, -8.9), Vector3(8.68, 0, 16.42), Vector3(-0.3, 0, -15.55),
 			Vector3(20.72, 0, -12.58), Vector3(-17.52, 0, -16.10), Vector3(15.51, 0, -17.66)],
-		"pine": [Vector3(-3.43, 0, -8.37), Vector3(7.04, 0, -7.40),
+		"pine": [Vector3(-3.43, 0, -8.37), Vector3(9.27, 0, -7.40),
 			Vector3(-9.42, 0, -14.44), Vector3(-18.16, 0, 3.32), Vector3(17.32, 0, 2.3),
 			Vector3(1.14, 0, 17.10), Vector3(3.71, 0, 18.8), Vector3(1.04, 0, -15.10)],
 		"hedge": [Vector3(-9.53, 0, -6.93), Vector3(-9.44, 0, -2.23),
@@ -451,9 +451,9 @@ func forecourt_garden() -> void:
 	var mix_rng := RandomNumberGenerator.new()
 	mix_rng.seed = 18791
 	for site in [Vector3(-1.39, .87, -2.94), Vector3(-.32, .56, -3.72),
-			Vector3(1.54, 1.23, -6.86), Vector3(3.35, 1.31, -6.22),
-			Vector3(5.43, 1.08, -6.79), Vector3(4.41, .83, -5.53), Vector3(7.21, 1.82, -4.11),
-			Vector3(6.31, 1.37, -3.79), Vector3(4.79, .71, -4.27), Vector3(.68, 1.21, -8.97)]:
+			Vector3(1.54, 1.13, -6.86), Vector3(3.35, .92, -6.22),
+			Vector3(5.43, .49, -6.79), Vector3(4.41, .71, -5.53), Vector3(8.76, 1.57, -4.11),
+			Vector3(7.13, .92, -3.79), Vector3(4.79, .47, -4.27), Vector3(.68, 1.21, -8.97)]:
 		var at := Vector3(site.x, .02, site.z)
 		firs.append(transform_at(at, mix_rng.randf_range(0,TAU), site.y))
 		Art.contact(self, at, 2.3 * site.y, 1.8 * site.y)
@@ -467,6 +467,6 @@ func forecourt_garden() -> void:
 	# The whole bed fits a single cell, but straddles the origin on both axes.
 	var leaf := Finish.material("Leaf")
 	var off := GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	Batch.add_batch(self, Art.extract_mesh("landscape","north_fir"), firs, leaf, off)
+	Batch.add_batch(self, Art.extract_mesh("landscape","north_fir"), firs, Finish.material("Fir"), off)
 	Batch.add_batch(self, Art.extract_mesh("landscape","north_heath"), brush, leaf, off)
 	Batch.add_batch(self, Art.extract_mesh("landscape","north_blossom"), flowers, leaf, off)

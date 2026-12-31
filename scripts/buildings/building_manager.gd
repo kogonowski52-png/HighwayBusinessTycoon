@@ -21,10 +21,28 @@ const SIGNAGE := {
 var structure: Node3D
 var meter: MeshInstance3D
 var newest_module: Node3D
+var marquee: Node3D
+var illumination: ShaderMaterial
 var canopy: Node3D
 var pump: Node3D
 var market: Node3D
 var market_open := false
+
+# Offsets track the centre of the fascia of the four upgraded roofs.
+static func mount_lights(roof: Node3D, tier: int) -> Node3D:
+	var centre := [Vector3(0,3.73,1.51), Vector3(0,3.65,1.66),
+		Vector3(0,3.84,1.81), Vector3(0,4.03,1.96)]
+	var sign := Art.place(roof, "architecture", "north_marquee", centre[clampi(tier,2,5)-2])
+	Finish.enamel(sign)
+	var lenses := ShaderMaterial.new()
+	lenses.shader = preload("res://assets/materials/north_lamps.gdshader")
+	lenses.set_shader_parameter("gain", 1.0)
+	var face: MeshInstance3D = sign.find_child("Skyline", true, false)
+	for i in face.mesh.get_surface_count():
+		if face.mesh.surface_get_material(i).resource_name == "Light":
+			face.set_surface_override_material(i, lenses)
+	sign.set_meta(&"lamps", lenses)
+	return sign
 
 func setup(level: int, study := "") -> void:
 	if is_instance_valid(structure):
@@ -46,18 +64,21 @@ func setup(level: int, study := "") -> void:
 		canopy.position.x = -1.30
 	pump = Art.place(structure, "architecture", "pump_vintage" if level == 1 else "pump_north", ISLAND_AT + shift + (Vector3(0,0,.50) if starter else Vector3.ZERO))
 	Finish.enamel(canopy)
+	marquee = mount_lights(canopy, level) if level >= 2 and study.is_empty() else null
+	illumination = marquee.get_meta(&"lamps") if marquee else null
 	Finish.enamel(pump)
+	var contacts: Array[Transform3D] = [Finish.footprint(pump.position + Vector3(.13,.027,-.08), 3.14, 2.17)]
 	if starter:
 		var display := Art.place(structure, "architecture", "north_booth", Vector3(5.28, 0, -1.02))
 		Finish.enamel(display)
-		Finish.shade(structure, display.position + Vector3.UP * .043, 3.40, 2.4)
-		Finish.shade(structure, Vector3(2.94, .031, .44), 7.57, 3.21)
+		contacts.append(Finish.footprint(display.position + Vector3.UP * .043, 3.40, 2.4))
+		contacts.append(Finish.footprint(Vector3(2.94, .031, .44), 7.57, 3.21))
 	var price := Art.place(structure, "architecture", "price_sign", PRICE_AT)
 	Art.sign(price, Vector3(0.16, 3.246, 0.246), "NORTHPOINT", 0.198, CREAM)
 	Art.sign(price, Vector3(0, 2.685, 0.298), "95  5.89", 0.226, MINT)
 	Art.sign(price, Vector3(0, 2.291, 0.298), "98  6.39", 0.219, GOLD)
 	Art.contact(structure, Vector3(-6.18, 0.018, -4.65), 8.8, 6.35)
-	Finish.shade(structure, pump.position + Vector3(.13,.027,-.08), 3.14, 2.17)
+	Finish.footprints(structure, contacts)
 	Art.contact(structure, canopy.position + Vector3.UP * .020, 4.2 if level == 1 else 8.4, 2.08)
 	Art.contact(structure, Vector3(8.17, 0.018, 3.7), 2.04, 1.88)
 
@@ -105,6 +126,13 @@ func set_service_progress(progress: float) -> void:
 	meter.position.x = pump.position.x - 0.26 + 0.217 * meter.scale.x
 
 func animate_construction() -> void:
+	if marquee:
+		illumination.set_shader_parameter("gain", .45)
+		var pulse := marquee.create_tween().set_trans(Tween.TRANS_SINE)
+		pulse.tween_property(illumination,"shader_parameter/gain",1.85,.27)
+		pulse.parallel().tween_property(marquee,"scale",Vector3.ONE * 1.09,.27)
+		pulse.tween_property(illumination,"shader_parameter/gain",1.0,.48)
+		pulse.parallel().tween_property(marquee,"scale",Vector3.ONE,.48)
 	if is_instance_valid(newest_module):
 		Art.settle(canopy)
 		Art.settle(newest_module)

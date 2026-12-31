@@ -11,6 +11,7 @@ signal management_toggled
 const REGULAR = preload("res://assets/fonts/OpenSans-Regular.ttf")
 const BOLD = preload("res://assets/fonts/OpenSans-Bold.ttf")
 const HEAVY = preload("res://assets/fonts/OpenSans-ExtraBold.ttf")
+const NOZZLE = preload("res://assets/ui/northpoint/nozzle.svg")
 const PUMP = preload("res://assets/ui/northpoint/fuel.tres")
 const ROAD = preload("res://assets/ui/icon_road.png")
 const STAFF = preload("res://assets/ui/icon_staff.png")
@@ -51,6 +52,10 @@ const MINT := Color("#098c39")
 
 var location: Label
 var title: Label
+var first_payment: HbtAmount
+var shift_step: Label
+var shift_hint: Label
+var status_row: HBoxContainer
 var cash_caption: Label
 var cash: Label
 var level: Label
@@ -341,8 +346,18 @@ func _ready() -> void:
 	management_body.add_theme_constant_override("separation", 6)
 	card.add_child(management_body)
 	var details := HBoxContainer.new()
+	status_row = details
 	details.add_theme_constant_override("separation", 9)
 	management_body.add_child(details)
+	shift_step = caption(details, 27, Color("ffe497"), HEAVY)
+	shift_step.add_theme_stylebox_override("normal", style(NAVY, BLUE, 22, 8))
+	shift_step.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shift_step.hide()
+	shift_hint = caption(details, 32, INK, HEAVY)
+	shift_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	shift_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	shift_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shift_hint.hide()
 	status = caption(details, 32, INK, HEAVY)
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -380,6 +395,8 @@ func _ready() -> void:
 	serve.add_theme_font_size_override("font_size", 43)
 	upgrade.add_theme_font_size_override("font_size", 32)
 	income.add_theme_font_size_override("font_size", 38)
+	if get_parent().economy.district == "north":
+		style_forecourt()
 	income.visible = false
 	income.pressed.connect(func() -> void: income_requested.emit())
 	bottom.minimum_size_changed.connect(func() -> void: resize_management.call_deferred())
@@ -630,10 +647,61 @@ func sculpted(texture: Texture2D, corner: int, padding: int) -> StyleBoxTexture:
 		style_box.set_content_margin(side, padding)
 	return style_box
 
-func update_cash(value: HbtAmount, locale: String, pattern: String, animate: bool) -> void:
+func style_forecourt() -> void:
+	# Reserve the skip button's height before the tutorial appears.
+	status_row.custom_minimum_size.y = 61
+	var panel := style(PANEL, NAVY, 48, 11)
+	panel.set_border_width_all(6)
+	bottom.add_theme_stylebox_override("panel", panel)
+	detail_icon.custom_minimum_size = Vector2(159, 136)
+	level.add_theme_stylebox_override("normal", style(NAVY, Color("174588"), 18, 5))
+	level.add_theme_color_override("font_color", CREAM)
+	level.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	station.add_theme_font_size_override("font_size", 49)
+	rate.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	rate.add_theme_font_size_override("font_size", 26)
+	progress.custom_minimum_size.y = 14
+	progress.add_theme_stylebox_override("fill", style(Color("18cc82"), Color("067c65"), 10, 0))
+	button_art(serve, NOZZLE, 105)
+	button_art(upgrade, UP_ARROW, 90)
+	serve.add_theme_font_size_override("font_size", 47)
+	upgrade.add_theme_font_size_override("font_size", 39)
+	for button: Button in [serve, upgrade]:
+		button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var left := 69 if button == serve else 19
+		var art := preload("res://assets/ui/northpoint/serve.svg") if button == serve else preload("res://assets/ui/northpoint/buy.svg")
+		for state in ["normal", "hover", "pressed"]:
+			var skin := sculpted(art, 50, 12)
+			skin.content_margin_left = left
+			if state == "pressed":
+				skin.modulate_color = Color(.91,.91,.91)
+				skin.content_margin_top = 18
+				skin.content_margin_bottom = 6
+			button.add_theme_stylebox_override(state, skin)
+		var off := style(Color("e5dfcd"), Color("ac9e85"), 42, 12)
+		off.content_margin_left = left
+		off.set_border_width_all(4)
+		off.border_width_bottom = 7
+		button.add_theme_stylebox_override("disabled", off)
+		button.add_theme_color_override("font_disabled_color", Color("535963"))
+		button.add_theme_color_override("icon_disabled_color", Color(1,1,1,.65))
+		button.add_theme_constant_override("h_separation", 3)
+		button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		var focus := style(Color.TRANSPARENT, Color("1552a3"), 44, 0)
+		focus.set_border_width_all(4)
+		button.add_theme_stylebox_override("focus", focus)
+
+func show_filling(active: bool, fraction: float, action_text: String) -> void:
+	var ink := Color.TRANSPARENT if serve.disabled else Color("06461c")
+	if not serve.get_theme_color("font_outline_color").is_equal_approx(ink):
+		serve.add_theme_color_override("font_outline_color", ink)
+	serve.text = "%d%%" % floori(100.0 * fraction) if active else action_text
+
+func update_cash(value: HbtAmount, locale: String, pattern: String, animate: bool, live_quote := false) -> void:
 	var locale_changed := cash_locale != locale
 	var in_motion := counting != null and counting.is_running()
-	if next_cash != null and next_cash.compare(value) == 0 and not locale_changed and (animate or not in_motion):
+	var sync_price := live_quote and not upgrade.disabled and shown_cash != null and shown_cash.compare(value) != 0
+	if next_cash != null and next_cash.compare(value) == 0 and not locale_changed and (animate or not in_motion) and not sync_price:
 		return
 	if in_motion:
 		counting.kill()
@@ -646,6 +714,14 @@ func update_cash(value: HbtAmount, locale: String, pattern: String, animate: boo
 		return
 	var origin := shown_cash
 	var growing := value.compare(origin) > 0
+	if live_quote and (not growing or not upgrade.disabled):
+		display_cash(value)
+		if growing:
+			# Animate emphasis only. A second purchase cancels this tween above.
+			cash.modulate = Color(1.0, .80, .20)
+			counting = create_tween().set_trans(Tween.TRANS_SINE)
+			counting.tween_property(cash, "modulate", Color.WHITE, .48)
+		return
 	var distance := value.minus(origin) if growing else origin.minus(value)
 	counting = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	counting.tween_method(func(step: int) -> void:

@@ -1,5 +1,17 @@
 # Raport testów
 
+## Etap 12 · wypłata i rozbudowa
+
+- Import zakończony. Wszystkie 26 zestawów Godota z głównego bloku README i 15 testów zaplecza przeszło. Po ostatnich poprawkach aut powtórzono pięć zestawów dotyczących stacji, grafiki, kariery, prezentacji i wydajności. Audyt zasobów i lokalizacji przeszedł 4233/4233.
+- W oknie graficznym próba wypłaty i rozbudowy przeszła 40/40, odbiór stacji 59/59, gesty i wybór sklepu 72/72, ograniczenie ruchu i zoom 6/6. Sprawdzono także poziomy 3 i 4, drugi dystrybutor od 15, dwa równoczesne tankowania, zakup ×10 i MAX.
+- Zgodność z zapisem beta.2 przeszła 5/5. Test Sprinta objął 64 klatki tankowania. Brak próbek węża wewnątrz samochodu i pompy. Dla sześciu przebudowanych modeli test przeszedł 25/25. Odchylenie końcówki od wlewu w próbkach było mniejsze niż 1 mm. [Pine](testy/auta/pine.png) · [Coast](testy/auta/coast.png) · [Trail](testy/auta/trail.png) · [Regency](testy/auta/regency.png) · [Meridian](testy/auta/meridian.png) · [Crest](testy/auta/crest.png)
+- Sterownik Xvfb zgłosił brak obsługi ustawienia V-Sync. Edytor zgłosił niedostępny katalog Android build-tools. Import zasobów i uruchomienia gry zakończyły się poprawnie. Nie testowano fizycznego telefonu ani czytnika ekranowego. Nie tworzono APK ani wydania.
+- Powtórzono również pełny test prezentacji w oknie graficznym z aktywnym ruchem (52/52).
+
+Godot 4.7.2, GL Compatibility, Mesa llvmpipe w Xvfb. Mediana wywołań rysowania spadła z 255 do 241 (−5,5%). Mediana trzech wartości p95 zmieniła się z 368,115 do 161,885 ms (-56,0%). Mediana pamięci statycznej wzrosła o 1,41 MiB. Nowe siatki, ikony oraz materiały zajmują dodatkową pamięć. Pomiar obejmuje całą grę i nie izoluje kosztu każdego zasobu. Rozrzut p95 na współdzielonym CPU ogranicza dokładność porównania. W próbach naprzemiennych mediana p95 wyniosła 240,375 ms przed zmianą i 198,333 ms po zmianie. W obu seriach każda próba starszej wersji dała 255 wywołań rysowania, a każda próba nowej wersji 241. Wyniki czasowe zależą także od obciążenia maszyny. W jednej z trzech par naprzemiennych p95 wzrosło z 160,637 do 235,005 ms mimo mniejszej liczby wywołań. Pojedynczy przebieg nie rozstrzyga, jak duży wpływ miały zmienne warunki pracy CPU i koszt geometrii oraz materiałów. Potrzebny jest pomiar na urządzeniu docelowym.
+
+W obu sesjach pierwszy klient był gotowy w chwili otwarcia stacji, a drugi 2,65 s po zakupie. Liczba klatek z rozbieżnym saldem między rozliczeniami spadła z 12 do 0. [Filmy, zrzuty, sześć pomiarów i wyniki](screenshots/first-upgrade/README.md)
+
 ## Etap 11 · pierwszy klient
 
 Godot 4.7.2, GL Compatibility, Mesa llvmpipe w Xvfb. Import, 26 podstawowych zestawów Godota i 15 testów zaplecza zakończone powodzeniem. Próby w oknie gry dały 47/47 dla stacji, 72/72 dla gestów i 6/6 dla ograniczenia ruchu oraz zoomu. Zgodność z zapisem beta.2 dała 5/5. W przejeździe od wjazdu do poziomu 2 sprawdzono 64 klatki tankowania, jedną zapłatę i jeden wyjazd.

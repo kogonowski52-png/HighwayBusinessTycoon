@@ -1,5 +1,11 @@
 # Stan projektu
 
+## Etap 12 · wypłata i pierwsze ulepszenie
+
+Gałąź `feature/northpoint-first-upgrade` rozwija Stację Północ z `8b35dc9`. Po pierwszej sprzedaży gracz widzi całe 155 zł razem z aktywnym zakupem. Po wydaniu pieniędzy saldo spada do zera. Od poziomu 2 na wiacie świeci znak z sześcioma lampami. Poziom 15 pozostaje progiem drugiego stanowiska.
+
+[Zrzuty, nagrania obu wersji i pomiary](screenshots/first-upgrade/README.md) dokumentują przejście od ekranu tytułowego do drugiego klienta. Zmiany dotyczą prezentacji i testów. Wersja aplikacji, ceny, czas usług, format zapisu, monetyzacja i pozostałe regiony pozostały bez zmian. Gałąź do przeglądu, bez wydania. Pomiar na fizycznym Androidzie pozostaje otwarty.
+
 ## Etap 11 · pierwszy klient Stacji Północ
 
 Na gałęzi `feature/northpoint-first-customer` przebudowano w Blenderze żółtego Sprinta, kierowcę, pompę, wiaty oraz roślinność pierwszego planu. Ujęcie zmienia się z rozbudową i respektuje ręczne kadrowanie. Testy obejmują pierwszą sprzedaż, gesty, widok nocny i odczyt starszego zapisu. [Porównanie obu profili, film i ograniczenia pomiarów](screenshots/first-customer/README.md).

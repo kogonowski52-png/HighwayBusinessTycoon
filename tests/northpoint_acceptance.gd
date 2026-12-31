@@ -55,7 +55,12 @@ func run() -> void:
 		await settle()
 		expect(store.level("fuel") == level and game.campus.extra_islands.fuel[0].visible == (level >= 15), "bay threshold %d" % level)
 		expect(game.station.canopy.scene_file_path.ends_with(game.station.SHELTERS[mini(level,5)-1] + ".glb"), "roof %d" % level)
+		expect(is_instance_valid(game.station.marquee) == (level >= 2), "illuminated sign %d" % level)
 		await photo("04-fuel-%03d" % level)
+		if level in [1,2,5,14,15]:
+			game.set_look(game.lighting.Look.NIGHT)
+			await photo("04-night-%03d" % level)
+			game.set_look(game.lighting.Look.DAY)
 		if level == 14:
 			await tap(game.hud.upgrade_preview)
 			await photo("05-bays")

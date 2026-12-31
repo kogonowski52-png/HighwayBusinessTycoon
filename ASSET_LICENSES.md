@@ -1,5 +1,9 @@
 # Licencje zasobów
 
+## Etap 12 · pierwsza rozbudowa
+
+Własne modele `north_marquee.glb` oraz północne wersje Coast, Crest, Meridian, Pine, Regency i Trail powstają w Blenderze z `tools/art/first_upgrade.py`. Wykorzystują funkcje modelowania i dane wymiarowe projektu. Ikona pistoletu, dwie grafiki przycisków SVG i materiał lamp powstały w projekcie. Podglądy wiat, kadry porównawcze oraz filmy pochodzą z Godota. Nagrania nie zawierają ścieżki audio. Materiały referencyjne użytkownika służyły do przeglądu poza repozytorium.
+
 ## Etap 11 · Stacja Północ
 
 Modele Sprinta, koła, kierowcy, gabloty, świerka, krzewów, kwiatów, pomp i wiat wykonano w projekcie w Blenderze. Źródła znajdują się w `tools/art/first_customer.py`, `vehicles.py`, `characters.py` i `northpoint.py`. Materiały i grafiki podglądów powstały w Godocie. Zrzuty i film pokazują działającą grę. Załączone makiety służyły jako punkt odniesienia i nie są zasobami gry.

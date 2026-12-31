@@ -7,11 +7,16 @@ global uniform float hbt_practical_level;
 uniform vec4 swatch : source_color = vec4(1.0);
 uniform float polish = 0.0;
 uniform bool window_glass = false;
+uniform bool pine = false;
 
 varying vec3 local_point;
 
 void vertex() {
 	local_point = VERTEX;
+	if (pine) {
+		float mix_id = fract(MODEL_MATRIX[3].x * 1.672 + MODEL_MATRIX[3].z * .658);
+		COLOR.rgb *= mix(vec3(.32,.68,1.18), vec3(.98,.89,.73), mix_id);
+	}
 	if (OUTPUT_IS_SRGB) {
 		COLOR.rgb = pow(max(COLOR.rgb,vec3(0.0)),vec3(0.45455));
 	}

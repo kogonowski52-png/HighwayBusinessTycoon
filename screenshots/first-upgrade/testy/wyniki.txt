@@ -1,0 +1,136 @@
+readme · Godot headless
+0 economy_checks Economy, save and offline: 70/70 passed
+0 dispatch_routes Traffic and reservations: 30/30 passed
+0 art_gallery Visual QA: 182/182 passed
+0 station_smoke Station gameplay: 28/28 passed
+0 career_checks Career, specialists and migration: 210/210 passed
+0 presentation_checks Presentation data and persistence: 278/278 passed
+0 career_window Career playthrough: 46/46 passed
+0 presentation_window Presentation playthrough: 50/50 passed
+0 presentation_recording Cold title launch: passed
+0 expedition_checks World expansion, accounting and special programs: 82/82 passed
+0 expedition_window Expansion window: 51/51 passed
+0 regional_checks Regional routes, trades and independent estates: 93/93 passed
+0 balance_simulation Balance regression: 45/45 passed
+0 desert_balance Desert balance: 45/45 passed
+0 campaign_balance Free campaign balance: 45/45 passed
+0 transport_checks Transport fleet and contracts: 104/104 passed
+0 estate_checks Estate design, infrastructure, marketing and satisfaction: 95/95 passed
+0 practice_checks Precision refueling, wash and cargo practice: 22/22 passed
+0 frontier_rules World Expansion accounting, events and sustained traffic: 151/151 passed
+0 interior_loading Canceled interior stream: 2/2 passed
+0 monetization_checks Monetization, saves and SDK boundaries: 120/120 passed
+0 commerce_window Commerce, first-touch ads and native boundaries: 54/54 passed
+0 performance_checks Stage 7 rendering, lifecycle, arithmetic and stressed traffic: 468/468 passed
+0 fleet_profile Fleet CPU comparison: 4/4 passed
+0 monetization_balance Four monetization balance scenarios: 20/20 passed
+0 world Free campaign balance: 55/55 passed
+
+extra · Godot headless
+0 release_inventory Release resource and locale audit: 4233/4233 passed
+0 northpoint_acceptance Northpoint acceptance: 33/33 passed
+0 mobile_input_window Mobile gestures and business construction: 62/62 passed
+0 northpoint_upgrade Northpoint first upgrade: 30/30 passed
+
+target · Godot headless
+0 art_gallery Visual QA: 182/182 passed
+0 station_smoke Station gameplay: 28/28 passed
+0 presentation_window Presentation playthrough: 50/50 passed
+0 performance_checks Stage 7 rendering, lifecycle, arithmetic and stressed traffic: 468/468 passed
+0 career_window Career playthrough: 46/46 passed
+
+python
+......Purchase finalization deferred
+.Purchase finalization deferred
+........
+----------------------------------------------------------------------
+Ran 15 tests in 3.506s
+
+OK
+
+save
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Beta.2 save compatibility: 5/5 passed
+
+nozzle
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Tankuj at 150 cash 120 (0.8, 0.0, 2.55) sprint
+Paid 214 cash 155
+Upgrade 244 cash 0
+Arrival: true, served frames 64, max gap (m) 0.00000023841858, hose samples in body/pump 0, departed 1
+
+northpoint_upgrade · Godot GL
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+paired view [X: (0.875476, 0.0, 0.483262), Y: (0.161144, 0.942768, -0.291927), Z: (-0.455604, 0.33345, 0.82537), O: (-11.91555, 10.5889, 27.3005)] width 7.96999979019165
+Northpoint first upgrade: 40/40 passed
+
+northpoint_acceptance · Godot GL
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Northpoint acceptance: 59/59 passed
+
+comfort · Godot GL
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+before purchase false 1 true 10.4044
+after purchase 2 true 10.4044 requested 10.4044
+Northpoint: 6/6 passed
+
+mobile_input_window · Godot GL
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Investment card height 202.0
+TOUCH sites extent=1133 moved=143
+TOUCH team extent=0 moved=0
+TOUCH managers extent=1927 moved=143
+TOUCH goals extent=2294 moved=143
+TOUCH shop extent=238 moved=143
+TOUCH achievements extent=153 moved=143
+TOUCH calendar extent=0 moved=0
+TOUCH pass extent=3566 moved=143
+TOUCH seasons extent=351 moved=143
+TOUCH atlas extent=321 moved=143
+TOUCH settings extent=342 moved=143
+TOUCH collections extent=63 moved=63
+TOUCH contracts extent=660 moved=143
+TOUCH upgrades extent=356 moved=143
+Top band height 204.0
+Touch lists with overflow: 12, lists fitting: 2
+Mobile gestures and business construction: 72/72 passed
+
+auta · Godot GL
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+pine gap (m) 0.0
+coast gap (m) 0.00000005960464
+trail gap (m) 0.00000024575624
+regency gap (m) 0.00000005960464
+meridian gap (m) 0.0
+crest gap (m) 0.0
+Northpoint: 25/25 passed
+
+presentation_window · Godot GL
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Presentation playthrough: 52/52 passed

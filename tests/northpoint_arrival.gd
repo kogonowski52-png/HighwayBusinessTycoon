@@ -70,7 +70,7 @@ func run() -> void:
 			if tip.is_visible_in_tree() and site.effects.hose[0].visible:
 				linked += 1
 			worst_gap = maxf(worst_gap, port.distance_to(tip.to_global(Vector3(.008,.041,.297))))
-			for segment: MeshInstance3D in site.effects.hose:
+			for segment: Node3D in site.effects.hose:
 				for t in [-.5, 0.0, .5]:
 					var sample := segment.to_global(Vector3(0,t,0))
 					var p := car.to_local(sample)

@@ -31,6 +31,7 @@ var decoration: Node3D
 var chassis_art: Node3D
 var record: Dictionary
 var model_id := ""
+var north_socket := Vector3.ZERO
 var radius := 0.30
 var blink_elapsed := 0.0
 var lit_at_night := false
@@ -48,8 +49,11 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	radius = float(record.radius)
 	decoration = Node3D.new()
 	add_child(decoration)
-	var north_sprint := region == "north" and id == "sprint"
-	chassis_art = Art.place(decoration, "vehicles", "sprint_north" if north_sprint else id)
+	var local_body := region == "north" and id in ["sprint", "trail", "regency", "meridian", "crest", "pine", "coast"]
+	if local_body:
+		# Rear cap centres in first_customer.py and first_upgrade.py.
+		north_socket = Vector3(.35,.76,-1.469) if id == "sprint" else Vector3(.35,.70,-record.length * .5 - .045)
+	chassis_art = Art.place(decoration, "vehicles", id + "_north" if local_body else id)
 	var car := chassis_art
 	eased_speed = 0.0
 	steering = 0.0
@@ -59,7 +63,7 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	if fleet.has(id):
 		palette = fleet[id]
 	var swatch := Color.html(palette[posmod(variant, palette.size())])
-	if north_sprint:
+	if region == "north":
 		Finish.enamel(car, swatch)
 	else:
 		apply_paint(chassis, swatch)
@@ -74,7 +78,7 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	headlamps = car.find_child("Headlamps", true, false) as MeshInstance3D
 	for geometry in [brake_lamps, left_lamps, right_lamps, headlamps]:
 		geometry.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var tire := Art.extract_mesh("vehicles", "wheel_north" if north_sprint else "wheel_" + str(record.wheel))
+	var tire := Art.extract_mesh("vehicles", "wheel_north" if local_body else "wheel_" + str(record.wheel))
 	for side in [-1.0, 1.0]:
 		for axle in record.axles:
 			var wheel := Node3D.new()
@@ -91,8 +95,8 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 	rolling.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	decoration.add_child(rolling)
 	update_wheel_transforms()
-	if north_sprint:
-		var marks: Array[Transform3D] = [Finish.footprint(Vector3(.026,.026,-.09), 2.88, 4.55)]
+	if local_body:
+		var marks: Array[Transform3D] = [Finish.footprint(Vector3(.026,.026,-.09), record.width * 2.09, record.length * 1.47)]
 		for wheel in wheels:
 			marks.append(Finish.footprint(Vector3(wheel.position.x, .023, wheel.position.z), .74, 1.13))
 		Finish.footprints(decoration, marks)

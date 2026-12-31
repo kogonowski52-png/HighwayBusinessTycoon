@@ -12,8 +12,10 @@ var water: CPUParticles3D
 var smoke: CPUParticles3D
 var sparks: CPUParticles3D
 var mote: CPUParticles3D
-var hose: Array[MeshInstance3D] = []
-var second_hose: Array[MeshInstance3D] = []
+var hose: Array[Node3D] = []
+var second_hose: Array[Node3D] = []
+var batch_hoses := false
+var reels: Array[MultiMeshInstance3D] = []
 var washing := false
 var repairing := false
 var reduced := false
@@ -66,10 +68,34 @@ func _ready() -> void:
 	mote.initial_velocity_max = 0.36
 	mote.spread = 39.0
 	for line: Array in [hose, second_hose]:
+		if batch_hoses:
+			# Keep individual attachment transforms for pose updates and clearance checks.
+			var tube := CylinderMesh.new()
+			tube.top_radius = .046
+			tube.bottom_radius = .046
+			tube.height = 1
+			tube.radial_segments = 8
+			tube.rings = 0
+			var reel := MultiMeshInstance3D.new()
+			reel.multimesh = MultiMesh.new()
+			reel.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+			reel.multimesh.mesh = tube
+			reel.multimesh.instance_count = 11
+			reel.material_override = Kit.material(Color("172338"))
+			reel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(reel)
+			reel.hide()
+			reels.append(reel)
 		for i in 11:
-			var segment := Kit.cylinder(self, Vector3.ZERO, .046, .046, 1.0, Color("172338"), 8)
-			segment.visible = false
-			segment.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var segment: Node3D
+			if batch_hoses:
+				segment = Node3D.new()
+				add_child(segment)
+			else:
+				var tube := Kit.cylinder(self, Vector3.ZERO, .046, .046, 1.0, Color("172338"), 8)
+				tube.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				segment = tube
+			segment.hide()
 			line.append(segment)
 	emitters = {dust: 11, steam: 12, smoke: 10, foam: 21, water: 32, mote: 15, sparks: 9}
 
@@ -175,6 +201,9 @@ func drive_on_dust(enabled: bool, at: Vector3) -> void:
 
 func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63), second := false, north_guest := false) -> void:
 	var line := second_hose if second else hose
+	var reel: MultiMeshInstance3D = reels[int(second)] if batch_hoses else null
+	if reel:
+		reel.visible = connected
 	for piece in line:
 		piece.visible = connected
 	if not connected:
@@ -192,6 +221,8 @@ func set_hose(connected: bool, grip: Vector3, start := Vector3(1.61, 1.085, 0.63
 		piece.position = (from + to) * 0.5
 		piece.quaternion = Quaternion(Vector3.UP, span.normalized())
 		piece.scale.y = span.length() + 0.026
+		if reel:
+			reel.multimesh.set_instance_transform(index, piece.transform)
 
 func coin_pop(at: Vector3, payout: String) -> void:
 	var group := Node3D.new()

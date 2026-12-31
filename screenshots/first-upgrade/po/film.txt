@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 20 FPS...
+play frame 16  0.8s
+world frame 23  1.15s
+default (486, 864) tier 2 auto false spawning true scale 1.0
+ready frame 23  1.15s
+First vehicle sprint
+fuel frame 41  2.05s
+paid frame 96  4.8s
+upgrade frame 118  5.9s
+second frame 171  8.55s
+Next vehicle meridian
+fuel2 frame 187  9.35s
+paid2 frame 235  11.75s
+Mismatched frames: 0. Events: { "play": 16, "world": 23, "ready": 23, "fuel": 41, "paid": 96, "upgrade": 118, "second": 171, "fuel2": 187, "paid2": 235 }
+--------------------------------------------------------------------------------
+Done recording movie at path: /workspace/scratch/12/po.avi
+252 frames at 20 FPS (movie length: 00:00:12:12), recorded in 00:04:18 (4% of real-time speed).
+CPU render time: 232.88 seconds (average: 924.15 ms/frame)
+GPU render time: 233.25 seconds (average: 925.60 ms/frame)
+Encoding time: 5.41 seconds (average: 21.48 ms/frame)
+--------------------------------------------------------------------------------

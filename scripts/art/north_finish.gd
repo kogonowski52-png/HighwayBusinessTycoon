@@ -15,6 +15,7 @@ static func material(kind: String, swatch := Color.WHITE) -> ShaderMaterial:
 		face.set_shader_parameter("swatch", color)
 		face.set_shader_parameter("polish", {"Metal":.91,"Paint":.55,"CoachPaint":.83,"Ceramic":.08}.get(kind, 0.0))
 		face.set_shader_parameter("window_glass", kind == "Tint")
+		face.set_shader_parameter("pine", kind == "Fir")
 		surfaces[key] = face
 	return surfaces[key]
 

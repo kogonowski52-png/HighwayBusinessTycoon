@@ -68,11 +68,13 @@ func upgrades_and_career() -> void:
 	click(game.hud.upgrade)
 	expect(store.level("fuel") == 2 and store.customers == 1, "economic first upgrade is preserved")
 	if game.motion_enabled():
-		expect(not game.camera_rig.film.is_empty() and game.camera_rig.zoom < previous, "purchased geometry starts a camera move")
+		expect(game.camera_rig.film.is_empty() and game.camera_rig.zoom > previous and is_instance_valid(game.station.marquee),
+			"first upgrade reveals the light bar without cutting to the pavement")
 		await create_timer(.49).timeout
 		await capture("05-modernizacja.png")
 		await create_timer(.66).timeout
-		expect(game.camera_rig.film.is_empty() and is_equal_approx(game.camera_rig.zoom, previous), "camera returns to the original frame")
+		expect(game.camera_rig.film.is_empty() and absf(game.camera.size - game.camera_rig.zoom) < .01,
+			"camera settles on the second level and stays there")
 	else:
 		await capture("05-modernizacja.png")
 	await open_hud("goals")

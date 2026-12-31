@@ -1,5 +1,12 @@
 # Historia zmian
 
+## Etap 12 · feature/northpoint-first-upgrade
+
+- Na Stacji Północ saldo od razu zgadza się z odblokowanym zakupem i wydatkiem. Przy wpływie kolor na chwilę podkreśla kwotę.
+- Pierwsze trzy wskazówki samouczka mieszczą się w karcie. Przycisk pokazuje postęp tankowania, kwotę wypłaty widać przy cenie ulepszenia.
+- Od drugiego poziomu podświetlany kompas i sześć lamp oznaczają rozbudowę wiaty. Pierwsza rozbudowa zachowuje ręczny zoom. Zaktualizowano podglądy etapów.
+- Prześwit nad dachem, nowe warianty sześciu samochodów, wspólne materiały i grupowanie odcinków węża oraz cieni. Dodano testy szybkiego zakupu, zapisu, obsługi aut i nagranie dwóch naturalnych zleceń.
+
 ## Etap 11 · feature/northpoint-first-customer
 
 - Żółty Sprint w Stacji Północ otrzymał zaokrąglone nadwozie, przeszkloną kabinę, nowe koła i światła. Cywilny kierowca tankuje na polecenie gracza. Pistolet śledzi wlew i dłoń.

@@ -8,6 +8,7 @@ var glow: Panel
 var instruction: Label
 var skip: Button
 var phase := 0.0
+var skip_home: Control
 
 func setup(game: Node3D, source: CanvasLayer) -> void:
 	controller = game
@@ -38,6 +39,7 @@ func setup(game: Node3D, source: CanvasLayer) -> void:
 	badge.name = "GuideHeading"
 	instruction = hud.caption(words, 27, hud.CREAM)
 	instruction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	skip_home = row
 	skip = hud.action(row, 114, 61, false)
 	skip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	skip.pressed.connect(controller.skip_tutorial)
@@ -47,15 +49,36 @@ func _process(delta: float) -> void:
 		return
 	var step: int = controller.economy.tutorial_step
 	visible = step < controller.economy.TUTORIAL_DONE
+	var over_panel: bool = controller.operations.modal_open()
+	var inline_hint: bool = visible and step <= 2 and controller.economy.district == "north" \
+		and controller.selected == "fuel" and not over_panel and not hud.management_collapsed \
+		and controller.economy.save_error == OK
+	if inline_hint != hud.shift_step.visible:
+		hud.shift_step.visible = inline_hint
+		hud.shift_hint.visible = inline_hint
+		hud.status.visible = not inline_hint
+		skip.reparent(hud.status_row if inline_hint else skip_home, false)
 	if not visible:
 		return
 	var shop: Dictionary = controller.economy.construction_quote("market") if step == 5 else {}
 	var target := control_for(step, shop)
-	var over_panel: bool = controller.operations.modal_open()
-	bubble.visible = not over_panel or is_instance_valid(target)
+	bubble.visible = not inline_hint and (not over_panel or is_instance_valid(target))
 	glow.visible = is_instance_valid(target) and target.is_visible_in_tree()
-	if not bubble.visible:
+	if not bubble.visible and not inline_hint:
 		return
+	if inline_hint:
+		hud.shift_step.text = " %d/6 " % (step + 1)
+		var filling: bool = controller.traffic.dispatch.first_at("fuel", HbtVisit.Phase.WORKING) != null
+		match step:
+			0:
+				hud.shift_hint.text = controller.t("first_filling" if filling else "first_driver")
+				if filling:
+					glow.hide()
+			1:
+				hud.shift_hint.text = controller.t("first_canopy") if hud.first_payment == null else controller.t("first_earned") % controller.money(hud.first_payment)
+			2:
+				hud.shift_hint.text = controller.t("first_goals")
+		hud.shift_hint.accessibility_name = hud.shift_hint.text
 	phase = fmod(phase + delta, 2.0)
 	var title: Label = instruction.get_parent().get_node("GuideHeading")
 	title.text = "%s · %d/6" % [controller.t("guide_title"), step + 1]
@@ -71,7 +94,7 @@ func _process(delta: float) -> void:
 		glow.visible = rect.has_area()
 		glow.position = rect.position - Vector2.ONE * 4
 		glow.size = rect.size + Vector2.ONE * 8
-		glow.modulate.a = 0.65 + 0.35 * (0.5 + 0.5 * sin(phase * TAU))
+		glow.modulate.a = 0.65 + 0.35 * (0.5 + 0.5 * sin(phase * TAU)) if controller.motion_enabled() else 1.0
 
 func guidance(step: int, shop: Dictionary, over_panel: bool) -> String:
 	if not over_panel and hud.management_collapsed and (step in [0, 1] or (step == 5 and not shop.ready)):

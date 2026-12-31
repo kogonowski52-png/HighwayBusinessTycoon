@@ -25,7 +25,10 @@ func render() -> void:
 		var props := Node3D.new()
 		view.add_child(props)
 		var stage := mini(index, 4)
-		Finish.enamel(Art.place(props, "architecture", Station.SHELTERS[stage]))
+		var roof := Art.place(props, "architecture", Station.SHELTERS[stage])
+		Finish.enamel(roof)
+		if stage > 0:
+			Station.mount_lights(roof, stage + 1)
 		var offset := 2.75 if stage >= 3 else .4
 		var pump := "pump_vintage" if index == 0 else "pump_north"
 		Finish.enamel(Art.place(props, "architecture", pump, Vector3(offset, 0, .5 if stage < 3 else 0)))
