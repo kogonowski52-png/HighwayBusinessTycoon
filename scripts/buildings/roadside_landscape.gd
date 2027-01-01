@@ -27,10 +27,12 @@ var oil_marks: ShaderMaterial
 var woods := Node3D.new()
 var grove := Node3D.new()
 
+var garage_span := Node3D.new()
 var west_span := Node3D.new()
 
 func _ready() -> void:
 	add_child(west_span)
+	add_child(garage_span)
 	rng.seed = 174126
 	grove.name = "LakesideGrove"
 	add_child(grove)
@@ -55,7 +57,9 @@ func _ready() -> void:
 		var shape := BoxMesh.new()
 		shape.size = Vector3.ONE
 		batch(shape, stamps[tint], Kit.material(tint), false)
+	garage_span.hide()
 	Batch.compact(self)
+	garage_span.show()
 
 
 func pavement() -> void:
@@ -162,9 +166,10 @@ func furniture() -> void:
 	for pos in [Vector3(-11.15, 0, 4.78), Vector3(8.145, 0, 2.81),
 		Vector3(16.40, 0, 3.1), Vector3(-21.61, 0, 7.08),
 		Vector3(15.09, 0, -9.78), Vector3(-12.72, 0, -12.79),
-		Vector3(5.5, 0, -11.25), Vector3(-3.09, 0, 14.8), Vector3(11.28, 0, 14.8)]:
+		Vector3(-3.09, 0, 14.8), Vector3(11.28, 0, 14.8)]:
 		lamp_positions.append(transform_at(pos, PI if pos.z > 14.0 else 0.0, 1.0))
 	batch(Art.extract_mesh("landscape", "lamp"), lamp_positions)
+	Art.place(garage_span,"landscape","lamp",Vector3(5.5,0,-11.25))
 	var rail_transforms: Array[Transform3D] = []
 	for z in [6.48, 14.91]:
 		for x in ([-24.1, -20.12, -16.14] if z < 8.0 else [-24.1, -20.12, -16.14, 17.8, 21.78, 25.76]):
@@ -190,7 +195,7 @@ func furniture() -> void:
 	var wire_point := Vector3(-22.0, 0.0, -10.62)
 	for i in range(4):
 		var next := Vector3(-22.0 + i * 13.65, 0.0, -10.62)
-		Art.place(west_span if i == 1 else self, "landscape", "pole", next)
+		Art.place(west_span if i == 1 else garage_span if i == 2 else self, "landscape", "pole", next)
 		# Underground crossing between the two rear poles.
 		if i == 1 or i == 3:
 			for dz in [-0.54, 0.43]:
@@ -211,7 +216,7 @@ func furniture() -> void:
 	cable.rings = 0
 	var insulator := Kit.material(Color("#465a4f"))
 	Batch.instances(west_span,cable,wires.slice(0,10),insulator,GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
-	batch(cable,wires.slice(10),insulator,false)
+	Batch.instances(garage_span,cable,wires.slice(10),insulator,GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 
 func forecourt_wear() -> void:
 	oil_marks = ShaderMaterial.new()

@@ -68,7 +68,8 @@ func physics_step(delta: float) -> void:
 		car.visible = in_frame
 		if not in_frame:
 			continue
-		if car.position != ticket.location:
+		var stopped := district=="north" and ticket.service in ["workshop","tires"] and is_zero_approx(ticket.distance)
+		if car.position != ticket.location or (stopped and not is_zero_approx(angle_difference(car.rotation.y,ticket.yaw))):
 			car.position = ticket.location
 			car.rotation.y = ticket.yaw
 		var steering: int = ticket.steer if ticket.distance > .02 else 0
@@ -126,6 +127,7 @@ func show_sale(visit: HbtVisit) -> void:
 
 func remove_vehicle(visit: HbtVisit) -> void:
 	var car: Node3D = vehicles[visit.number]
+	car.service_pose(0.0)
 	car.hide()
 	vehicles.erase(visit.number)
 	var key: String = car.get_meta(&"pool_key")

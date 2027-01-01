@@ -1,0 +1,301 @@
+HBT · ETAP 18 · STACJA PÓŁNOC
+Godot 4.7.2 stable · Blender 4.3.2 · Mesa 25.0.7 · Xvfb · GL Compatibility · llvmpipe
+A = 3de389e7924ac83538ed6a4fb1788caa0ee4f4fc · B = feature/northpoint-garage-tires
+Import --headless --editor --import --path . --quit
+Import ukończony. Brak błędów i ostrzeżeń w dzienniku importu.
+
+Polecenia README · kod zakończenia, nazwa, ostatnia linia
+0 economy_checks Economy, save and offline: 70/70 passed
+0 dispatch_routes Traffic and reservations: 30/30 passed
+0 art_gallery Visual QA: 182/182 passed
+0 station_smoke Station gameplay: 28/28 passed
+0 career_checks Career, specialists and migration: 210/210 passed
+0 presentation_checks Presentation data and persistence: 278/278 passed
+0 career_window Career playthrough: 46/46 passed
+0 presentation_window Presentation playthrough: 50/50 passed
+0 presentation_recording Cold title launch: passed
+0 expedition_checks World expansion, accounting and special programs: 82/82 passed
+0 expedition_window Expansion window: 51/51 passed
+0 regional_checks Regional routes, trades and independent estates: 93/93 passed
+0 balance_simulation Balance regression: 45/45 passed
+0 desert_balance Desert balance: 45/45 passed
+0 frontier_rules World Expansion accounting, events and sustained traffic: 151/151 passed
+0 transport_checks Transport fleet and contracts: 104/104 passed
+0 estate_checks Estate design, infrastructure, marketing and satisfaction: 95/95 passed
+0 practice_checks Precision refueling, wash and cargo practice: 22/22 passed
+0 interior_loading Canceled interior stream: 2/2 passed
+0 campaign_balance Free campaign balance: 45/45 passed
+0 monetization_checks Monetization, saves and SDK boundaries: 120/120 passed
+0 commerce_window Commerce, first-touch ads and native boundaries: 54/54 passed
+0 performance_checks Stage 7 rendering, lifecycle, arithmetic and stressed traffic: 468/468 passed
+0 fleet_profile Fleet CPU comparison: 4/4 passed
+0 world Free campaign balance: 55/55 passed
+0 monetization_balance Four monetization balance scenarios: 20/20 passed
+
+
+Dodatkowe testy · kod zakończenia, nazwa, ostatnia linia
+0 northpoint_upgrade Northpoint first upgrade: 30/30 passed
+0 northpoint_acceptance Northpoint acceptance: 33/33 passed
+0 release_inventory Release resource and locale audit: 4370/4370 passed
+0 mobile_input_window Mobile gestures and business construction: 62/62 passed
+0 northpoint_shift_hose Northpoint attendant hose: 33/33 passed
+0 northpoint_shift_checks Northpoint first shift: 134/134 passed
+
+......Purchase finalization deferred
+.Purchase finalization deferred
+........
+----------------------------------------------------------------------
+Ran 15 tests in 2.380s
+
+OK
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Beta.2 save compatibility: 5/5 passed
+
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+12 graj Graj
+World 491 at (64, 64) tier 2 spawning true scale 1.0
+503 tankuj Tankuj
+556 ulepsz Ulepsz · 155 zł
+577 misje Misje
+596 pierwsza Odbierz
+613 druga Odbierz
+624 powrot Zamknij
+637 ekipa Ekipa
+658 zatrudnij Zatrudnij · 90 zł
+716 utarg Kasa · Odbierz 50 zł
+803 kolejny utarg Kasa · Odbierz 50 zł
+830 buduj Buduj
+855 sklep Wybuduj – 110 zł
+Checks { &"ready": true, &"payment": true, &"upgrade": true, &"rewards": true, &"employee": true, &"till": true }
+Full shift true frame 902 stage 16 shots {  }
+
+
+northpoint_repair_checks
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+invoice 2 workshop -1 410 paid true
+invoice 3 workshop -1 2871 paid true
+invoice 4 workshop -1 2871 paid true
+invoice 5 workshop 0 3703 paid true
+workshop level 17 employee seconds 2.69469447221684 split true
+invoice 6 tires -1 520 paid true
+invoice 8 tires -1 5959 paid true
+invoice 9 tires -1 5959 paid true
+invoice 10 tires 0 7687 paid true
+tires level 21 employee seconds 2.02047684275117 split true
+Dispatch consistent true recoveries 0 abandoned 0
+Fleet 22 models, both services, .65 s. Maximum sampled grip gap 0.00563665712252
+Northpoint: 484/484 passed
+
+
+northpoint_hospitality_edge
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Pose-only floor restaurant 650 ms, exchanges 1
+Pose-only floor motel 650 ms, exchanges 1
+Driveway { 2: true, 3: true } exits { 2: true, 3: true } recovered 0
+Northpoint: 17/17 passed
+
+
+northpoint_services_checks
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+parking gate 2 9 245 capacity [1, 15, 44]
+wash gate 3 14 580 capacity [1, 25]
+Meter hand offset (0.115103, -0.073633, 0.114823)
+sale 2 parking 0 worker=-1 value=78
+sale 3 wash 0 worker=-1 value=156
+Fleet limits 2.78 5.04
+parking 1 bays=1 roof=1
+parking 14 bays=1 roof=1
+parking 15 bays=2 roof=2
+parking 43 bays=2 roof=3
+parking 44 bays=3 roof=3
+wash 1 bays=1 roof=1
+wash 24 bays=1 roof=2
+wash 25 bays=2 roof=2
+sale 4 parking 0 worker=-1 value=14336
+sale 5 parking 1 worker=-1 value=14336
+sale 6 parking 2 worker=-1 value=14336
+sale 7 wash 0 worker=-1 value=2843
+sale 8 wash 1 worker=-1 value=2843
+sale 9 parking 0 worker=0 value=14336
+sale 10 parking 0 worker=0 value=14336
+sale 11 wash 0 worker=0 value=2843
+sale 12 wash 0 worker=0 value=2843
+Trace ticks 4425 completed { 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1 }
+Natural demand 180s admitted 38 departed 33 abandoned 0 recovered 0 peak { "parking": 2, "wash": 2 }
+Natural fuel 14
+Natural parking 12
+Natural wash 8
+Northpoint parking / wash: 183/183 passed
+
+
+northpoint_hospitality_checks
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+restaurant gate 3 45 2850 capacity [1, 19]
+Hand offset restaurant 0 0.08475114405155 #2 work=7.3
+sale 2 restaurant 0 worker=-1 value=570
+restaurant level=18 capacity=1
+restaurant level=19 capacity=2
+Hand offset restaurant 0 0.07483093440533 #3 work=4.37840195239997
+Hand offset restaurant 1 0.07482991367579 #4 work=4.37840195239997
+sale 3 restaurant 0 worker=-1 value=5113
+sale 4 restaurant 1 worker=-1 value=5113
+Hand offset restaurant 0 0.08160001039505 #5 work=2.48068099286117
+sale 5 restaurant 0 worker=0 value=6595
+motel gate 3 65 5400 capacity [1, 20, 50]
+grips (-0.05, 0.0, -0.054) (0.08534, -0.049325, 0.075129)
+Hand offset motel 0 0.12393645197153 #7 work=8.5
+sale 7 motel 0 worker=-1 value=925
+motel level=19 capacity=1
+motel level=20 capacity=2
+motel level=49 capacity=2
+motel level=50 capacity=3
+grips (-0.05, 0.0, -0.054) (0.079822, -0.041305, 0.076329)
+Hand offset motel 0 0.11791422963142 #8 work=3.65
+grips (-0.05, 0.0, -0.054) (0.07982, -0.041305, 0.076327)
+Hand offset motel 1 0.1179117411375 #9 work=3.65
+grips (-0.05, 0.0, -0.054) (0.079821, -0.041305, 0.076327)
+Hand offset motel 2 0.11791234463453 #10 work=3.65
+sale 8 motel 0 worker=-1 value=367426
+sale 9 motel 1 worker=-1 value=367426
+sale 10 motel 2 worker=-1 value=367426
+grips (-0.05, 0.0, -0.054) (0.077618, -0.0382, 0.076678)
+Hand offset motel 0 0.1155998930335 #11 work=2.06798866855524
+sale 11 motel 0 worker=0 value=473979
+grips (-0.05, 0.0, -0.054) (0.077174, -0.037591, 0.076734)
+Hand offset motel 0 0.11513896286488 #2 work=2.06576489897561
+Hand offset restaurant 0 0.08086699992418 #6 work=2.47801344297921
+Hand offset restaurant 1 0.07414089143276 #7 work=2.47535162392581
+grips (-0.05, 0.0, -0.054) (0.07674, -0.036994, 0.076789)
+Hand offset motel 0 0.11469157785177 #8 work=2.06354590682949
+grips (-0.05, 0.0, -0.054) (0.079099, -0.040279, 0.076451)
+Hand offset motel 1 0.11714868992567 #9 work=2.06133167673801
+Hand offset restaurant 0 0.07943993806839 #10 work=2.47269551725305
+grips (-0.05, 0.0, -0.054) (0.075885, -0.03584, 0.076878)
+Hand offset motel 0 0.11381191760302 #11 work=2.05912219338824
+Hand offset restaurant 0 0.0787466391921 #13 work=2.47004510459211
+Hand offset restaurant 1 0.07524693012238 #14 work=2.46740036765284
+grips (-0.05, 0.0, -0.054) (0.075463, -0.035282, 0.076913)
+Hand offset motel 0 0.11338049918413 #15 work=2.05691744153283
+grips (-0.05, 0.0, -0.054) (0.075049, -0.034739, 0.076946)
+Hand offset motel 0 0.11295978724957 #18 work=2.05471740598964
+Hand offset restaurant 0 0.07739662379026 #22 work=2.46476128822336
+grips (-0.05, 0.0, -0.054) (0.07464, -0.034208, 0.07697)
+Hand offset motel 0 0.11254235357046 #24 work=2.05252207164146
+Hand offset restaurant 0 0.07674038410187 #25 work=2.46212784816958
+grips (-0.05, 0.0, -0.054) (0.074234, -0.033692, 0.076992)
+Hand offset motel 0 0.11213222891092 #26 work=2.05033142343557
+Natural demand 180s admitted 32 departed 25 abandoned 0 recovered 0
+Natural restaurant 7
+Natural motel 8
+Northpoint hospitality: 174/174 passed
+
+
+northpoint_overview_input
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+start 7.03000020980835 []
+worker trail 0.50904456251344
+worker 7.96999979019165 []
+closed 18.2999992370605 ["market", "motel"]
+market 18.2999992370605 ["motel"]
+North ["fuel", "market", "parking", "wash", "truck", "workshop", "restaurant", "tires", "truck_park", "motel", "charge"] states { "fuel": "built", "market": "built", "parking": "locked", "wash": "locked", "truck": "locked", "workshop": "locked", "restaurant": "locked", "tires": "locked", "truck_park": "locked", "motel": "locked", "charge": "locked" }
+close 18.2999992370605 []
+middle 28.5635566711426 ["wash", "workshop", "motel"]
+wide 38.4353218078613 ["parking", "wash", "workshop", "restaurant", "motel"]
+night 18.2999992370605 ["motel"]
+dark 38.434196472168 ["parking", "wash", "workshop", "restaurant", "motel"]
+rain 38.434196472168 ["parking", "wash", "workshop", "restaurant", "motel"]
+tall 38.434196472168 ["parking", "wash", "workshop", "restaurant", "motel"]
+reduced 38.434196472168 ["parking", "wash", "workshop", "restaurant", "motel"]
+Sweep 18.3..46.3 entered { "motel": 18.2999992370605, "workshop": 19.0, "wash": 26.7000007629395, "parking": 29.2000007629395, "restaurant": 30.0 } clear true continuous true
+en tap parking -> parking Fuel station · lvl 2/2 Reputation 4/9 Opening cost 245 PLN 38.434196472168
+en tap restaurant -> restaurant Market · lvl 1/3 Reputation 4/45 Opening cost 2850 PLN 38.434196472168
+conditions-en 38.434196472168 []
+en tap motel -> motel Parking · lvl 0/3 Reputation 4/65 Opening cost 5400 PLN 38.434196472168
+en tap wash -> wash Fuel station · lvl 2/3 Reputation 4/14 Opening cost 580 PLN 38.434196472168
+en tap workshop -> workshop Car wash · lvl 0/2 Reputation 4/31 Opening cost 1750 PLN 38.434196472168
+Sweep 18.3..46.3 entered { "motel": 20.7999992370605, "workshop": 26.5, "wash": 26.7000007629395, "parking": 29.2000007629395, "restaurant": 30.0 } clear true continuous true
+pl tap parking -> parking Stacja paliw · poz. 2/2 Reputacja 4/9 Otwarcie 245 zł 38.434196472168
+pl tap restaurant -> restaurant Sklep · poz. 1/3 Reputacja 4/45 Otwarcie 2850 zł 38.434196472168
+conditions-pl 38.434196472168 []
+pl tap motel -> motel Parking · poz. 0/3 Reputacja 4/65 Otwarcie 5400 zł 38.434196472168
+pl tap wash -> wash Stacja paliw · poz. 2/3 Reputacja 4/14 Otwarcie 580 zł 38.434196472168
+pl tap workshop -> workshop Myjnia · poz. 0/2 Reputacja 4/31 Otwarcie 1750 zł 38.434196472168
+Drag (-2.451511, -1.227009, 0.225725) -> (-7.550952, -1.227009, -2.267042) modal false
+Outer truck -> truck
+pan-truck 26.0 ["wash", "truck"]
+Outer charge -> charge
+pan-charge 26.0 ["tires", "charge"]
+Outer tires -> tires
+pan-tires 26.0 ["tires", "charge"]
+Outer truck_park -> truck_park
+pan-truck_park 26.0 ["truck_park"]
+TEST SAVE ONLY – supply the parking prerequisites and exact cash
+Parking build build [P: (61.74181, 823.1382), S: (163.0, 83.0)] 245 zł
+fixture-build 38.434196472168 ["parking", "wash", "workshop", "restaurant", "motel"]
+fixture-confirm 38.434196472168 []
+Parking built built [P: (104.2291, 904.8288), S: (102.0, 108.0)]
+fixture-built 45.9997444152832 ["fuel", "market", "parking", "wash", "workshop", "restaurant", "motel"]
+Resumed parking 1 built
+fixture-resumed 45.9990615844727 ["fuel", "market", "parking", "wash", "workshop", "restaurant", "motel"]
+Parking upgrade upgrade [P: (104.2234, 881.0038), S: (102.0, 108.0)]
+fixture-upgrade 45.9990615844727 ["fuel", "market", "parking", "wash", "workshop", "restaurant", "motel"]
+Northpoint: 151/151 passed
+
+ledgerA
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+workshop completed 5 staff seconds 1.8374038896427
+tires completed 5 staff seconds 1.5547263681592
+Recoveries 0 abandoned 0
+Northpoint: 85/85 passed
+
+ledgerB
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+workshop completed 5 staff seconds 1.8374038896427
+tires completed 5 staff seconds 1.5547263681592
+Recoveries 0 abandoned 0
+Northpoint: 85/85 passed
+
+Polecenie cmp dla obu events.csv zakończone kodem 0. Tak samo dla ledger.json z ujęć standardowych i HD.
+48 par obrazów, w tym 6 par z kadrem wybranym przez grę. Pozostałe wartości views.json identyczne.
+Pary pomiarowe mają takie same metadane widoków i wizyt w ramach danego trybu.
+Każdy film ma jedno zdarzenie serve i jedno przejście paid z false na true. Liczba klatek w pliku odpowiada frames.csv.
+Brak biblioteki Draco w Blenderze. Eksport standardowych GLB zakończony.
+Uruchomienie przez 60 klatek z --verbose i --audio-driver Dummy
+bootbase
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 1 resources still in use at exit.
+Resource still in use: res://assets/audio/music_menu.ogg::OggPacketSequence_fqhuq (OggPacketSequence)
+boot60
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.

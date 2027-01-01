@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 24 FPS...
+0 workshop APPROACH coast 0 (2.295435, 0.0, -11.69222)
+38 workshop READY coast 0 (10.33, 0.245, -15.35)
+71 workshop WORKING coast 0 (10.33, 0.245, -15.35)
+250 workshop DEPART coast 0 (10.33, 0.245, -15.35)
+Frames from approach 289 HUD at 39 paid true
+Northpoint: 8/8 passed
+--------------------------------------------------------------------------------
+Done recording movie at path: /workspace/scratch/18/workshop.avi
+294 frames at 24 FPS (movie length: 00:00:12:06), recorded in 00:03:51 (5% of real-time speed).
+CPU render time: 171.97 seconds (average: 584.92 ms/frame)
+GPU render time: 175.07 seconds (average: 595.48 ms/frame)
+Encoding time: 8.96 seconds (average: 30.47 ms/frame)
+--------------------------------------------------------------------------------
+[STREAM]
+codec_name=h264
+width=486
+height=864
+r_frame_rate=24/1
+duration=12.041667
+nb_frames=289
+nb_read_frames=289
+[/STREAM]

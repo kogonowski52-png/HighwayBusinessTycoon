@@ -72,6 +72,8 @@ godot --headless --path . --script tests/fleet_profile.gd
 python -m unittest discover -s backend/play
 ```
 
+[Stacja Północ · warsztat i wulkanizacja](screenshots/repair/README.md) pokazuje etap 18. Wybierz MILE 17 GARAGE pod srebrnym kluczem lub REDLINE TYRES pod oponą. Dotknij **Obsłuż**, gdy klient będzie gotowy. Obserwuj wynik na testerze albo wymianę koła. Po zatrudnieniu mechanika obsługa zaczyna się automatycznie.
+
 [Stacja Północ · restauracja JUNIPER i motel](screenshots/hospitality/README.md) pokazuje etap 17, w tym podanie posiłku, przekazanie klucza, pełne obłożenie obu lokali, testy i pomiary. Wybierz lokal, by zobaczyć stanowiska obsługi. Po dotknięciu **Obsłuż** gość kończy podejście i odbiera zamówienie lub klucz. Po zatrudnieniu personelu obsługa odbywa się automatycznie.
 
 [Stacja Północ · parking i myjnia](screenshots/services/README.md) zawiera filmy z etapu 16, pary zrzutów, zapis ruchu wielu pojazdów i pomiary. Zielona lampka na parkingu oznacza wolne miejsce, bursztynowa trwałą rezerwację do zwolnienia miejsca przez auto, a krzyż niedostępność. W myjni turkusowe lampy oznaczają trwające mycie.

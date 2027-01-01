@@ -163,6 +163,7 @@ func _ready() -> void:
 		crew.meter = venue_activity.meter
 		traffic.dispatch.started.connect(crew.begin.bind(economy))
 		traffic.dispatch.removed.connect(crew.release_visit)
+		traffic.dispatch.completed.connect(crew.finish_repair)
 	crew.routes = routes
 	add_child(crew)
 	driver.north_guest = economy.district == "north"
@@ -346,9 +347,19 @@ func frame_camera() -> void:
 			var offset := Vector3(-4.6,8.75,25) if diner else Vector3(1.6,12.25,25)
 			var point := Vector3(-16.29,2.1,-7.41) if diner else Vector3(-7.66,2.15,-15.55)
 			camera_rig.frame(point - Basis.looking_at(-offset).y * width * .217, offset, width, not mounted or not motion_enabled())
-		elif selected == "tires":
-			camera_rig.frame(Campus.TIRES_AT + Vector3(0.4, 0.95, 1.1), Vector3(-5.8, 8.5, 8.0),
-				maxf(17.2, aspect * 24.0), not mounted or not motion_enabled())
+		elif selected in ["workshop","tires"]:
+			var garage := selected == "workshop"
+			var width := 10.25 if garage else 9.84
+			var offset := Vector3(-22,12.5,25) if garage else Vector3(-11,10,25)
+			var point := Vector3(9.48,2.82,-15.35) if garage else Vector3(-31.78,2.27,-7.41)
+			if economy.capacity(selected)>1:
+				# Clear the secondary car and foreground trees without
+				# changing the player's zoom during arrival or departure.
+				width = 10.96 if garage else 10.16
+				offset = Vector3(-11,27,25) if garage else Vector3(-13,19,25)
+				point = Vector3(8.43,1.31,-14.53) if garage else Vector3(-31.66,1.89,-7.41)
+			width *= maxf(1.0,aspect*1.51)
+			camera_rig.frame(point - Basis.looking_at(-offset).y * width * .217, offset, width, not mounted or not motion_enabled())
 		else:
 			camera_rig.frame(subject, Vector3(15.3, 34.7, 31.5), maxf(22.6, aspect * 31.5), not mounted or not motion_enabled())
 
@@ -476,7 +487,8 @@ func update_scene(delta: float) -> void:
 	if Regions.FRONTIERS.has(economy.district):
 		effects.set_activity(campus.active_job("wash", traffic.dispatch), campus.active_job("repair", traffic.dispatch))
 	elif venue_activity != null:
-		effects.set_workshop(traffic.dispatch.first_at("workshop", Phase.WORKING))
+		# Northpoint does diagnostics without sparks or exhaust.
+		crew.show_repairs(traffic.dispatch,traffic.vehicles,camera.size)
 	else:
 		effects.set_activity(traffic.dispatch.first_at("wash", Phase.WORKING), traffic.dispatch.first_at("workshop", Phase.WORKING))
 	campus.update_chargers(traffic.dispatch)
@@ -487,6 +499,10 @@ func update_scene(delta: float) -> void:
 		campus.show_terrace(terrace)
 		landscape.west_span.visible = not (selected=="motel" and camera.size < 16 and not overview
 			and camera_rig.focus.distance_to(Campus.MOTEL_AT) < 6.8)
+		landscape.garage_span.visible = not (selected=="workshop" and camera.size < 16 and not overview
+			and camera_rig.focus.distance_to(Campus.WORKSHOP_AT) < 7)
+		for furnishing: Node3D in campus.interiors:
+			furnishing.visible = camera.size < 26
 		venue_activity.meter.visible = not terrace
 		venue_activity.service_activity(traffic.dispatch, traffic.vehicles, effects, camera.size, delta)
 		venue_activity.move_delivery(delta)
@@ -1014,6 +1030,9 @@ func on_economy_changed() -> void:
 				if previous < threshold and economy.level("fuel") >= threshold:
 					frame_camera()
 					break
+		if mounted and not overview and economy.district=="north" and selected in ["workshop","tires"] and not camera_rig.adjusted:
+			if economy.capacity(selected)>1 and live_levels.get(selected,0)<economy.facilities[selected].capacity_levels[1]:
+				frame_camera()
 		live_levels = economy.levels.duplicate()
 		live_language = economy.language
 		campus.update_sites(economy)

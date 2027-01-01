@@ -424,7 +424,7 @@ def north_driver(employee=False, costume=""):
     face((0,1.691,.478),(.093,.047,.021),"f9675c",18)
     trim("head",[(-.128,1.791,.466),(-.084,1.782,.49),(0,1.777,.495),
                  (.084,1.782,.49),(.128,1.791,.466)],[.012,.022,.023,.022,.012],cream)
-    if not costume or costume=="juniper_guest":
+    if not costume or costume=="juniper_guest" or "_tech" in costume:
         # Soft crown, two-tone visor, and cap insignia.
         face((0,2.268,-.026),(.513,.327,.495),"13536a",32)
         face((0,2.284,-.014),(.51,.32,.49),"19838c",32)
@@ -449,7 +449,10 @@ def north_driver(employee=False, costume=""):
             face((0,2.419,.409),(.117,.103,.042),cream)
             face((0,2.421,.43),(.075,.066,.03),"ff9d22")
             trim("head",[(-.084,2.40,.451),(0,2.40,.462),(.084,2.40,.451)],.017,"157887")
-    if costume:
+    if "_tech" in costume:
+        from repair import uniform as repair_uniform
+        repair_uniform(m,part,trim,face,costume)
+    elif costume:
         from hosts import dress
         dress(m,part,trim,face,costume)
     bake_occlusion(m.mesh("Attendant" if employee else "Visitor", create_rig()),.17,.29)

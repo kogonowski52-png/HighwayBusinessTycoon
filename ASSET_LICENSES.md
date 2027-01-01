@@ -1,5 +1,11 @@
 # Licencje zasobów
 
+## Etap 18 · MILE 17 GARAGE i REDLINE TYRES
+
+Skrypt Blendera `tools/art/repair.py` generuje modele architektury `garage_*`, `redline_*`, `shop_blind`, podnośniki, tester, znak wyniku, piastę i klucz. Cztery warianty mechaników wykorzystują istniejący szkielet z `tools/art/characters.py`. Do szyldów użyto [Open Sans ExtraBold](assets/fonts/LICENSE-Open-Sans.txt) z projektu. Dwie miniatury biznesów są renderami Godota.
+
+Materiały w `screenshots/repair` pochodzą z działającej gry. Makiety przekazane przez użytkownika służyły jako odniesienie poza repozytorium. Nie dodano zewnętrznych modeli, tekstur, dźwięków ani fontów.
+
 ## Etap 17 · JUNIPER i motel nad stawem
 
 Modele Stacji Północ `restaurant_north`, `motel_north`, `juniper_cup`, `meal`, `key_fob` i `suitcase` powstały z autorskiego skryptu Blendera `tools/art/hospitality.py`. Generator wykorzystuje też geometrię projektu z `courtyard.py` do widoku parkingu z tarasu oraz z `overview.py` do wspólnego modelu `terrace`. Napisy na budynkach wykorzystują krój Open Sans ExtraBold z projektu. [Licencja fontu](assets/fonts/LICENSE-Open-Sans.txt).

@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+workshop-double [["workshop", 0, 2, "sprint", 0, 4, 0.73510020208076, "(10.33, 0.245, -15.35)", 0.0, false, 3.14159265358979, 4.76125566295994, 1.26125566295995], ["workshop", 1, 3, "pine", 0, 4, 0.5880801616646, "(6.55, 0.0, -13.89126)", 0.0, false, 3.14159265358979, 4.76125566295994, 1.96125566295995]]
+workshop-double-player [["workshop", 0, 2, "sprint", 0, 4, 0.73510020208076, "(10.33, 0.245, -15.35)", 0.0, false, 3.14159265358979, 4.76125566295994, 1.26125566295995], ["workshop", 1, 3, "pine", 0, 4, 0.5880801616646, "(6.55, 0.0, -13.89126)", 0.0, false, 3.14159265358979, 4.76125566295994, 1.96125566295995]]
+tires-double [["tires", 0, 4, "sprint", 1, 4, 0.72829528778473, "(-30.12, 0.12, -7.04)", 4.23006725311279, false, 3.14159265358979, 3.56998053345704, 0.96998053345704], ["tires", 1, 5, "pine", 1, 4, 0.53221578722731, "(-33.59, 0.12, -7.04)", 7.70006656646729, false, 3.14159265358979, 3.56998053345704, 1.66998053345704]]
+tires-double-player [["tires", 0, 4, "sprint", 1, 4, 0.72829528778473, "(-30.12, 0.12, -7.04)", 4.23006725311279, false, 3.14159265358979, 3.56998053345704, 0.96998053345704], ["tires", 1, 5, "pine", 1, 4, 0.53221578722731, "(-33.59, 0.12, -7.04)", 7.70006656646729, false, 3.14159265358979, 3.56998053345704, 1.66998053345704]]
+Northpoint: 16/16 passed

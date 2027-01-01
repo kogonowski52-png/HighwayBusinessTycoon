@@ -39,16 +39,16 @@ const ROOFS := {
 		Vector3(1.55, 4.01, 0.31), Vector3(-1.36, 4.0, -1.42), Vector3(-0.65, 4.0, 0.46)]],
 	"restaurant": [KITCHEN_AT, [Vector3(-2.51, 3.17, -1.26), Vector3(0.14, 3.17, 0.27),
 		Vector3(1.63, 3.17, -1.09), Vector3(-0.53, 3.17, -1.42), Vector3(2.79, 3.17, 0.18)]],
-	"workshop": [WORKSHOP_AT, [Vector3(-2.81, 3.08, 0.74), Vector3(-1.42, 3.74, -0.54),
-		Vector3(1.10, 3.74, -0.50), Vector3(-1.51, 3.08, -1.98), Vector3(1.93, 3.08, 0.71)]],
+	"workshop": [WORKSHOP_AT, [Vector3(-2.87, 3.84, .25), Vector3(-2, 3.84, -1.94),
+		Vector3(1.27, 3.84, -1.79), Vector3(-1.57, 3.84, -.36), Vector3(2.94, 3.84, -1.42)]],
 	"motel": [MOTEL_AT, [Vector3(-3.69, 4.97, 0.36), Vector3(-1.45, 4.97, 0.76),
 		Vector3(1.71, 4.97, -1.10), Vector3(-3.57, 4.97, -1.46), Vector3(2.47, 4.97, 0.70)]],
 	"parking": [PARKING_AT, [Vector3(-2.76, 2.64, -2.25), Vector3(-0.62, 2.618, -2.565),
 		Vector3(1.38, 2.626, -2.38), Vector3(-1.76, 2.636, -2.18), Vector3(2.93, 2.65, -2.54)]],
 	"truck": [TRUCK_AT, [Vector3(-2.77, 5.42, 1.81), Vector3(-2.32, 5.42, -1.63),
 		Vector3(2.16, 5.42, -1.78), Vector3(2.45, 5.42, 1.78), Vector3(2.90, 5.42, 4.57)]],
-	"tires": [TIRES_AT, [Vector3(-2.61, 3.18, 0.69), Vector3(-1.75, 3.18, -0.67),
-		Vector3(0.17, 3.18, -0.66), Vector3(1.63, 3.18, 0.69), Vector3(2.60, 3.18, -1.36)]],
+	"tires": [TIRES_AT, [Vector3(-1.38, 3.84, -1.65), Vector3(.06, 3.84, -1.19),
+		Vector3(1.41, 3.84, -1.57), Vector3(2.44, 3.84, -.72), Vector3(2.95, 3.84, -1.83)]],
 	"charge": [CHARGE_AT, [Vector3(-0.94, 2.34, -0.76), Vector3(-0.80, 2.34, 0.24),
 		Vector3(0.42, 2.34, -0.50), Vector3(0.81, 2.34, 0.40), Vector3(1.32, 2.34, -0.64)]],
 	"truck_park": [TRUCK_PARK_AT, [Vector3(-0.92, 2.68, 0.72), Vector3(-0.76, 2.68, -0.68),
@@ -103,13 +103,12 @@ func show_terrace(active: bool) -> void:
 	update_roofs()
 
 func _ready() -> void:
-	Art.place(self, "architecture", "terrace")
 	Finish.enamel(Art.place(self, "architecture", "wash_north", WASH_AT))
 	front("restaurant", KITCHEN_AT)
 	front("motel", MOTEL_AT)
-	var workshop := Art.place(self, "architecture", "workshop", WORKSHOP_AT)
-	Art.sign(workshop, Vector3(0, 2.622, 2.497), "MILE 17 GARAGE", 0.244, CREAM)
-	workshop_shutters = Art.place(self, "architecture", "workshop_shutter", WORKSHOP_AT)
+	shop("garage",WORKSHOP_AT)
+	workshop_shutters = Art.place(self,"architecture","shop_blind",WORKSHOP_AT)
+	Finish.enamel(workshop_shutters)
 	parking = Art.place(self, "architecture", "parking_north", PARKING_AT)
 	Finish.enamel(parking)
 	var contacts: Array[Transform3D] = [Finish.footprint(Vector3(-.743, .186, -2.16), 1.8, 1.3)]
@@ -155,8 +154,7 @@ func _ready() -> void:
 		roof_slots.append({})
 
 func build_extensions() -> void:
-	var tires := Art.place(self, "architecture", "tire_shop", TIRES_AT)
-	Art.sign(tires, Vector3(-0.13, 2.64, 2.151), "REDLINE TYRES", 0.28, CREAM)
+	shop("redline",TIRES_AT)
 	Art.contact(self, TIRES_AT + Vector3(0, 0.013, 0.22), 8.7, 6.8)
 	var lounge := Art.place(self, "architecture", "ev_lounge", CHARGE_AT)
 	Art.sign(lounge, Vector3(0, 1.94, 1.614), "NORTHPOINT EV", 0.165, CREAM)
@@ -168,8 +166,8 @@ func build_extensions() -> void:
 		var marker := Art.place(self, "architecture", "freight_sign", Routes.position_of("truck_park", index) + Vector3(-4.21, 0, -1.37))
 		Art.sign(marker, Vector3(0, 1.41, 0.132), "P %d" % (index + 1), 0.19, CREAM)
 		new_bays.truck_park.append(marker)
-		var tire_marker := Art.place(self, "architecture", "freight_sign", Routes.position_of("tires", index) + Vector3(1.45, 0, 1.82))
-		tire_marker.scale = Vector3.ONE * 0.78
+		var tire_marker := Art.place(self, "architecture", "freight_sign", Routes.position_of("tires", index) + Vector3(1.36, 0, -1.06))
+		tire_marker.scale = Vector3.ONE * 0.53
 		Art.sign(tire_marker, Vector3(0, 1.41, 0.132), str(index + 1), 0.22, CREAM)
 		new_bays.tires.append(tire_marker)
 	for index in range(3):
@@ -290,14 +288,22 @@ func hose_anchor(visit: HbtVisit) -> Vector3:
 func roof_signs() -> void:
 	# Before opening, let the plaque point to the bare roof. Install the
 	# advertising props when the business opens, independently of zoom.
-	for id in ["restaurant", "workshop"]:
+	for id in ["restaurant", "workshop", "tires"]:
 		roof_ads[id] = Node3D.new()
 		add_child(roof_ads[id])
 	Finish.enamel(Art.place(roof_ads.restaurant, "architecture", "juniper_cup", KITCHEN_AT))
-	var wheel := WORKSHOP_AT + Vector3(0, 3.85, 2.22)
-	Kit.cylinder(roof_ads.workshop, wheel, .99, .99, .48, Color("1e2941"), 24).rotation.x = PI/2
-	Kit.cylinder(roof_ads.workshop, wheel, .68, .68, .52, Color("ffeabe"), 24).rotation.x = PI/2
-	for i in 5:
-		var a := i * TAU / 5
-		Kit.cylinder(roof_ads.workshop, wheel + Vector3(.39*cos(a), .39*sin(a), .28), .17, .17, .08,
-			Color("244568")).rotation.x = PI/2
+	Finish.enamel(Art.place(roof_ads.workshop, "architecture", "garage_sign", WORKSHOP_AT))
+	Finish.enamel(Art.place(roof_ads.tires, "architecture", "redline_sign", TIRES_AT))
+
+var interiors: Array[Node3D] = []
+
+func shop(key: String, at: Vector3) -> void:
+	var building := Art.place(self, "architecture", key+"_north", at)
+	var interior := Art.place(self, "architecture", key+"_interior", at)
+	interiors.append(interior)
+	Finish.enamel(building)
+	Finish.enamel(interior)
+	# The roof already blocks the sun here. The workbench, tools and
+	# compressor use Blender's baked contact shading inside the shell.
+	for mesh: MeshInstance3D in interior.find_children("*","MeshInstance3D",true,false):
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

@@ -1,5 +1,13 @@
 # Stan projektu
 
+## Etap 18 · warsztat i wulkanizacja w Stacji Północ
+
+Gałąź `feature/northpoint-garage-tires` wywodzi się z `feature/northpoint-diner-motel` na `3de389e7924ac83538ed6a4fb1788caa0ee4f4fc`. [Galeria, filmy, pomiary i polecenia](screenshots/repair/README.md) obejmują 48 par ujęć i dwie pełne wizyty.
+
+`HbtDispatch` steruje usługą i płatnością. `world_crew.gd` przypisuje do numeru wizyty istniejącego wykonawcę i obiekty robocze z `repair_visit.gd`. Wyłącznie geometria pojazdu zmienia wysokość. Usunięcie koła dotyczy jednej instancji MultiMesh danego auta. Po wydaniu rachunku lub anulowaniu postać i rekwizyty kończą pracę. Nie zmieniono tras, wartości ekonomicznych, zapisu, reklam ani pozostałych regionów.
+
+Pomiary dotyczą pulpitu Linux z renderowaniem programowym. Brakuje pomiarów sprzętowych na Androidzie. Etap pozostaje na osobnej gałęzi bez APK, wydania i scalania.
+
 ## Etap 17 · JUNIPER i motel nad stawem
 
 Gałąź `feature/northpoint-diner-motel` bazuje na `feature/northpoint-parking-wash` z commitu `2437e31`. [Galeria, filmy, pomiary i polecenia](screenshots/hospitality/README.md) obejmują 34 pary ujęć oraz dwa ciągłe przejazdy przez plac.

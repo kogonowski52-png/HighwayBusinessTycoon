@@ -25,7 +25,8 @@ var courier: Actor
 var stack: Node3D
 
 func _ready() -> void:
-	door = Art.place(self, "architecture", "workshop_shutter", Campus.WORKSHOP_AT)
+	door = Art.place(self, "architecture", "shop_blind", Campus.WORKSHOP_AT)
+	preload("res://scripts/art/north_finish.gd").enamel(door)
 	door.hide()
 	meter.position = Campus.PARKING_AT
 	add_child(meter)
@@ -52,10 +53,10 @@ func service_activity(dispatch: HbtDispatch, vehicles: Dictionary, effects: Effe
 	var visit := dispatch.visit_at("workshop", 0)
 	var open := visit != null and visit.phase in [
 		HbtVisit.Phase.APPROACH, HbtVisit.Phase.READY, HbtVisit.Phase.WORKING, HbtVisit.Phase.EXIT_WAIT, HbtVisit.Phase.DEPART]
-	door_progress = move_toward(door_progress, float(open), delta * 1.9)
+	door_progress = float(open) if effects.reduced or dispatch.economy.low_power else move_toward(door_progress, float(open), delta * 1.9)
 	var scale_y := 1.0 - smoothstep(0.0, 1.0, door_progress) * 0.92
 	door.scale.y = scale_y
-	door.position.y = Campus.WORKSHOP_AT.y + (1.0 - scale_y) * 2.31
+	door.position.y = Campus.WORKSHOP_AT.y + (1.0 - scale_y) * 3.13
 	door.visible = dispatch.economy.level("workshop") > 0
 	meter.update(dispatch)
 	effects.washing = false

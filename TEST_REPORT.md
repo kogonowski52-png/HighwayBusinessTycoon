@@ -1,5 +1,15 @@
 # Raport testów
 
+## Etap 18 · warsztat i wulkanizacja Stacji Północ
+
+[Porównania i filmy](screenshots/repair/README.md) · [Dziennik](screenshots/repair/testy.txt) · [Zdarzenia 17](screenshots/repair/ledgerA/events.csv) · [Zdarzenia 18](screenshots/repair/ledgerB/events.csv) · [Próby](screenshots/repair/profil/wyniki.csv)
+
+- Import w Godocie 4.7.2 przeszedł bez błędów. Zaliczone 26/26 poleceń Godota z README, 15/15 testów Python, 6/6 dodatkowych zestawów, zgodność beta.2 5/5. Pierwsza zmiana doszła do etapu 16 w klatce 902.
+- Naprawy 484/484. Przetestowano obie usługi na 22 modelach, anulowanie ze zdjętym kołem, tę samą instancję pojazdu z puli, dwa stanowiska, pracownika i przerwanie przy zmianie regionu. Osobny test zdarzeń 85/85 po każdej stronie dał identyczne czasy i rozliczenia dziesięciu klientów. Każdy miał dokładnie jeden rachunek.
+- Parking i myjnia 183/183. JUNIPER i motel 174/174. Wspólna droga i szybkie gesty 17/17. Panorama i dotyk 151/151. Zapisano 48 par zrzutów i 607 klatek dwóch wizyt z HUD.
+- Po pomiarze wnętrz, postaci, cieni i animacji połączono powierzchnie narzędzi, ograniczono zbędne przebiegi cieni i powtórzono serię czterech par oraz próbę w ruchu. Mediany p95 dla sceny zatrzymanej na llvmpipe, w ms, etap 17 → 18. Panorama 311,413 → 437,694, warsztat 421,271 → 415,296, wulkanizacja 329,174 → 308,597, motel 314,466 → 320,297. Duży rozrzut. Brak pomiaru na Androidzie.
+- Brak opcjonalnego Draco w Blenderze i ostrzeżenie o V-Sync w Xvfb. Przy wyjściu po 60 klatkach baza 17 zgłosiła pozostający zasób muzyki menu. W powtórce na etapie 18 komunikat się nie pojawił. Kod menu i plik dźwiękowy są bez zmian.
+
 ## Etap 17 · restauracja i motel w Stacji Północ
 
 [Porównania i filmy](screenshots/hospitality/README.md) · [Dziennik kontroli](screenshots/hospitality/testy.txt) · [Dane z trzech par](screenshots/hospitality/profil/wyniki.csv)

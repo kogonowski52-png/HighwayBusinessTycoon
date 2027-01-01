@@ -30,13 +30,15 @@ void fragment() {
 	float night = smoothstep(0.2,1.6,hbt_practical_level);
 	vec3 sun = mix(vec3(0.48,0.42,0.49), vec3(1.12,1.08,1.015),light);
 	vec3 base = paint * swatch.rgb * sun;
-	if (polish > 0.0 || window_glass) {
+	// BayEnamel stores each original highlight strength in the UV channel.
+	float gloss = polish < 0.0 ? UV.x : polish;
+	if (gloss > 0.0 || window_glass) {
 		vec3 eye = normalize((INV_VIEW_MATRIX * vec4(VIEW,0.0)).xyz);
 		float edge = pow(clamp(1.0-dot(n,eye),0.0,1.0),3.0);
 		vec3 reflected = reflect(-eye,n);
 		float strip = 1.0-smoothstep(0.02,0.19,abs(reflected.y-0.18));
 		float spot = pow(max(dot(reflected,key),0.0),42.0);
-		base += (0.32*edge+0.205*strip+0.47*spot)*polish*vec3(1.0,0.975,0.88);
+		base += (0.32*edge+0.205*strip+0.47*spot)*gloss*vec3(1.0,0.975,0.88);
 		if (window_glass) {
 			float sky = smoothstep(-0.48,0.71,reflected.y);
 			base = mix(vec3(.067,.122,.209),vec3(.286,.56,.77),sky);

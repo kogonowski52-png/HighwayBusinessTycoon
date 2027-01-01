@@ -36,6 +36,9 @@ var radius := 0.30
 var blink_elapsed := 0.0
 var lit_at_night := false
 var eased_speed := 0.0
+var missing_wheel := -1
+var ground_contact: Node3D
+var contact_y := 0.0
 var steering := 0.0
 var applied_signals := -1
 
@@ -102,6 +105,8 @@ func build(id: String, variant := 0, local_trim := false, region := "") -> void:
 		Finish.footprints(decoration, marks)
 	else:
 		Art.contact(decoration, Vector3(0, 0.016, 0), float(record.width) * 1.96, float(record.length) * 1.40)
+	ground_contact = decoration.get_child(-1) as Node3D
+	contact_y = ground_contact.position.y
 	head_pool = Art.light_pool(decoration, Vector3(0, 0.019, float(record.head_z) + 1.56),
 		Vector2(float(record.width) * 1.63, 3.47), Color("#ffdfaf"), 0.81)
 	(head_pool.material_override as ShaderMaterial).set_shader_parameter("headlights", true)
@@ -149,7 +154,21 @@ func apply_headlamps() -> void:
 	headlamps.material_override = head_lit if lit_at_night else null
 	head_pool.visible = lit_at_night
 
+# Only the presentation rises. Keep the contact print and lamps on the
+# pavement and the physics node exactly at Dispatch's route position.
+func service_pose(height: float, removed := -1) -> void:
+	decoration.position.y = height
+	ground_contact.position.y = contact_y - height
+	if ground_contact is MultiMeshInstance3D:
+		var stamps := (ground_contact as MultiMeshInstance3D).multimesh
+		stamps.visible_instance_count = 1 if height>.045 else -1
+	head_pool.position.y = .019 - height
+	if missing_wheel != removed:
+		missing_wheel = removed
+		update_wheel_transforms()
+
 func reset_drive() -> void:
+	service_pose(0.0)
 	steering = 0.0
 	eased_speed = 0.0
 	blink_elapsed = 0.0
@@ -190,11 +209,17 @@ func suspension(distance: float, turning: int, delta: float) -> void:
 		steering = angle
 		spin(distance)
 
+func wheel_pose(index: int) -> Transform3D:
+	var wheel := wheels[index]
+	var axes := wheel.basis.rotated(Vector3.UP, steering) if wheel.position.z == float(record.axles[-1]) else wheel.basis
+	return Transform3D(axes.scaled_local(Vector3.ONE * radius), wheel.position)
+
 func update_wheel_transforms() -> void:
-	for index in range(wheels.size()):
-		var wheel := wheels[index]
-		var axes := wheel.basis.rotated(Vector3.UP, steering) if wheel.position.z == float(record.axles[-1]) else wheel.basis
-		var pose := Transform3D(axes.scaled_local(Vector3.ONE * radius), wheel.position)
+	for index in wheels.size():
+		var pose := wheel_pose(index)
+		if index == missing_wheel:
+			# This MultiMesh belongs to the vehicle. Leave its shared mesh intact.
+			pose.basis = Basis.from_scale(Vector3.ZERO)
 		wheel_instances.set_instance_transform(index, pose)
 
 func add_copper_details(id: String, paint: Color) -> void:

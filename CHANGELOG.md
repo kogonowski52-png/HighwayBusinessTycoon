@@ -1,5 +1,12 @@
 # Historia zmian
 
+## Etap 18 · feature/northpoint-garage-tires
+
+- Nowe fasady MILE 17 GARAGE i REDLINE TYRES, szyldy z przestrzennymi literami, reklamy dachowe po otwarciu, wnętrza, stroje mechaników, miniatury i obszary wyboru w Stacji Północ.
+- Mechanik w warsztacie unosi samochód i sprawdza wynik na testerze. Boczny podnośnik działa niezależnie od bramy. W wulkanizacji widać lewarek, pracę klucza, zdjęcie koła, odsłonięcie piasty i założenie zamiennika.
+- Kadr po wyborze lokalu uwzględnia otwartą kartę i drugie stanowisko. Po przerwaniu wizyty odtwarzane są wysokość auta, cień i komplet kół.
+- [Zrzuty z Godota, dwie pełne wizyty i pomiary](screenshots/repair/README.md). Ceny, czas pracy, trasy i format zapisów pozostały bez zmian.
+
 ## Etap 17 · feature/northpoint-diner-motel
 
 - Stacja Północ dostała nową restaurację JUNIPER i dwukondygnacyjny motel z otwartym okienkiem recepcji. Po zakupie restauracji na dachu pojawia się kubek.
