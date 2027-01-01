@@ -3,7 +3,9 @@ extends Node3D
 signal parcels_delivered
 
 const Art = preload("res://scripts/art/visual_library.gd")
-const Kit = preload("res://scripts/buildings/model_kit.gd")
+const Wash = preload("res://scripts/art/wash_cycle.gd")
+const Meter = preload("res://scripts/art/parking_meter.gd")
+const Effects = preload("res://scripts/art/world_effects.gd")
 const Campus = preload("res://scripts/buildings/roadside_campus.gd")
 const Vehicle = preload("res://scenes/vehicles/compact.tscn")
 const Actor = preload("res://scripts/customers/customer_manager.gd")
@@ -13,7 +15,8 @@ const UNLOAD_AT := Vector3(-2.95, 0.04, -7.47)
 const STOCK_AT := Vector3(-4.00, 0.04, -6.65)
 
 var door: Node3D
-var spray: Node3D
+var meter := Meter.new()
+var bays: Array[Wash] = []
 var brushes: Array[Node3D] = []
 var door_progress := 0.0
 var elapsed := -1.0
@@ -24,18 +27,28 @@ var stack: Node3D
 func _ready() -> void:
 	door = Art.place(self, "architecture", "workshop_shutter", Campus.WORKSHOP_AT)
 	door.hide()
-	for side in [-1, 1]:
-		brushes.append(Art.place(self, "architecture", "wash_brush",
-			Campus.WASH_AT + Vector3(1.71 * side, 1.34, -.54)))
-	spray = Node3D.new()
-	add_child(spray)
-	var beam := Kit.cylinder(spray, Vector3.ZERO, 0.053, 0.053, 2.08, Color("#89a49b"), 12)
-	beam.rotation.z = PI * 0.5
-	for x in [-.72, 0.0, .72]:
-		Kit.box(spray, Vector3(x, -0.054, 0.012), Vector3(.11, .07, .12), Color("#53a59b"))
-	spray.hide()
+	meter.position = Campus.PARKING_AT
+	add_child(meter)
 
-func service_activity(dispatch: HbtDispatch, delta: float) -> void:
+func bind_services(dispatch: HbtDispatch, effects: Effects) -> void:
+	for i in 2:
+		var cycle := Wash.new()
+		cycle.position = Campus.WASH_AT
+		add_child(cycle)
+		cycle.setup(i, effects)
+		bays.append(cycle)
+	brushes = bays[0].brushes
+	dispatch.started.connect(start_service.bind(dispatch.economy))
+
+func start_service(v: HbtVisit, store: HbtEconomy) -> void:
+	# Freeze the work portion at the same instant as Dispatch.begin. Later
+	# upgrades must not move this car into another phase of its wash.
+	if v.service == "wash":
+		bays[v.bay].work_seconds = store.duration(v.service, v.worker)
+	elif v.service == "parking":
+		meter.seconds[v.number] = store.duration(v.service, v.worker)
+
+func service_activity(dispatch: HbtDispatch, vehicles: Dictionary, effects: Effects, width: float, delta: float) -> void:
 	var visit := dispatch.visit_at("workshop", 0)
 	var open := visit != null and visit.phase in [
 		HbtVisit.Phase.APPROACH, HbtVisit.Phase.READY, HbtVisit.Phase.WORKING, HbtVisit.Phase.EXIT_WAIT, HbtVisit.Phase.DEPART]
@@ -44,17 +57,11 @@ func service_activity(dispatch: HbtDispatch, delta: float) -> void:
 	door.scale.y = scale_y
 	door.position.y = Campus.WORKSHOP_AT.y + (1.0 - scale_y) * 2.31
 	door.visible = dispatch.economy.level("workshop") > 0
-	var wash := dispatch.visit_at("wash", 0)
-	spray.visible = wash != null and wash.phase == HbtVisit.Phase.WORKING
-	if spray.visible:
-		spray.position = wash.location + Vector3(0, 1.84, sin(wash.progress() * TAU) * 0.61)
-	for index in brushes.size():
-		var tool := brushes[index]
-		var side := float(index * 2 - 1)
-		var shift := sin(wash.progress() * PI) if spray.visible else 0.0
-		tool.position.x = lerpf(tool.position.x, Campus.WASH_AT.x + side * (1.71 - shift * .28), minf(delta * 6.0, 1.0))
-		if spray.visible:
-			tool.rotate_y(side * delta * 7.0)
+	meter.update(dispatch)
+	effects.washing = false
+	for cycle in bays:
+		cycle.update(dispatch, vehicles, width > 26.0, effects.reduced or dispatch.economy.low_power)
+		effects.washing = effects.washing or cycle.working
 
 func on_shop_sale(total: int, night: bool) -> void:
 	if posmod(total, 5) != 1 or elapsed >= 0.0:

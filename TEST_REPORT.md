@@ -1,5 +1,30 @@
 # Raport testów
 
+## Etap 16 · parking i myjnia Stacji Północ
+
+[Porównania i filmy](screenshots/services/README.md) · [Testy](screenshots/services/testy.txt) · [Próba wielu stanowisk](screenshots/services/proba/reservations.csv) · [Dane z przebiegów](screenshots/services/profil/wyniki.csv)
+
+Godot 4.7.2 zaimportował projekt. Zaliczone 26/26 zestawów Godota z README po poprawkach, 6/6 testów dodatkowych, 15/15 testów zaplecza i 5/5 testów zgodności zapisu beta.2. Pełny samouczek z nowego profilu osiągnął sklep po zatrudnieniu i odbiorze utargu. Symulacja 12 regionów uzyskała 55/55, test regionów 93/93, audyt zasobów i języków 4301/4301.
+
+- Test `northpoint_services_checks` w oknie GL zaliczył 183/183. Sprawdzono rzeczywiste pojemności parkingu na poziomach 1, 14, 15, 43 i 44, myjni na 1, 24 i 25, równoległe wizyty, Loop 2,78 m, Sundown 5,04 m, czas przygotowania, powrót, cofanie, ponowne zajęcie, zmianę lokalu, sześciokrotny dotyk, pauzę i wznowienie. Wszystkie 11 kontrolowanych wizyt rozliczono po jednym razie. Wykorzystano pracowników. Brak kart automatyzacji pasujących do tych usług.
+- Zwykły generator popytu na rozwiniętym profilu przez 180 s rozliczył 14 tankowań, 12 postojów i 8 myć. Bez rezygnacji i bez awaryjnego usuwania pojazdów. Najwyższe naturalne zajęcie wyniosło 2/3 oraz 2/2. Osobny scenariusz QA zapełnił wszystkie trzy miejsca parkingu.
+- W oknie GL przeszły panorama 23/23, gesty i tabliczki 149/149, pierwsza zmiana 153/153, dotyk 65/65 i test odbiorczy 33/33. Dwie kontrole starej reklamy dachowej zniknęły wraz z wymianą reklamy na stały znak kropli. Zachowano oryginalny test. Porównano metadane 33 par zdjęć w jakości 1 i 5 par HD w jakości 2. Zestaw obejmuje PL/EN, proporcje 9:16 oraz 9:20, dzień, deszcz, noc i tryb oszczędny.
+- Po pierwszej próbie wyodrębniono klip parkomatu, przywrócono krótkie zwilżanie w oddaleniu i usunięto pozostałości danych piany po osuszeniu. Powtórzone testy grafiki 182/182 i usług 183/183. Modele po ponownym eksporcie w Blenderze 4.3.2 mają identyczne sumy SHA-256.
+- Wymuszone zamknięcie menu przez `--quit-after 60` pozostawia zasób `music_menu.ogg`. To samo zachowanie odtworzono na `c65fd16`. Nie zmieniano audio. Nagrania są nieme i odtwarzają symulację 24 kl./s.
+
+Trzy naprzemienne pary w chmurze, GL Compatibility i llvmpipe, 540 × 960 przy skali 3D 0,88. Czasy w ms, mediana wywołań rysowania i pamięć statyczna w MiB.
+
+| Scena | Etap | p95 · 1 | p95 · 2 | p95 · 3 | Mediana p95 | Rysowania | MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Panorama | 15 | 309,07 | 434,92 | 728,35 | 434,92 | 509 | 89,98 |
+| Panorama | 16 | 381,94 | 597,58 | 428,91 | 428,91 | 498 | 95,51 |
+| Parking 3/3 | 15 | 384,45 | 274,12 | 260,32 | 274,12 | 246 | 89,94 |
+| Parking 3/3 | 16 | 301,01 | 326,14 | 394,30 | 326,14 | 241 | 91,55 |
+| Myjnia | 15 | 363,26 | 266,73 | 666,42 | 363,26 | 303 | 88,82 |
+| Myjnia | 16 | 347,64 | 327,73 | 479,96 | 347,64 | 307 | 90,43 |
+
+W serii końcowej zmiana mediany p95 wyniosła -1,4% w panoramie, +19,0% na parkingu i -4,3% w myjni. Niższa wartość oznacza krótszy czas klatki. Rozrzut jest duży. Wyników z llvmpipe nie można przeliczyć na klatki na telefonie. Nie wykonywano pomiarów sprzętowych na Androidzie ani kompilacji APK.
+
 ## Etap 15 · panorama Stacji Północ
 
 [Porównania i film](screenshots/overview/README.md) · [Testy](screenshots/overview/testy.txt) · [Pomiary CSV](screenshots/overview/profil/wyniki.csv) · [Dotyk i warunki PL/EN](screenshots/overview/dotyk/run.txt)

@@ -156,9 +156,9 @@ func extension_paving() -> void:
 
 func furniture() -> void:
 	var lamp_positions: Array[Transform3D] = []
-	for pos in [Vector3(-11.15, 0, 4.78), Vector3(10.22, 0, 2.81),
-		Vector3(16.40, 0, 3.1), Vector3(-19.5, 0, 7.08),
-		Vector3(12.92, 0, -9.78), Vector3(-12.72, 0, -12.79),
+	for pos in [Vector3(-11.15, 0, 4.78), Vector3(8.145, 0, 2.81),
+		Vector3(16.40, 0, 3.1), Vector3(-21.61, 0, 7.08),
+		Vector3(15.09, 0, -9.78), Vector3(-12.72, 0, -12.79),
 		Vector3(5.5, 0, -11.25), Vector3(-3.09, 0, 14.8), Vector3(11.28, 0, 14.8)]:
 		lamp_positions.append(transform_at(pos, PI if pos.z > 14.0 else 0.0, 1.0))
 	batch(Art.extract_mesh("landscape", "lamp"), lamp_positions)
@@ -398,7 +398,7 @@ func landscape_belt() -> void:
 			Vector2(7.7,-32.4),Vector2(13.19,-32.9),Vector2(14.1,-32.88),Vector2(-1.21,-47.1),
 			Vector2(-5.58,-36.6),Vector2(15,-43),Vector2(3.1,-31.7),Vector2(-12.2,-26),
 			Vector2(-7.09,17.74),Vector2(-.08,17.71),Vector2(6.49,16.33),Vector2(-10.94,17.9),
-			Vector2(-18.61,3.24),Vector2(-16.94,3.14),Vector2(-15.27,3.22)]:
+			Vector2(-20.9,.26),Vector2(-20.85,-1.47),Vector2(-12.512,-1.569)]:
 		var at := Vector3(point.x,-.042,point.y)
 		roses.append(transform_at(at,dice.randf_range(-.4,.4),dice.randf_range(.81,1.32)))
 		roots.append(Finish.footprint(at+Vector3(.17,.008,.01),3.12,2.1))
@@ -508,7 +508,7 @@ func forecourt_garden() -> void:
 	mix_rng.seed = 18791
 	for site in [Vector3(-1.39, .63, -2.94), Vector3(-.32, .56, -3.72),
 			Vector3(1.45, .803, -6.86), Vector3(3.64, .686, -6.22),
-			Vector3(5.43, .49, -6.79), Vector3(4.41, .71, -5.53), Vector3(8.76, 1.23, -4.11),
+			Vector3(5.43, .49, -6.79), Vector3(4.41, .71, -5.53), Vector3(7.46, .71, -5.67),
 			Vector3(7.13, .92, -3.79), Vector3(4.79, .47, -4.27), Vector3(.334, .93, -8.97)]:
 		var at := Vector3(site.x, .02, site.z)
 		firs.append(transform_at(at, mix_rng.randf_range(0,TAU), site.y))

@@ -179,7 +179,6 @@ func emitter(at: Vector3, tint: Color, count: int, lifespan: float, shape: Mesh)
 
 func set_activity(wash: HbtVisit, workshop: HbtVisit) -> void:
 	washing = wash != null
-	repairing = workshop != null
 	if washing:
 		var at := wash.location
 		water.position = at + Vector3(0, 1.94, 0.28)
@@ -188,6 +187,10 @@ func set_activity(wash: HbtVisit, workshop: HbtVisit) -> void:
 	water.emitting = washing and not reduced
 	foam.emitting = washing and not reduced
 	steam.emitting = washing
+	set_workshop(workshop)
+
+func set_workshop(workshop: HbtVisit) -> void:
+	repairing = workshop != null
 	smoke.emitting = repairing and not reduced
 	sparks.emitting = repairing and not reduced and fmod(workshop.progress() * 4.0, 1.0) > .63
 	if sparks.emitting:

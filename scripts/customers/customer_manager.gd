@@ -42,7 +42,12 @@ func _ready() -> void:
 	skeleton = visual.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	skeleton.add_child(animation)
 	animation.root_node = NodePath("..")
-	animation.add_animation_library("", Clips.attendant_library(skeleton) if north_attendant else Clips.library(skeleton))
+	var clips := Clips.library(skeleton)
+	if north_attendant:
+		clips = Clips.attendant_library(skeleton)
+	elif north_guest and role == "customer":
+		clips = Clips.parking_library(skeleton)
+	animation.add_animation_library("", clips)
 	var tool: String = ROLE_PROPS.get(role, "Clipboard" if Managers.ROSTER.has(role) else "")
 	if not tool.is_empty():
 		attach_prop(tool)

@@ -1,5 +1,11 @@
 # Licencje zasobów
 
+## Etap 16 · parking i myjnia Stacji Północ
+
+Modele `parking_north.glb`, `wash_north.glb` oraz `wash_silk.glb` powstały w Blenderze z autorskiego generatora `tools/art/courtyard.py`. Wspólny `terrace.glb` pochodzi z `tools/art/overview.py`. Miniatury `north_parking.png` i `north_wash.png` wyrenderowano z modeli w Godocie. Gest kierowcy wykorzystuje istniejący szkielet i model `driver_north`. Autorskie shadery `north_spray`, `north_suds` i `north_bubble` tworzą efekty bez zewnętrznych tekstur.
+
+Zdjęcia i nieme filmy w `screenshots/services` pochodzą z uruchomionej gry. Dwie ilustracje dostarczone przez użytkownika służą wyłącznie do porównania w osobnym raporcie poza repozytorium.
+
 ## Etap 15 · panorama Stacji Północ
 
 Autorski atlas wektorowy `assets/ui/northpoint/signs.svg` zawiera 11 symboli w trzech wariantach. Stan budowy nadal korzysta z młotka projektu. Modele `landscape/overview.glb` i `architecture/terrace.glb` powstają w Blenderze z `tools/art/overview.py` i narzędzi projektu. Materiał `north_woods.gdshader` wykorzystuje istniejące sterowanie ruchem. Film i zrzuty powstały w Godocie. Ilustracja użytkownika służy wyłącznie do porównania poza repozytorium. Nie dodano zewnętrznych bibliotek ani zasobów.

@@ -1,5 +1,6 @@
 extends Node3D
 
+const Meter = preload("res://scripts/art/parking_meter.gd")
 const Routes = preload("res://data/economy/routes.gd")
 const RegionalRoutes = preload("res://data/world/regional_routes.gd")
 const ViewVolume = preload("res://scripts/art/view_volume.gd")
@@ -11,6 +12,7 @@ const MANAGER_SPOTS := {
 	"leon": Vector3(-7.31, 0.30, -14.42), "vera": Vector3(-8.17, 0.30, -14.45),
 }
 
+var meter: Meter
 var routes: Object = Routes
 var staff: Dictionary = {}
 var directors: Dictionary = {}
@@ -33,6 +35,8 @@ func roster(economy: HbtEconomy) -> void:
 			var profile: HbtService = economy.facilities[id]
 			var local: bool = routes == Routes and id == "fuel"
 			var actor := person(profile.role, standby(id, index), local)
+			if meter and id in ["parking","wash"]:
+				actor.scale = Vector3.ONE * .788
 			staff[id].append(actor)
 			if local:
 				actor.rotation.y = -.36
@@ -64,7 +68,9 @@ func update(economy: HbtEconomy, dispatch: HbtDispatch, delta: float) -> void:
 			assignments[visit.director] = visit
 		elif (visit.service != "fuel" or visit.bay != 0) and not manual.has(visit.number):
 			var role := profile.role if visit.director.is_empty() else visit.director
-			var actor := person(role, routes.worker_at(visit.service, visit.bay))
+			var actor := person(role, work_post(visit.service, visit.bay))
+			if meter and visit.service in ["parking","wash"]:
+				actor.scale = Vector3.ONE * .788
 			orient(actor, visit)
 			actor.play(profile.task)
 			manual[visit.number] = actor
@@ -80,6 +86,8 @@ func update(economy: HbtEconomy, dispatch: HbtDispatch, delta: float) -> void:
 		if ticket == null or ticket.phase == HbtVisit.Phase.DEPART:
 			visitors[number].queue_free()
 			visitors.erase(number)
+			if meter:
+				meter.forget(number)
 	for id in staff:
 		for index in range(staff[id].size()):
 			var job: HbtVisit = jobs.get(identity(id, index))
@@ -125,7 +133,7 @@ func attend(actor: Actor, job: HbtVisit, index: int, delta: float, still: bool) 
 
 func walk_to_work(actor: Actor, job: HbtVisit, post: Vector3, task: String, delta: float) -> void:
 	set_detail(actor)
-	var target: Vector3 = post if job == null else routes.worker_at(job.service, job.bay)
+	var target: Vector3 = post if job == null else work_post(job.service, job.bay)
 	var offset := target - actor.position
 	var distance := offset.length()
 	if distance > 0.045:
@@ -137,15 +145,24 @@ func walk_to_work(actor: Actor, job: HbtVisit, post: Vector3, task: String, delt
 	else:
 		actor.play("walk" if distance > 0.045 else "idle")
 
+func work_post(id: String, bay: int) -> Vector3:
+	# Keep the operator clear of the two moving rollers and the shared lane.
+	if routes == Routes and id == "wash":
+		return routes.position_of(id, bay) + (Vector3(-2.01, -.265, 1.83) if bay == 0 else Vector3(1.23, 0, 1.12))
+	if routes == Routes and id == "parking":
+		return routes.position_of(id, bay) + Vector3(-.84 if bay == 0 else .84, 0, 1.915)
+	return routes.worker_at(id, bay)
+
 func update_visitor(visit: HbtVisit, delta: float) -> void:
+	var parking := meter != null and visit.service == "parking"
 	if not visitors.has(visit.number):
 		var role := "driver" if visit.client.kind == "truck" else "customer"
-		visitors[visit.number] = person(role, visit.footpath[0])
+		visitors[visit.number] = person(role, visit.footpath[0], false, parking)
 	var guest: Actor = visitors[visit.number]
 	var delivery: bool = routes is RegionalRoutes and routes.district == "valley" and visit.service == "market" and visit.client.model in ["parcel", "post"]
 	if delivery and not is_instance_valid(guest.prop):
 		guest.attach_prop("Crate")
-	var next := visit.foot_position(visit.walked)
+	var next := meter.destination(visit, guest, delta) if parking else visit.foot_position(visit.walked)
 	var shift := next - guest.position
 	guest.position = next
 	set_detail(guest)
@@ -158,6 +175,8 @@ func update_visitor(visit: HbtVisit, delta: float) -> void:
 	if shift.length_squared() > 0.000005:
 		guest.rotation.y = lerp_angle(guest.rotation.y, atan2(shift.x, shift.z), minf(delta * 12.0, 1.0))
 		guest.play("carry" if delivery and guest.prop.visible else "walk")
+	elif parking:
+		meter.face_screen(guest, visit, delta)
 	else:
 		guest.play("service" if visit.phase == HbtVisit.Phase.WORKING else "idle")
 
@@ -166,10 +185,13 @@ func performer(visit: HbtVisit) -> Node3D:
 		return staff[visit.service][visit.worker]
 	return directors.get(visit.director, manual.get(visit.number))
 
-func person(role: String, at: Vector3, local := false) -> Actor:
+func person(role: String, at: Vector3, local := false, parking := false) -> Actor:
 	var figure := Actor.new()
 	figure.role = role
 	figure.north_attendant = local
+	figure.north_guest = parking
+	if parking:
+		figure.scale = Vector3.ONE * .785
 	figure.position = at
 	add_child(figure)
 	return figure
@@ -180,6 +202,8 @@ func identity(id: String, index: int) -> String:
 func standby(id: String, index: int) -> Vector3:
 	if routes == Routes and id == "fuel":
 		return Vector3(4.09, 0, 3.91) if index == 0 else Vector3(-2.2, 0, 4.26)
+	if routes == Routes and id == "wash":
+		return work_post(id, mini(index, 1)) + Vector3(-.9 if index == 0 else .7, 0, .335)
 	return routes.worker_at(id, index) + Vector3(0.63, 0, -0.76)
 
 func manager_post(id: String) -> Vector3:

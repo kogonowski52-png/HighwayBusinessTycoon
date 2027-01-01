@@ -1,5 +1,11 @@
 # Stan projektu
 
+## Etap 16 · ruch na parkingu i w myjni
+
+Gałąź `feature/northpoint-parking-wash` wychodzi z `feature/northpoint-overview` na `c65fd16`. Zmiany dotyczą parkingu osobowego i myjni w Stacji Północ. [Porównania i filmy](screenshots/services/README.md) pokazują kadry gracza oraz zbliżenia kontrolne.
+
+Stanowiska odczytują rezerwacje z `HbtDispatch`. Kierowca korzysta z istniejącego dojścia i wraca do auta po sprzedaży. Dwa cykle myjni mogą pracować równolegle. Każdy zależy od czasu własnej wizyty po przygotowaniu. Wspólny dojazd wciąż kontroluje `wash_drive`. Zachowano ekonomię, trasy, format zapisu, HUD, sterowanie, pozostałe regiony i monetyzację. Do weryfikacji na urządzeniu pozostają wydajność i koszt efektów w zbliżeniu. Nie przygotowano APK ani wydania.
+
 ## Etap 15 · panorama i kolejny biznes
 
 Na gałęzi `feature/northpoint-overview` od etapu 14 (`2ff3869`) można po otwarciu sklepu oddalić kamerę i rozpoznać pięć najbliższych miejsc. Również po przesunięciu mapy działają tabliczki kolejnych placówek. Wiersze wymagań i ceny pochodzą z dotychczasowego panelu. Obowiązują te same zasady budowy, progi rozwoju oraz format zapisów. Zmiany wyglądu i zachowania kamery dotyczą Stacji Północ. Bez zmian w pozostałych regionach, monetyzacji i wydaniu.

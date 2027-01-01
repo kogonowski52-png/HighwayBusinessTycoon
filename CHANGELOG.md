@@ -1,5 +1,12 @@
 # Historia zmian
 
+## Etap 16 · feature/northpoint-parking-wash
+
+- Na parkingu Stacji Północ pojawiły się ażurowe zadaszenie, znak P, parkomat i lampki dostępności. Krzyż oznacza zamknięte miejsce, zieleń wolne, a bursztyn zarezerwowane. Miejsca otwierają się na poziomach 1, 15 i 44.
+- Kierowcy podchodzą do automatu i dotykają ekranu. Po rozliczeniu widać bilet i powrót do auta. Obsługa nie wymaga dodatkowego kliknięcia ani opłaty.
+- Myjnia z emaliowanym portalem i znakiem kropli zwilża auto, myje je szczotkami z pianą, spłukuje i osusza. Od poziomu 25 boczne dysze pracują niezależnie od portalu. W trybie ograniczonego ruchu stan pokazują lampki.
+- Odświeżono obie miniatury i obszary wyboru w grze.
+
 ## Etap 15 · feature/northpoint-overview
 
 - Na Stacji Północ każda z 11 placówek ma własny symbol. Kłódka oznacza brakujące warunki, młotek z ceną pozwala przejść do budowy, a zielona strzałka oznacza dostępne ulepszenie. Dotknięcie tabliczki otwiera szczegóły. Wydatek zatwierdza się w panelu.

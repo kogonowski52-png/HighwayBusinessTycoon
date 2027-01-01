@@ -1,6 +1,7 @@
 extends Node3D
 
 const Art = preload("res://scripts/art/visual_library.gd")
+const Finish = preload("res://scripts/art/north_finish.gd")
 const Routes = preload("res://data/economy/routes.gd")
 const Strings = preload("res://localization/strings.gd")
 const Station = preload("res://scripts/buildings/building_manager.gd")
@@ -34,16 +35,16 @@ const ANNEXES := {
 const ROOFS := {
 	"market": [Station.MARKET_AT, [Vector3(2.52, 3.07, 1.51), Vector3(-1.52, 3.51, 0.91),
 		Vector3(-1.26, 3.51, -0.87), Vector3(2.52, 3.07, -1.92), Vector3(0.58, 3.51, 0.81)]],
-	"wash": [WASH_AT, [Vector3(-2.31, 3.23, 1.87), Vector3(1.54, 3.22, 1.61),
-		Vector3(1.55, 3.23, 0.31), Vector3(-0.63, 3.39, -0.55), Vector3(-0.65, 3.39, 0.76)]],
+	"wash": [WASH_AT, [Vector3(-2.17, 4.01, 1.34), Vector3(1.54, 4.0, 1.61),
+		Vector3(1.55, 4.01, 0.31), Vector3(-1.36, 4.0, -1.42), Vector3(-0.65, 4.0, 0.46)]],
 	"restaurant": [KITCHEN_AT, [Vector3(-1.93, 3.02, 0.41), Vector3(0.14, 3.02, 0.27),
 		Vector3(1.63, 3.02, -1.09), Vector3(-0.53, 3.02, -1.42), Vector3(2.79, 3.02, 0.18)]],
 	"workshop": [WORKSHOP_AT, [Vector3(-2.81, 3.08, 0.74), Vector3(-1.42, 3.74, -0.54),
 		Vector3(1.10, 3.74, -0.50), Vector3(-1.51, 3.08, -1.98), Vector3(1.93, 3.08, 0.71)]],
 	"motel": [MOTEL_AT, [Vector3(-3.69, 4.32, 0.36), Vector3(-1.45, 4.32, 0.76),
 		Vector3(1.71, 4.49, -1.10), Vector3(-3.57, 4.32, -1.46), Vector3(2.47, 4.32, 0.70)]],
-	"parking": [PARKING_AT, [Vector3(-2.76, 2.36, -2.25), Vector3(-0.44, 2.36, -1.87),
-		Vector3(1.86, 2.36, -1.56), Vector3(-2.39, 2.36, -1.12), Vector3(2.93, 2.36, -2.54)]],
+	"parking": [PARKING_AT, [Vector3(-2.76, 2.64, -2.25), Vector3(-0.62, 2.618, -2.565),
+		Vector3(1.38, 2.626, -2.38), Vector3(-1.76, 2.636, -2.18), Vector3(2.93, 2.65, -2.54)]],
 	"truck": [TRUCK_AT, [Vector3(-2.77, 5.42, 1.81), Vector3(-2.32, 5.42, -1.63),
 		Vector3(2.16, 5.42, -1.78), Vector3(2.45, 5.42, 1.78), Vector3(2.90, 5.42, 4.57)]],
 	"tires": [TIRES_AT, [Vector3(-2.61, 3.18, 0.69), Vector3(-1.75, 3.18, -0.67),
@@ -70,8 +71,7 @@ var charge_links: Array[Node3D] = []
 
 func _ready() -> void:
 	Art.place(self, "architecture", "terrace")
-	var wash := Art.place(self, "architecture", "wash", WASH_AT)
-	Art.sign(wash, Vector3(0, 2.82, 2.926), "CURRENT WASH", 0.281, CREAM)
+	Finish.enamel(Art.place(self, "architecture", "wash_north", WASH_AT))
 	var kitchen := Art.place(self, "architecture", "restaurant", KITCHEN_AT)
 	Art.sign(kitchen, Vector3(0, 2.706, 1.767), "JUNIPER", 0.343, CREAM)
 	var workshop := Art.place(self, "architecture", "workshop", WORKSHOP_AT)
@@ -79,8 +79,14 @@ func _ready() -> void:
 	workshop_shutters = Art.place(self, "architecture", "workshop_shutter", WORKSHOP_AT)
 	var motel := Art.place(self, "architecture", "motel", MOTEL_AT)
 	Art.sign(motel, Vector3(4.14, 3.394, 2.320), "MOTEL", 0.224, CREAM)
-	var parking := Art.place(self, "architecture", "parking", PARKING_AT)
-	Art.sign(parking, Vector3(-3.9, 1.958, 1.973), "P", 0.538, CREAM)
+	var parking := Art.place(self, "architecture", "parking_north", PARKING_AT)
+	Finish.enamel(parking)
+	var contacts: Array[Transform3D] = [Finish.footprint(Vector3(-.743, .186, -2.16), 1.8, 1.3)]
+	for side in [-1, 1]:
+		contacts.append(Finish.footprint(Vector3(side * 3.268, .185, -2.404), 1.1, 1.06))
+	for index in 3:
+		contacts.append(Finish.footprint(Vector3(-1.84 + index * 1.87, .183, -1.34), 1.41, .532))
+	Finish.footprints(parking, contacts)
 	for at in [WASH_AT, KITCHEN_AT, WORKSHOP_AT, MOTEL_AT, PARKING_AT]:
 		Art.contact(self, at + Vector3(0, 0.013, 0.10), 8.7, 7.0)
 	var heavy := Art.place(self, "architecture", "truck_canopy", TRUCK_AT)
@@ -197,6 +203,9 @@ func roof_anchor(id: String, stage: int) -> Vector3:
 	var roof: Array = ROOFS[id]
 	return roof[0] + roof[1][stage]
 
+func roof_frame(id: String) -> Basis:
+	return Basis.from_scale(Vector3.ONE * .65) if id == "parking" else Basis.IDENTITY
+
 func update_roofs() -> void:
 	for id: String in ANNEXES:
 		var stage: int = roof_counts[id]
@@ -219,7 +228,7 @@ func update_roofs() -> void:
 		var group := roof_batches[stage]
 		group.instance_count = slots.size()
 		for id in slots:
-			group.set_instance_transform(slots[id], Transform3D(Basis.IDENTITY, roof_anchor(id, stage)))
+			group.set_instance_transform(slots[id], Transform3D(roof_frame(id), roof_anchor(id, stage)))
 
 func animate_install(id: String, previous_count: int) -> void:
 	if annexes.has(id) and roof_counts[id] > previous_count:
@@ -231,7 +240,7 @@ func animate_install(id: String, previous_count: int) -> void:
 			if slot >= 0:
 				var at := roof_anchor(id, stage) + Vector3.UP * (0.75 * weight)
 				var frame := Basis.from_scale(Vector3(1.0, 1.0 - weight * 0.18, 1.0))
-				roof_batches[stage].set_instance_transform(slot, Transform3D(frame, at))
+				roof_batches[stage].set_instance_transform(slot, Transform3D(roof_frame(id) * frame, at))
 		place_module.call(1.0)
 		lift.tween_method(place_module, 1.0, 0.0, 0.65)
 
@@ -247,7 +256,7 @@ func hose_anchor(visit: HbtVisit) -> Vector3:
 func roof_signs() -> void:
 	# Before opening, let the plaque point to the bare roof. Install the
 	# advertising props when the business opens, independently of zoom.
-	for id in ["restaurant", "workshop", "wash"]:
+	for id in ["restaurant", "workshop"]:
 		roof_ads[id] = Node3D.new()
 		add_child(roof_ads[id])
 	var cup := KITCHEN_AT + Vector3(-.2, 4.36, .51)
@@ -262,13 +271,6 @@ func roof_signs() -> void:
 		var a := i * TAU / 5
 		Kit.cylinder(roof_ads.workshop, wheel + Vector3(.39*cos(a), .39*sin(a), .28), .17, .17, .08,
 			Color("244568")).rotation.x = PI/2
-	for i in 3:
-		var bubble := SphereMesh.new()
-		bubble.radius = .49 - i*.094
-		bubble.height = bubble.radius * 2
-		bubble.radial_segments = 12
-		bubble.rings = 6
-		Kit.mesh(roof_ads.wash, bubble, WASH_AT + Vector3(-.9+i*.83, 3.6 + sin(i*2)*.34, 2.22), Color("7feaff"))
 	for i in 4:
 		var deck := MOTEL_AT + Vector3(-3.52 + i * 1.85, 2.32, 2.44)
 		Kit.box(self, deck, Vector3(1.72,.16,.85), CREAM)

@@ -5,6 +5,7 @@ const DURATIONS := {
 	"clean": 1.84, "repair": 1.48, "cash": 1.66, "carry": 1.05, "exit_car": 0.51,
 }
 
+static var parking_clips: AnimationLibrary
 static var shared: AnimationLibrary
 static var crew_clips: AnimationLibrary
 
@@ -13,33 +14,42 @@ static func library(skeleton: Skeleton3D) -> AnimationLibrary:
 		return shared
 	shared = AnimationLibrary.new()
 	for clip in DURATIONS:
-		var animation := Animation.new()
-		animation.length = DURATIONS[clip]
-		animation.loop_mode = Animation.LOOP_NONE if clip == "exit_car" else Animation.LOOP_LINEAR
-		var samples: Array[Dictionary] = []
-		for i in range(25):
-			samples.append(pose(clip, TAU * i / 24.0))
-		for bone in range(skeleton.get_bone_count()):
-			var name := skeleton.get_bone_name(bone)
-			var rest := skeleton.get_bone_rest(bone)
-			var bone_path := NodePath(".:" + name)
-			var rotation := animation.add_track(Animation.TYPE_ROTATION_3D)
-			animation.track_set_path(rotation, bone_path)
-			for i in range(samples.size()):
-				var angles: Vector3 = samples[i].get(name, Vector3.ZERO)
-				var key_time: float = animation.length * i / 24.0
-				animation.rotation_track_insert_key(rotation, key_time,
-					rest.basis.get_rotation_quaternion() * Quaternion.from_euler(angles * PI / 180.0))
-			if name == "pelvis":
-				var position := animation.add_track(Animation.TYPE_POSITION_3D)
-				animation.track_set_path(position, bone_path)
-				for i in range(samples.size()):
-					var bounce: float = samples[i].get("bounce", 0.0)
-					var balance: float = samples[i].get("balance", 0.0)
-					animation.position_track_insert_key(position, animation.length * i / 24.0,
-						rest.origin + Vector3(balance, bounce, 0))
-		shared.add_animation(clip, animation)
+		shared.add_animation(clip, make_clip(skeleton, clip, DURATIONS[clip]))
 	return shared
+
+static func parking_library(skeleton: Skeleton3D) -> AnimationLibrary:
+	if not parking_clips:
+		parking_clips = library(skeleton).duplicate()
+		parking_clips.add_animation("meter", make_clip(skeleton,"meter", 1.0))
+	return parking_clips
+
+static func make_clip(skeleton: Skeleton3D, clip: String, duration: float) -> Animation:
+	var animation := Animation.new()
+	animation.length = duration
+	animation.loop_mode = Animation.LOOP_NONE if clip in ["exit_car","meter"] else Animation.LOOP_LINEAR
+	var samples: Array[Dictionary] = []
+	for i in range(25):
+		samples.append(pose(clip, TAU * i / 24.0))
+	for bone in range(skeleton.get_bone_count()):
+		var name := skeleton.get_bone_name(bone)
+		var rest := skeleton.get_bone_rest(bone)
+		var bone_path := NodePath(".:" + name)
+		var rotation := animation.add_track(Animation.TYPE_ROTATION_3D)
+		animation.track_set_path(rotation, bone_path)
+		for i in range(samples.size()):
+			var angles: Vector3 = samples[i].get(name, Vector3.ZERO)
+			var key_time: float = animation.length * i / 24.0
+			animation.rotation_track_insert_key(rotation, key_time,
+				rest.basis.get_rotation_quaternion() * Quaternion.from_euler(angles * PI / 180.0))
+		if name == "pelvis":
+			var position := animation.add_track(Animation.TYPE_POSITION_3D)
+			animation.track_set_path(position, bone_path)
+			for i in range(samples.size()):
+				var bounce: float = samples[i].get("bounce", 0.0)
+				var balance: float = samples[i].get("balance", 0.0)
+				animation.position_track_insert_key(position, animation.length * i / 24.0,
+					rest.origin + Vector3(balance, bounce, 0))
+	return animation
 
 # The attendant keeps an eye on the pump display while holding the same grip.
 static func attendant_library(skeleton: Skeleton3D) -> AnimationLibrary:
@@ -90,6 +100,17 @@ static func pose(clip: String, phase: float) -> Dictionary:
 			angles["spine"] = Vector3(4.0, 2.0 * wave, 1.8 * wave)
 		return angles
 	match clip:
+		"meter":
+			var u := phase / TAU
+			var reach := smoothstep(.075, .412, u) * (1.0 - smoothstep(.555, .864, u))
+			var tap := smoothstep(.35, .47, u) * (1.0 - smoothstep(.51, .61, u))
+			angles.spine = Vector3(3 + 8 * reach, -6 * reach, 3 * reach)
+			angles.head = Vector3(6 + 9 * reach, 19, -4 * reach)
+			angles.arm_l = Vector3(-5 - 58 * reach - 9 * tap, -8 * reach, 4)
+			angles.elbow_l = Vector3(-9 - 35 * reach + 12 * tap, 0, 0)
+			angles.hand_l = Vector3(16 * reach, 0, 0)
+			angles.arm_r = Vector3(10 * reach, 0, -6)
+			angles.balance = .047 * reach
 		"exit_car":
 			var lift := smoothstep(0.0, 4.8, phase)
 			var remaining := 1.0 - lift

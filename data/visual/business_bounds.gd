@@ -4,8 +4,8 @@ extends RefCounted
 const BOXES := {
 	"north_fuel": AABB(Vector3(-3.235, 0.000, -1.320), Vector3(6.471, 3.679, 2.682)),
 	"north_market": AABB(Vector3(-3.940, 0.000, -2.695), Vector3(7.880, 4.238, 6.098)),
-	"north_parking": AABB(Vector3(-4.260, 0.000, -3.040), Vector3(8.445, 2.367, 6.075)),
-	"north_wash": AABB(Vector3(-3.220, 0.000, -3.165), Vector3(6.440, 4.114, 6.510)),
+	"north_parking": AABB(Vector3(-4.184, 0.000, -3.202), Vector3(7.934, 2.662, 6.257)),
+	"north_wash": AABB(Vector3(-3.043, -0.040, -3.015), Vector3(6.345, 4.624, 7.319)),
 	"north_truck": AABB(Vector3(-4.320, 0.000, -5.540), Vector3(8.640, 5.976, 11.125)),
 	"north_workshop": AABB(Vector3(-3.775, 0.000, -3.040), Vector3(7.550, 4.434, 6.380)),
 	"north_restaurant": AABB(Vector3(-3.955, 0.000, -2.925), Vector3(8.048, 3.620, 6.215)),

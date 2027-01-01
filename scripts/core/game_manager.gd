@@ -158,6 +158,9 @@ func _ready() -> void:
 	add_child(traffic)
 	traffic.sighting.connect(on_sighting)
 	traffic.start(economy, int(Time.get_ticks_usec()) if seed_override < 0 else seed_override, routes)
+	if venue_activity:
+		venue_activity.bind_services(traffic.dispatch,effects)
+		crew.meter = venue_activity.meter
 	crew.routes = routes
 	add_child(crew)
 	driver.north_guest = economy.district == "north"
@@ -464,11 +467,13 @@ func update_scene(delta: float) -> void:
 		effects.set_hose(false, Vector3.ZERO)
 	if Regions.FRONTIERS.has(economy.district):
 		effects.set_activity(campus.active_job("wash", traffic.dispatch), campus.active_job("repair", traffic.dispatch))
+	elif venue_activity != null:
+		effects.set_workshop(traffic.dispatch.first_at("workshop", Phase.WORKING))
 	else:
 		effects.set_activity(traffic.dispatch.first_at("wash", Phase.WORKING), traffic.dispatch.first_at("workshop", Phase.WORKING))
 	campus.update_chargers(traffic.dispatch)
 	if venue_activity != null:
-		venue_activity.service_activity(traffic.dispatch, delta)
+		venue_activity.service_activity(traffic.dispatch, traffic.vehicles, effects, camera.size, delta)
 		venue_activity.move_delivery(delta)
 	weather.follow(camera_rig.focus)
 	var road_car: HbtVisit

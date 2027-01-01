@@ -4,8 +4,8 @@ extends SceneTree
 const Art = preload("res://scripts/art/visual_library.gd")
 const Station = preload("res://scripts/buildings/building_manager.gd")
 const Atlas = preload("res://data/world/atlas.gd")
-const NORTH_MODELS := {"fuel": "canopy_rehab", "market": "market", "wash": "wash", "restaurant": "restaurant",
-	"workshop": "workshop", "motel": "motel", "parking": "parking", "truck": "truck_canopy",
+const NORTH_MODELS := {"fuel": "canopy_rehab", "market": "market", "wash": "wash_north", "restaurant": "restaurant",
+	"workshop": "workshop", "motel": "motel", "parking": "parking_north", "truck": "truck_canopy",
 	"tires": "tire_shop", "charge": "ev_lounge", "truck_park": "freight_office"}
 
 func _initialize() -> void:
@@ -85,6 +85,9 @@ func render_all() -> void:
 			# The detachable front is artwork only. Keep its projection out of the tap bounds.
 			if district == "north" and site == "market":
 				Station.dress_market(model)
+			if district == "north" and site == "wash":
+				for side in [-1, 1]:
+					Art.place(model, "architecture", "wash_silk", Vector3(side * 1.602, 1.549, .806))
 			lens.size = maxf(1.2, bounds.size.length() * 1.045)
 			lens.position = bounds.get_center() + Vector3(9.4, 8.7, 14.5)
 			lens.look_at(bounds.get_center())

@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+12 graj Graj
+World 527 at (64, 64) tier 2 spawning true scale 1.0
+539 tankuj Tankuj
+592 ulepsz Ulepsz · 155 zł
+613 misje Misje
+632 pierwsza Odbierz
+649 druga Odbierz
+660 powrot Zamknij
+673 ekipa Ekipa
+694 zatrudnij Zatrudnij · 90 zł
+752 utarg Kasa · Odbierz 50 zł
+839 kolejny utarg Kasa · Odbierz 50 zł
+866 buduj Buduj
+891 sklep Wybuduj – 110 zł
+Checks { &"ready": true, &"payment": true, &"upgrade": true, &"rewards": true, &"employee": true, &"till": true }
+Full shift true frame 938 stage 16 shots {  }
