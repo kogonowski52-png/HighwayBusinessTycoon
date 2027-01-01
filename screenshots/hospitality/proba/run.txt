@@ -1,0 +1,63 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+restaurant gate 3 45 2850 capacity [1, 19]
+Hand offset restaurant 0 0.08475114405155 #2 work=7.3
+sale 2 restaurant 0 worker=-1 value=570
+restaurant level=18 capacity=1
+restaurant level=19 capacity=2
+Hand offset restaurant 0 0.07483093440533 #3 work=4.37840195239997
+Hand offset restaurant 1 0.07482991367579 #4 work=4.37840195239997
+sale 3 restaurant 0 worker=-1 value=5113
+sale 4 restaurant 1 worker=-1 value=5113
+Hand offset restaurant 0 0.08160001039505 #5 work=2.48068099286117
+sale 5 restaurant 0 worker=0 value=6595
+motel gate 3 65 5400 capacity [1, 20, 50]
+grips (-0.05, 0.0, -0.054) (0.08534, -0.049325, 0.075129)
+Hand offset motel 0 0.12393645197153 #7 work=8.5
+sale 7 motel 0 worker=-1 value=925
+motel level=19 capacity=1
+motel level=20 capacity=2
+motel level=49 capacity=2
+motel level=50 capacity=3
+grips (-0.05, 0.0, -0.054) (0.079822, -0.041305, 0.076329)
+Hand offset motel 0 0.11791422963142 #8 work=3.65
+grips (-0.05, 0.0, -0.054) (0.07982, -0.041305, 0.076327)
+Hand offset motel 1 0.1179117411375 #9 work=3.65
+grips (-0.05, 0.0, -0.054) (0.079821, -0.041305, 0.076327)
+Hand offset motel 2 0.11791234463453 #10 work=3.65
+sale 8 motel 0 worker=-1 value=367426
+sale 9 motel 1 worker=-1 value=367426
+sale 10 motel 2 worker=-1 value=367426
+grips (-0.05, 0.0, -0.054) (0.077618, -0.0382, 0.076678)
+Hand offset motel 0 0.1155998930335 #11 work=2.06798866855524
+sale 11 motel 0 worker=0 value=473979
+grips (-0.05, 0.0, -0.054) (0.077174, -0.037591, 0.076734)
+Hand offset motel 0 0.11513896286488 #2 work=2.06576489897561
+Hand offset restaurant 0 0.08086699992418 #6 work=2.47801344297921
+Hand offset restaurant 1 0.07414089143276 #7 work=2.47535162392581
+grips (-0.05, 0.0, -0.054) (0.07674, -0.036994, 0.076789)
+Hand offset motel 0 0.11469157785177 #8 work=2.06354590682949
+grips (-0.05, 0.0, -0.054) (0.079099, -0.040279, 0.076451)
+Hand offset motel 1 0.11714868992567 #9 work=2.06133167673801
+Hand offset restaurant 0 0.07943993806839 #10 work=2.47269551725305
+grips (-0.05, 0.0, -0.054) (0.075885, -0.03584, 0.076878)
+Hand offset motel 0 0.11381191760302 #11 work=2.05912219338824
+Hand offset restaurant 0 0.0787466391921 #13 work=2.47004510459211
+Hand offset restaurant 1 0.07524693012238 #14 work=2.46740036765284
+grips (-0.05, 0.0, -0.054) (0.075463, -0.035282, 0.076913)
+Hand offset motel 0 0.11338049918413 #15 work=2.05691744153283
+grips (-0.05, 0.0, -0.054) (0.075049, -0.034739, 0.076946)
+Hand offset motel 0 0.11295978724957 #18 work=2.05471740598964
+Hand offset restaurant 0 0.07739662379026 #22 work=2.46476128822336
+grips (-0.05, 0.0, -0.054) (0.07464, -0.034208, 0.07697)
+Hand offset motel 0 0.11254235357046 #24 work=2.05252207164146
+Hand offset restaurant 0 0.07674038410187 #25 work=2.46212784816958
+grips (-0.05, 0.0, -0.054) (0.074234, -0.033692, 0.076992)
+Hand offset motel 0 0.11213222891092 #26 work=2.05033142343557
+Natural demand 180s admitted 32 departed 25 abandoned 0 recovered 0
+Natural restaurant 7
+Natural motel 8
+Northpoint hospitality: 174/174 passed

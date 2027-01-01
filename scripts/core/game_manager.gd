@@ -161,6 +161,8 @@ func _ready() -> void:
 	if venue_activity:
 		venue_activity.bind_services(traffic.dispatch,effects)
 		crew.meter = venue_activity.meter
+		traffic.dispatch.started.connect(crew.begin.bind(economy))
+		traffic.dispatch.removed.connect(crew.release_visit)
 	crew.routes = routes
 	add_child(crew)
 	driver.north_guest = economy.district == "north"
@@ -338,6 +340,12 @@ func frame_camera() -> void:
 			var center := Vector3(2.10, 1.75, 1.91) if close else Vector3(-1, 1.3, .24)
 			center += (basis.y * (upper - lower) + basis.x * (inset.z - inset.x)) * (.5 * width / viewport_size.x)
 			camera_rig.frame(center, offset, width, not mounted or not motion_enabled())
+		elif selected in ["restaurant","motel"]:
+			var diner := selected == "restaurant"
+			var width := (9.13 if diner else 11.6) * maxf(1.0, aspect * 1.51)
+			var offset := Vector3(-4.6,8.75,25) if diner else Vector3(1.6,12.25,25)
+			var point := Vector3(-16.29,2.1,-7.41) if diner else Vector3(-7.66,2.15,-15.55)
+			camera_rig.frame(point - Basis.looking_at(-offset).y * width * .217, offset, width, not mounted or not motion_enabled())
 		elif selected == "tires":
 			camera_rig.frame(Campus.TIRES_AT + Vector3(0.4, 0.95, 1.1), Vector3(-5.8, 8.5, 8.0),
 				maxf(17.2, aspect * 24.0), not mounted or not motion_enabled())
@@ -473,6 +481,13 @@ func update_scene(delta: float) -> void:
 		effects.set_activity(traffic.dispatch.first_at("wash", Phase.WORKING), traffic.dispatch.first_at("workshop", Phase.WORKING))
 	campus.update_chargers(traffic.dispatch)
 	if venue_activity != null:
+		# Only retract foreground scenery when actually looking at the terrace.
+		var terrace := selected == "restaurant" and camera.size < 14.0 and not overview \
+			and camera_rig.focus.distance_to(Campus.KITCHEN_AT) < 6.2
+		campus.show_terrace(terrace)
+		landscape.west_span.visible = not (selected=="motel" and camera.size < 16 and not overview
+			and camera_rig.focus.distance_to(Campus.MOTEL_AT) < 6.8)
+		venue_activity.meter.visible = not terrace
 		venue_activity.service_activity(traffic.dispatch, traffic.vehicles, effects, camera.size, delta)
 		venue_activity.move_delivery(delta)
 	weather.follow(camera_rig.focus)

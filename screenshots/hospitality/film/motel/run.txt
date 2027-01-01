@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 24 FPS...
+0 motel APPROACH coast 0 (-11.99126, 0.0, 1.15896)
+52 motel READY coast 0 (-9.68, 0.0, -8.11)
+77 motel WORKING coast 0 (-9.68, 0.0, -8.11)
+328 motel EXIT_WAIT coast 0 (-9.68, 0.0, -8.11)
+400 motel DEPART coast 0 (-9.68, 0.0, -8.11)
+Frames from approach 458 HUD at 53 paid true
+Northpoint: 8/8 passed
+--------------------------------------------------------------------------------
+Done recording movie at path: /workspace/scratch/17/motel.avi
+463 frames at 24 FPS (movie length: 00:00:19:07), recorded in 00:02:20 (13% of real-time speed).
+CPU render time: 110.04 seconds (average: 237.66 ms/frame)
+GPU render time: 108.82 seconds (average: 235.03 ms/frame)
+Encoding time: 5.83 seconds (average: 12.59 ms/frame)
+--------------------------------------------------------------------------------
+[STREAM]
+codec_name=h264
+width=486
+height=864
+r_frame_rate=24/1
+duration=19.083333
+nb_frames=458
+[/STREAM]

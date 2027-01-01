@@ -72,6 +72,8 @@ godot --headless --path . --script tests/fleet_profile.gd
 python -m unittest discover -s backend/play
 ```
 
+[Stacja Północ · restauracja JUNIPER i motel](screenshots/hospitality/README.md) pokazuje etap 17, w tym podanie posiłku, przekazanie klucza, pełne obłożenie obu lokali, testy i pomiary. Wybierz lokal, by zobaczyć stanowiska obsługi. Po dotknięciu **Obsłuż** gość kończy podejście i odbiera zamówienie lub klucz. Po zatrudnieniu personelu obsługa odbywa się automatycznie.
+
 [Stacja Północ · parking i myjnia](screenshots/services/README.md) zawiera filmy z etapu 16, pary zrzutów, zapis ruchu wielu pojazdów i pomiary. Zielona lampka na parkingu oznacza wolne miejsce, bursztynowa trwałą rezerwację do zwolnienia miejsca przez auto, a krzyż niedostępność. W myjni turkusowe lampy oznaczają trwające mycie.
 
 [Stacja Północ · panorama i wybór kolejnego biznesu](screenshots/overview/README.md) pokazuje etap 15. Po otwarciu sklepu oddal kamerę dwoma palcami. Dotknij tabliczki, aby sprawdzić wymagania. Kłódka oznacza zamknięty obiekt, młotek z ceną dostępną budowę, a strzałka dostępne ulepszenie. Zakup potwierdź w panelu.

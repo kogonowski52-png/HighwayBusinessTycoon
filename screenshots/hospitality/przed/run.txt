@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+restaurant-locked []
+restaurant-walking [["restaurant", 0, 2, "sprint", 0, 3, 0.0, "(-21.55, 0.0, -5.82)", 1.573, false]]
+restaurant-service [["restaurant", 0, 2, "sprint", 0, 4, 0.71535296446751, "(-21.55, 0.0, -5.82)", 5.38870310783386, false]]
+restaurant-close [["restaurant", 0, 2, "sprint", 0, 4, 0.71535296446751, "(-21.55, 0.0, -5.82)", 5.38870310783386, false]]
+restaurant-player [["restaurant", 0, 2, "sprint", 0, 4, 0.71535296446751, "(-21.55, 0.0, -5.82)", 5.38870310783386, false]]
+restaurant-evening [["restaurant", 0, 2, "sprint", 0, 4, 0.71535296446751, "(-21.55, 0.0, -5.82)", 5.38870310783386, false]]
+restaurant-night [["restaurant", 0, 2, "sprint", 0, 4, 0.71535296446751, "(-21.55, 0.0, -5.82)", 5.38870310783386, false]]
+restaurant-rain [["restaurant", 0, 2, "sprint", 0, 4, 0.71535296446751, "(-21.55, 0.0, -5.82)", 5.38870310783386, false]]
+restaurant-return [["restaurant", 0, 2, "sprint", 0, 5, 0.0, "(-21.55, 0.0, -5.82)", 4.42070310783386, true]]
+motel-locked []
+motel-walking [["motel", 0, 3, "coast", 0, 3, 0.0, "(-9.68, 0.0, -8.11)", 1.573, false]]
+motel-service [["motel", 0, 3, "coast", 0, 4, 0.72928807383062, "(-9.68, 0.0, -8.11)", 7.21760666370392, false]]
+motel-close [["motel", 0, 3, "coast", 0, 4, 0.72928807383062, "(-9.68, 0.0, -8.11)", 7.21760666370392, false]]
+motel-player [["motel", 0, 3, "coast", 0, 4, 0.72928807383062, "(-9.68, 0.0, -8.11)", 7.21760666370392, false]]
+motel-evening [["motel", 0, 3, "coast", 0, 4, 0.72928807383062, "(-9.68, 0.0, -8.11)", 7.21760666370392, false]]
+motel-night [["motel", 0, 3, "coast", 0, 4, 0.72928807383062, "(-9.68, 0.0, -8.11)", 7.21760666370392, false]]
+motel-rain [["motel", 0, 3, "coast", 0, 4, 0.72928807383062, "(-9.68, 0.0, -8.11)", 7.21760666370392, false]]
+motel-return [["motel", 0, 3, "coast", 0, 5, 0.0, "(-9.68, 0.0, -8.11)", 6.24960666370391, true]]
+parking-full [["parking", 0, 4, "sprint", 1, 4, 0.44444444444444, "(-18.38, 0.177, -0.55)", 2.41007208824158, false], ["parking", 1, 5, "loop", 1, 3, 0.0, "(-16.51, 0.177, -0.55)", 2.54007315635681, false], ["parking", 2, 6, "pine", 0, 3, 0.0, "(-14.64, 0.177, -0.55)", 4.41007304191589, false]]
+restaurant-full [["parking", 1, 5, "loop", 1, 3, 0.0, "(-16.51, 0.177, -0.55)", 2.54007315635681, false], ["parking", 2, 6, "pine", 0, 3, 0.0, "(-14.64, 0.177, -0.55)", 4.41007304191589, false], ["restaurant", 0, 7, "sprint", 0, 4, 0.63950272963523, "(-21.55, 0.0, -5.82)", 5.38870310783386, false], ["restaurant", 1, 8, "loop", 0, 4, 0.61666334643397, "(-24.42, 0.0, -5.82)", 8.2585461139679, false]]
+motel-full [["motel", 0, 9, "sprint", 1, 4, 0.63013698630137, "(-9.68, 0.0, -8.11)", 7.21760666370392, false], ["motel", 1, 10, "loop", 1, 4, 0.6027397260274, "(-7.12, 0.0, -8.11)", 9.77760756015778, false], ["motel", 2, 11, "pine", 0, 4, 0.57534246575342, "(-4.53, 0.0, -8.11)", 12.3676072359085, false]]
+wide [["motel", 0, 9, "sprint", 1, 4, 0.63013698630137, "(-9.68, 0.0, -8.11)", 7.21760666370392, false], ["motel", 1, 10, "loop", 1, 4, 0.6027397260274, "(-7.12, 0.0, -8.11)", 9.77760756015778, false], ["motel", 2, 11, "pine", 0, 4, 0.57534246575342, "(-4.53, 0.0, -8.11)", 12.3676072359085, false]]
+tall [["motel", 0, 9, "sprint", 1, 4, 0.63013698630137, "(-9.68, 0.0, -8.11)", 7.21760666370392, false], ["motel", 1, 10, "loop", 1, 4, 0.6027397260274, "(-7.12, 0.0, -8.11)", 9.77760756015778, false], ["motel", 2, 11, "pine", 0, 4, 0.57534246575342, "(-4.53, 0.0, -8.11)", 12.3676072359085, false]]
+reduced [["motel", 0, 9, "sprint", 1, 4, 0.64383561643835, "(-9.68, 0.0, -8.11)", 7.21760666370392, false], ["motel", 1, 10, "loop", 1, 4, 0.61643835616438, "(-7.12, 0.0, -8.11)", 9.77760756015778, false], ["motel", 2, 11, "pine", 0, 4, 0.58904109589041, "(-4.53, 0.0, -8.11)", 12.3676072359085, false]]
+Northpoint: 62/62 passed

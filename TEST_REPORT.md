@@ -1,5 +1,30 @@
 # Raport testów
 
+## Etap 17 · restauracja i motel w Stacji Północ
+
+[Porównania i filmy](screenshots/hospitality/README.md) · [Dziennik kontroli](screenshots/hospitality/testy.txt) · [Dane z trzech par](screenshots/hospitality/profil/wyniki.csv)
+
+- Import w Godocie 4.7.2 zakończył się bez błędów. W pierwszej serii z README zaliczono 25 z 26 poleceń Godota. Test kariery wykrył brak informacji o zadaniu przy proceduralnej animacji pracownika. Po przywróceniu identyfikatora bieżącego zadania ponowny przebieg `career_window` zaliczył 46/46 i wszystkie 26 zestawów ma wynik pozytywny. Zaliczone także 6 dodatkowych zestawów bez okna, 15 testów zaplecza i 5 kontroli zapisu beta.2.
+- Pełna pierwsza zmiana doszła do etapu 16 samouczka w klatce 1606. Z oknem zaliczono 153/153 kontrole pierwszej zmiany, 183/183 parkingu i myjni, 149/149 gestów panoramy, 23/23 ujęcia i kontrole panoramy, 65/65 prób dotyku oraz 33/33 testy akceptacyjne Stacji Północ.
+- Restauracja i motel zaliczyły 174/174 kontrole obsługi i 17/17 prób dodatkowych. Pierwsze ustawienie klientów motelu pozostawiało około 0,21 m między środkiem dłoni a kluczem. Po korekcie największa zmierzona przy wejściu w fazę wspólnego chwytu odległość wyniosła 0,124 m. W restauracji największa odległość środka dłoni od punktu chwytu wyniosła 0,085 m. To miary punktów szkieletu, a nie odległości między powierzchniami modeli. Równoległy przejazd do warsztatu i motelu korzystał z oryginalnej blokady drogi. Pomiar powtórzono po dostosowaniu testu do zajętego wjazdu.
+- Sprawdzono język polski i angielski, ekrany 9 na 16 i 9 na 20, dzień, deszcz, zmierzch, noc, ograniczony ruch i powrót z panoramy. Profile oraz dzienniki pracy są w galerii. W 34 parach zrzutów stan symulacji jest zgodny. Domyślna kamera zmieniła się celowo, w pozostałych 30 parach odpowiadają sobie także kamery.
+- Podczas równoległego uruchamiania prób sterownik GLES3 zgłosił błąd odczytu pamięci podręcznej shadera. Osobny przebieg z nowym katalogiem użytkownika zakończył się wynikiem 153/153 bez tego błędu. Eksporter Blendera zgłosił niedostępność opcjonalnej biblioteki Draco. Modele GLB wyeksportowano bez kompresji Draco.
+- Przy `--quit-after 60` z `--audio-driver Dummy` sprawdzono oddzielnie znane ostrzeżenie Ogg z poprzedniego etapu. Tym razem nie wystąpiło ani w bazie, ani w etapie 17. Obie wersje zgłosiły niedostępność VSync w Xvfb. Muzyka menu pozostała bez zmian.
+
+### Pomiar zatrzymanej sceny
+
+Poniżej p95 w ms, mediana wywołań rysowania i pamięć statyczna w MiB. Profil 1, 540 × 960, skala 0,88, 10 klatek rozgrzewki, 40 próbek, Mesa llvmpipe. [Osobne pomiary w ruchu i z wyłączeniem fasad lub postaci](screenshots/hospitality/README.md#wydajność) pokazują duży rozrzut. Nie mierzono wydajności na telefonie.
+
+| Scena | Etap | p95 · 1 | p95 · 2 | p95 · 3 | Mediana p95 | Rysowania | MiB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Panorama | 16 | 342,215 | 421,841 | 323,767 | 342,215 | 569 | 93,19 |
+| Panorama | 17 | 529,463 | 400,510 | 490,740 | 490,740 | 523 | 93,37 |
+| Parking 3/3 | 16 | 282,240 | 316,541 | 297,305 | 297,305 | 246 | 92,56 |
+| Parking 3/3 | 17 | 351,390 | 286,582 | 284,658 | 286,582 | 236 | 92,75 |
+| JUNIPER 2/2 | 16 | 230,327 | 371,857 | 316,612 | 316,612 | 279 | 92,88 |
+| JUNIPER 2/2 | 17 | 309,081 | 379,489 | 340,166 | 340,166 | 244 | 93,05 |
+| Motel 3/3 | 16 | 365,930 | 384,786 | 329,641 | 365,930 | 372 | 93,19 |
+| Motel 3/3 | 17 | 494,876 | 328,900 | 447,380 | 447,380 | 320 | 93,36 |
 ## Etap 16 · parking i myjnia Stacji Północ
 
 [Porównania i filmy](screenshots/services/README.md) · [Testy](screenshots/services/testy.txt) · [Próba wielu stanowisk](screenshots/services/proba/reservations.csv) · [Dane z przebiegów](screenshots/services/profil/wyniki.csv)

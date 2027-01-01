@@ -12,6 +12,7 @@ const ROLE_PROPS := {"driver": "Nozzle", "attendant": "Nozzle", "wash_worker": "
 
 @export var role := "driver"
 
+var costume := ""
 var north_guest := false
 var north_attendant := false
 var skeleton: Skeleton3D
@@ -28,11 +29,11 @@ var marking := ""
 
 func _ready() -> void:
 	var model := "driver_north" if north_guest else "attendant_north" if north_attendant else role
-	var visual := Art.place(self, "characters", model)
+	var visual := Art.place(self, "characters", costume if not costume.is_empty() else model)
 	visual.scale = Vector3(1.055, 1.095, 1.055)
-	if north_guest or north_attendant:
+	if north_guest or north_attendant or not costume.is_empty():
 		Finish.enamel(visual)
-		visual.scale = Vector3(1.13, .933, 1.13)
+		visual.scale = Vector3(1.13, .933, 1.13) if costume.is_empty() else Vector3.ONE
 		Finish.footprints(self, [
 			Finish.footprint(Vector3(.10,.027,-.03), 1.63, 1.12),
 			Finish.footprint(Vector3(-.17,.025,.09), .65, .95),
@@ -49,6 +50,10 @@ func _ready() -> void:
 		clips = Clips.parking_library(skeleton)
 	animation.add_animation_library("", clips)
 	var tool: String = ROLE_PROPS.get(role, "Clipboard" if Managers.ROSTER.has(role) else "")
+	if not costume.is_empty():
+		animation.active = false
+		set_process(false)
+		return
 	if not tool.is_empty():
 		attach_prop(tool)
 	play("idle")

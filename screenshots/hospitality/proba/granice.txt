@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Pose-only floor restaurant 650 ms, exchanges 1
+Pose-only floor motel 650 ms, exchanges 1
+Driveway { 2: true, 3: true } exits { 2: true, 3: true } recovered 0
+Northpoint: 17/17 passed

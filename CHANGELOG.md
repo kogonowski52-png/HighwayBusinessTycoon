@@ -1,5 +1,12 @@
 # Historia zmian
 
+## Etap 17 · feature/northpoint-diner-motel
+
+- Stacja Północ dostała nową restaurację JUNIPER i dwukondygnacyjny motel z otwartym okienkiem recepcji. Po zakupie restauracji na dachu pojawia się kubek.
+- Widać, jak obsługa wita klienta, przynosi posiłek i przekazuje tacę. W motelu gość przychodzi z walizką i odbiera klucz. Równoczesne wizyty mają osobne miejsca i rekwizyty.
+- Zmieniono lokalne kadry obu usług, miniatury w katalogu i obszary wyboru. Po powrocie do panoramy znów widać elementy pierwszego planu.
+- Zachowano reguły budowy, czasy usług, rozliczenia i zapis. Zmiany dotyczą Stacji Północ.
+
 ## Etap 16 · feature/northpoint-parking-wash
 
 - Na parkingu Stacji Północ pojawiły się ażurowe zadaszenie, znak P, parkomat i lampki dostępności. Krzyż oznacza zamknięte miejsce, zieleń wolne, a bursztyn zarezerwowane. Miejsca otwierają się na poziomach 1, 15 i 44.

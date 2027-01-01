@@ -1,5 +1,11 @@
 # Licencje zasobów
 
+## Etap 17 · JUNIPER i motel nad stawem
+
+Modele Stacji Północ `restaurant_north`, `motel_north`, `juniper_cup`, `meal`, `key_fob` i `suitcase` powstały z autorskiego skryptu Blendera `tools/art/hospitality.py`. Generator wykorzystuje też geometrię projektu z `courtyard.py` do widoku parkingu z tarasu oraz z `overview.py` do wspólnego modelu `terrace`. Napisy na budynkach wykorzystują krój Open Sans ExtraBold z projektu. [Licencja fontu](assets/fonts/LICENSE-Open-Sans.txt).
+
+Cztery stroje i fryzury w `hosts.py` rozwijają postacie, szkielet i paletę z `characters.py`. Miniatury wygenerowano z modeli w Godocie. Zrzuty i nieme nagrania w `screenshots/hospitality` pochodzą z gry. Dwie ilustracje koncepcyjne od użytkownika posłużyły do analizy i prywatnego zestawienia. Nie są dołączone do kodu ani do zasobów gry.
+
 ## Etap 16 · parking i myjnia Stacji Północ
 
 Modele `parking_north.glb`, `wash_north.glb` oraz `wash_silk.glb` powstały w Blenderze z autorskiego generatora `tools/art/courtyard.py`. Wspólny `terrace.glb` pochodzi z `tools/art/overview.py`. Miniatury `north_parking.png` i `north_wash.png` wyrenderowano z modeli w Godocie. Gest kierowcy wykorzystuje istniejący szkielet i model `driver_north`. Autorskie shadery `north_spray`, `north_suds` i `north_bubble` tworzą efekty bez zewnętrznych tekstur.

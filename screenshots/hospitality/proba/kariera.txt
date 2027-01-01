@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Career map viewport: 0 draws, 0 primitives
+Career playthrough: 46/46 passed

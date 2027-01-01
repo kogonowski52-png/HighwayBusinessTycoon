@@ -27,7 +27,10 @@ var oil_marks: ShaderMaterial
 var woods := Node3D.new()
 var grove := Node3D.new()
 
+var west_span := Node3D.new()
+
 func _ready() -> void:
+	add_child(west_span)
 	rng.seed = 174126
 	grove.name = "LakesideGrove"
 	add_child(grove)
@@ -187,7 +190,7 @@ func furniture() -> void:
 	var wire_point := Vector3(-22.0, 0.0, -10.62)
 	for i in range(4):
 		var next := Vector3(-22.0 + i * 13.65, 0.0, -10.62)
-		Art.place(self, "landscape", "pole", next)
+		Art.place(west_span if i == 1 else self, "landscape", "pole", next)
 		# Underground crossing between the two rear poles.
 		if i == 1 or i == 3:
 			for dz in [-0.54, 0.43]:
@@ -206,7 +209,9 @@ func furniture() -> void:
 	cable.bottom_radius = 0.019
 	cable.radial_segments = 6
 	cable.rings = 0
-	batch(cable, wires, Kit.material(Color("#465a4f")), false)
+	var insulator := Kit.material(Color("#465a4f"))
+	Batch.instances(west_span,cable,wires.slice(0,10),insulator,GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+	batch(cable,wires.slice(10),insulator,false)
 
 func forecourt_wear() -> void:
 	oil_marks = ShaderMaterial.new()
@@ -281,7 +286,7 @@ func planting() -> void:
 			Vector3(-22.4, 0, -8.9), Vector3(8.68, 0, 16.42), Vector3(-0.32, 0, -15.55),
 			Vector3(20.72, 0, -12.58), Vector3(-17.52, 0, -16.10), Vector3(15.51, 0, -17.66)],
 		"Spruce": [Vector3(-3.43, 0, -8.37), Vector3(9.27, 0, -7.40),
-			Vector3(-9.42, 0, -14.44), Vector3(-20.96, 0, 3.32), Vector3(17.32, 0, 2.3),
+			Vector3(-13.49, 0, -16.03), Vector3(-20.96, 0, 3.32), Vector3(17.32, 0, 2.3),
 			Vector3(1.14, 0, 17.10), Vector3(4.44, 0, 19.93), Vector3(1.39, 0, -14.52), Vector3(2.64, 0, -16.78), Vector3(-2.87, 0, -19.01)],
 		"hedge": [Vector3(-9.53, 0, -6.93), Vector3(-9.44, 0, -2.23),
 			Vector3(8.25, 0, -1.64), Vector3(9.77, 0, 1.5), Vector3(9.93, 0, 4.83),

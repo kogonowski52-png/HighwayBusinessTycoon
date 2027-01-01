@@ -349,7 +349,7 @@ def generate_expansion(root):
         export(folder / f"{role.key}.glb")
 
 
-def north_driver(employee=False):
+def north_driver(employee=False, costume=""):
     """Northpoint guest and attendant on the shared Biped rig."""
     m = Model()
     skin, cheek, hair = "ffbf87", "f58762", "572924"
@@ -362,6 +362,8 @@ def north_driver(employee=False):
     def trim(bone, curve, radius, tint):
         m.pipe(curve, radius, tint, sides=9, bone=bone)
 
+    if costume in ("juniper_host", "motel_host"):
+        jacket, rib = "117978" if costume == "juniper_host" else "154957", cream
     if employee:
         skin, cheek, hair = "f1a365", "e76e46", "73321b"
         uniform(m, part, trim, skin, cream)
@@ -380,13 +382,14 @@ def north_driver(employee=False):
             part(foot,(x,.146,.066),(.162,.11,.244),"167681",18)
             part(foot,(x,.127,.216),(.142,.075,.119),cream)
             trim(foot,[(x-.068,.235,.133),(x,.248,.142),(x+.068,.235,.133)],.017,cream)
-            part(arm,(s*.264,1.368,0),(.127,.14,.132),jacket)
+            sleeve = cream if costume.endswith("_host") else jacket
+            part(arm,(s*.264,1.368,0),(.127,.14,.132),sleeve)
             trim(arm,[(s*.258,1.38,0),(s*.307,1.245,.009),(s*.307,1.169,.016)],
-                 [.123,.129,.114],jacket)
-            part(elbow,(s*.31,1.178,.015),(.121,.122,.121),jacket)
+                 [.123,.129,.114],sleeve)
+            part(elbow,(s*.31,1.178,.015),(.121,.122,.121),sleeve)
             trim(elbow,[(s*.31,1.184,.015),(s*.32,1.088,.04),(s*.32,1.035,.047)],
-                 [.118,.123,.104],jacket)
-            trim(elbow,[(s*.32,1.073,.046),(s*.32,1.015,.046)],.107,rib)
+                 [.118,.123,.104],skin if costume.endswith("_host") else jacket)
+            trim(elbow,[(s*.32,1.073,.046),(s*.32,1.015,.046)],.107,skin if costume.endswith("_host") else rib)
             part(hand,(s*.325,.951,.063),(.103,.118,.098),skin)
             part(hand,(s*.265,.967,.142),(.059,.068,.054),skin)
         part("pelvis",(0,.943,0),(.286,.162,.179),denim)
@@ -421,30 +424,34 @@ def north_driver(employee=False):
     face((0,1.691,.478),(.093,.047,.021),"f9675c",18)
     trim("head",[(-.128,1.791,.466),(-.084,1.782,.49),(0,1.777,.495),
                  (.084,1.782,.49),(.128,1.791,.466)],[.012,.022,.023,.022,.012],cream)
-    # Soft crown, two-tone visor, and cap insignia.
-    face((0,2.268,-.026),(.513,.327,.495),"13536a",32)
-    face((0,2.284,-.014),(.51,.32,.49),"19838c",32)
-    face((0,2.595,-.002),(.074,.042,.065),"ffae32")
-    for s in (-1,1):
-        face((s*.316,2.154,.284),(.101,.104,.087),hair)
-    face((0,2.235,.337),(.501,.053,.335),"12495c",26)
-    face((0,2.259,.341),(.501,.046,.342),"24aba6",26)
-    if employee:
-        # Gold wings and four-point compass on a midnight enamel cap pin.
-        for side in (-1, 1):
-            face((side*.208,2.38,.422),(.135,.047,.034),"ffbc20")
-            face((side*.173,2.314,.432),(.089,.026,.033),"ff8b0d")
-            trim("head",[(side*.365,2.261,.54),(side*.25,2.256,.629),(0,2.251,.675)],.012,"ffbf29")
-        face((0,2.408,.452),(.147,.14,.044),"ffba22")
-        face((0,2.408,.481),(.117,.115,.029),"10375a")
-        for a,b in ((.035,.112),(.101,.032)):
-            face((0,2.408,.513),(a,b,.015),"fff098")
-        for x,y,z in ((-.36,2.119,.235),(-.28,2.189,.346),(.35,2.15,.286)):
-            face((x,y,z),(.081,.091,.068),hair)
-    else:
-        face((0,2.419,.409),(.117,.103,.042),cream)
-        face((0,2.421,.43),(.075,.066,.03),"ff9d22")
-        trim("head",[(-.084,2.40,.451),(0,2.40,.462),(.084,2.40,.451)],.017,"157887")
+    if not costume or costume=="juniper_guest":
+        # Soft crown, two-tone visor, and cap insignia.
+        face((0,2.268,-.026),(.513,.327,.495),"13536a",32)
+        face((0,2.284,-.014),(.51,.32,.49),"19838c",32)
+        face((0,2.595,-.002),(.074,.042,.065),"ffae32")
+        for s in (-1,1):
+            face((s*.316,2.154,.284),(.101,.104,.087),hair)
+        face((0,2.235,.337),(.501,.053,.335),"12495c",26)
+        face((0,2.259,.341),(.501,.046,.342),"24aba6",26)
+        if employee:
+            # Gold wings and four-point compass on a midnight enamel cap pin.
+            for side in (-1, 1):
+                face((side*.208,2.38,.422),(.135,.047,.034),"ffbc20")
+                face((side*.173,2.314,.432),(.089,.026,.033),"ff8b0d")
+                trim("head",[(side*.365,2.261,.54),(side*.25,2.256,.629),(0,2.251,.675)],.012,"ffbf29")
+            face((0,2.408,.452),(.147,.14,.044),"ffba22")
+            face((0,2.408,.481),(.117,.115,.029),"10375a")
+            for a,b in ((.035,.112),(.101,.032)):
+                face((0,2.408,.513),(a,b,.015),"fff098")
+            for x,y,z in ((-.36,2.119,.235),(-.28,2.189,.346),(.35,2.15,.286)):
+                face((x,y,z),(.081,.091,.068),hair)
+        else:
+            face((0,2.419,.409),(.117,.103,.042),cream)
+            face((0,2.421,.43),(.075,.066,.03),"ff9d22")
+            trim("head",[(-.084,2.40,.451),(0,2.40,.462),(.084,2.40,.451)],.017,"157887")
+    if costume:
+        from hosts import dress
+        dress(m,part,trim,face,costume)
     bake_occlusion(m.mesh("Attendant" if employee else "Visitor", create_rig()),.17,.29)
 
 

@@ -1,5 +1,7 @@
 extends Node3D
 
+const Counter = preload("res://scripts/art/counter_visit.gd")
+const Pose = preload("res://scripts/art/counter_pose.gd")
 const Meter = preload("res://scripts/art/parking_meter.gd")
 const Routes = preload("res://data/economy/routes.gd")
 const RegionalRoutes = preload("res://data/world/regional_routes.gd")
@@ -11,6 +13,25 @@ const MANAGER_SPOTS := {
 	"maks": Vector3(8.34, 0.25, -13.92), "mira": Vector3(15.24, 0, 0.76),
 	"leon": Vector3(-7.31, 0.30, -14.42), "vera": Vector3(-8.17, 0.30, -14.45),
 }
+
+var exchanges := {}
+
+func counter(site: String) -> bool:
+	return meter != null and site in ["restaurant","motel"]
+
+func exchange(number: int) -> Counter:
+	if not exchanges.has(number):
+		exchanges[number] = Counter.new()
+	return exchanges[number]
+
+func begin(v: HbtVisit, store: HbtEconomy) -> void:
+	if counter(v.service):
+		exchange(v.number).seconds = store.duration(v.service,v.worker)
+
+func release_visit(v: HbtVisit) -> void:
+	if exchanges.has(v.number):
+		exchanges[v.number].clear()
+		exchanges.erase(v.number)
 
 var meter: Meter
 var routes: Object = Routes
@@ -34,7 +55,7 @@ func roster(economy: HbtEconomy) -> void:
 		for index in range(staff[id].size(), economy.crew[id].size()):
 			var profile: HbtService = economy.facilities[id]
 			var local: bool = routes == Routes and id == "fuel"
-			var actor := person(profile.role, standby(id, index), local)
+			var actor := person(profile.role, standby(id, index), local, false, id)
 			if meter and id in ["parking","wash"]:
 				actor.scale = Vector3.ONE * .788
 			staff[id].append(actor)
@@ -68,30 +89,40 @@ func update(economy: HbtEconomy, dispatch: HbtDispatch, delta: float) -> void:
 			assignments[visit.director] = visit
 		elif (visit.service != "fuel" or visit.bay != 0) and not manual.has(visit.number):
 			var role := profile.role if visit.director.is_empty() else visit.director
-			var actor := person(role, work_post(visit.service, visit.bay))
+			var actor := person(role, work_post(visit.service, visit.bay), false, false, visit.service)
 			if meter and visit.service in ["parking","wash"]:
 				actor.scale = Vector3.ONE * .788
-			orient(actor, visit)
-			actor.play(profile.task)
+			if not counter(visit.service):
+				orient(actor, visit)
+				actor.play(profile.task)
 			manual[visit.number] = actor
 	for id in manual.keys():
 		var ticket: HbtVisit = dispatch.live.get(id)
 		if ticket == null or ticket.phase != HbtVisit.Phase.WORKING:
 			manual[id].queue_free()
 			manual.erase(id)
-		else:
+		elif not counter(ticket.service):
 			set_detail(manual[id])
 	for number in visitors.keys():
 		var ticket: HbtVisit = dispatch.live.get(number)
 		if ticket == null or ticket.phase == HbtVisit.Phase.DEPART:
 			visitors[number].queue_free()
 			visitors.erase(number)
+			if exchanges.has(number):
+				exchanges[number].clear()
+				exchanges.erase(number)
 			if meter:
 				meter.forget(number)
 	for id in staff:
 		for index in range(staff[id].size()):
 			var job: HbtVisit = jobs.get(identity(id, index))
 			var actor: Actor = staff[id][index]
+			if counter(id):
+				if not job:
+					actor.position = standby(id,index)
+					actor.rotation.y = .2
+					Pose.animate(actor,"idle",0.0)
+				continue
 			if actor.north_attendant:
 				attend(actor, job, index, delta, economy.low_power)
 			else:
@@ -100,6 +131,18 @@ func update(economy: HbtEconomy, dispatch: HbtDispatch, delta: float) -> void:
 		var job: HbtVisit = assignments.get(id)
 		var task: String = "service" if job == null else economy.facilities[job.service].task
 		walk_to_work(directors[id], job, manager_post(id), task, delta)
+
+	if meter:
+		var camera := get_viewport().get_camera_3d()
+		for number: int in visitors:
+			var visit: HbtVisit = dispatch.live[number]
+			if counter(visit.service):
+				var host: Actor = performer(visit) if visit.phase == HbtVisit.Phase.WORKING else null
+				exchange(number).update(visit,visitors[number],host,delta,economy.low_power,camera != null and camera.size > 26)
+				if host:
+					# The hand targets replace the stock loop, but the actor
+					# still performs the task specified by this facility.
+					host.cycles = economy.facilities[visit.service].task
 
 func greet() -> void:
 	welcome_left = .68
@@ -157,7 +200,9 @@ func update_visitor(visit: HbtVisit, delta: float) -> void:
 	var parking := meter != null and visit.service == "parking"
 	if not visitors.has(visit.number):
 		var role := "driver" if visit.client.kind == "truck" else "customer"
-		visitors[visit.number] = person(role, visit.footpath[0], false, parking)
+		visitors[visit.number] = person(role, visit.footpath[0], false, parking, visit.service)
+	if counter(visit.service):
+		return
 	var guest: Actor = visitors[visit.number]
 	var delivery: bool = routes is RegionalRoutes and routes.district == "valley" and visit.service == "market" and visit.client.model in ["parcel", "post"]
 	if delivery and not is_instance_valid(guest.prop):
@@ -185,9 +230,12 @@ func performer(visit: HbtVisit) -> Node3D:
 		return staff[visit.service][visit.worker]
 	return directors.get(visit.director, manual.get(visit.number))
 
-func person(role: String, at: Vector3, local := false, parking := false) -> Actor:
+func person(role: String, at: Vector3, local := false, parking := false, site := "") -> Actor:
 	var figure := Actor.new()
 	figure.role = role
+	if counter(site):
+		figure.costume = ("juniper" if site == "restaurant" else "motel") + ("_guest" if role == "customer" else "_host")
+		figure.scale = Vector3.ONE * .766
 	figure.north_attendant = local
 	figure.north_guest = parking
 	if parking:
@@ -200,6 +248,8 @@ func identity(id: String, index: int) -> String:
 	return "%s:%d" % [id, index]
 
 func standby(id: String, index: int) -> Vector3:
+	if counter(id):
+		return Counter.stand(id,index)
 	if routes == Routes and id == "fuel":
 		return Vector3(4.09, 0, 3.91) if index == 0 else Vector3(-2.2, 0, 4.26)
 	if routes == Routes and id == "wash":

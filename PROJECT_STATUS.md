@@ -1,5 +1,13 @@
 # Stan projektu
 
+## Etap 17 · JUNIPER i motel nad stawem
+
+Gałąź `feature/northpoint-diner-motel` bazuje na `feature/northpoint-parking-wash` z commitu `2437e31`. [Galeria, filmy, pomiary i polecenia](screenshots/hospitality/README.md) obejmują 34 pary ujęć oraz dwa ciągłe przejazdy przez plac.
+
+`HbtDispatch` nadal przydziela stanowiska, rezerwuje przejazdy i rozlicza usługę. Warstwa prezentacji wiąże gościa, obsługę i przedmioty z numerem wizyty. Końcowe podejście jest rozdzielone graficznie na dwa miejsca przy restauracji i trzy przy recepcji. Zapis nadal pomija tymczasowe wizyty.
+
+Na telefonie pozostaje sprawdzić płynność, wielkość dłoni i czytelność klucza. W pomiarze programowym czas p95 wzrósł m.in. dla panoramy i motelu. Szczegóły zawiera [raport](TEST_REPORT.md). W tym etapie nie przygotowano wydania Android.
+
 ## Etap 16 · ruch na parkingu i w myjni
 
 Gałąź `feature/northpoint-parking-wash` wychodzi z `feature/northpoint-overview` na `c65fd16`. Zmiany dotyczą parkingu osobowego i myjni w Stacji Północ. [Porównania i filmy](screenshots/services/README.md) pokazują kadry gracza oraz zbliżenia kontrolne.

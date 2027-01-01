@@ -37,12 +37,12 @@ const ROOFS := {
 		Vector3(-1.26, 3.51, -0.87), Vector3(2.52, 3.07, -1.92), Vector3(0.58, 3.51, 0.81)]],
 	"wash": [WASH_AT, [Vector3(-2.17, 4.01, 1.34), Vector3(1.54, 4.0, 1.61),
 		Vector3(1.55, 4.01, 0.31), Vector3(-1.36, 4.0, -1.42), Vector3(-0.65, 4.0, 0.46)]],
-	"restaurant": [KITCHEN_AT, [Vector3(-1.93, 3.02, 0.41), Vector3(0.14, 3.02, 0.27),
-		Vector3(1.63, 3.02, -1.09), Vector3(-0.53, 3.02, -1.42), Vector3(2.79, 3.02, 0.18)]],
+	"restaurant": [KITCHEN_AT, [Vector3(-2.51, 3.17, -1.26), Vector3(0.14, 3.17, 0.27),
+		Vector3(1.63, 3.17, -1.09), Vector3(-0.53, 3.17, -1.42), Vector3(2.79, 3.17, 0.18)]],
 	"workshop": [WORKSHOP_AT, [Vector3(-2.81, 3.08, 0.74), Vector3(-1.42, 3.74, -0.54),
 		Vector3(1.10, 3.74, -0.50), Vector3(-1.51, 3.08, -1.98), Vector3(1.93, 3.08, 0.71)]],
-	"motel": [MOTEL_AT, [Vector3(-3.69, 4.32, 0.36), Vector3(-1.45, 4.32, 0.76),
-		Vector3(1.71, 4.49, -1.10), Vector3(-3.57, 4.32, -1.46), Vector3(2.47, 4.32, 0.70)]],
+	"motel": [MOTEL_AT, [Vector3(-3.69, 4.97, 0.36), Vector3(-1.45, 4.97, 0.76),
+		Vector3(1.71, 4.97, -1.10), Vector3(-3.57, 4.97, -1.46), Vector3(2.47, 4.97, 0.70)]],
 	"parking": [PARKING_AT, [Vector3(-2.76, 2.64, -2.25), Vector3(-0.62, 2.618, -2.565),
 		Vector3(1.38, 2.626, -2.38), Vector3(-1.76, 2.636, -2.18), Vector3(2.93, 2.65, -2.54)]],
 	"truck": [TRUCK_AT, [Vector3(-2.77, 5.42, 1.81), Vector3(-2.32, 5.42, -1.63),
@@ -69,17 +69,48 @@ var charge_shelters: Array[Node3D] = []
 var charge_screens: Array[Label3D] = []
 var charge_links: Array[Node3D] = []
 
+const FRONT = preload("res://assets/materials/counter_front.gdshader")
+var facade_materials := {}
+var parking: Node3D
+var apron: Node3D
+var cutaway := false
+
+func front(id: String, at: Vector3) -> void:
+	var model := Art.place(self,"architecture",id+"_north",at)
+	facade_materials[id] = []
+	for mesh: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+		for index in mesh.mesh.get_surface_count():
+			var kind := mesh.mesh.surface_get_material(index).resource_name
+			if kind in ["Glass","Glazing reflections"]:
+				continue
+			var mat := ShaderMaterial.new()
+			mat.shader = FRONT
+			mat.set_shader_parameter("lobby",id == "motel")
+			mat.set_shader_parameter("glowing",kind in ["Light","Practical fixture"])
+			mat.set_shader_parameter("painted",kind.begins_with("Paint"))
+			facade_materials[id].append(mat)
+			mesh.set_surface_override_material(index,mat)
+
+func show_terrace(active: bool) -> void:
+	if active == cutaway:
+		return
+	cutaway = active
+	parking.visible = not active
+	if not apron:
+		apron = Art.place(self,"architecture","juniper_foreground",PARKING_AT)
+		Finish.enamel(apron)
+	apron.visible = active
+	update_roofs()
+
 func _ready() -> void:
 	Art.place(self, "architecture", "terrace")
 	Finish.enamel(Art.place(self, "architecture", "wash_north", WASH_AT))
-	var kitchen := Art.place(self, "architecture", "restaurant", KITCHEN_AT)
-	Art.sign(kitchen, Vector3(0, 2.706, 1.767), "JUNIPER", 0.343, CREAM)
+	front("restaurant", KITCHEN_AT)
+	front("motel", MOTEL_AT)
 	var workshop := Art.place(self, "architecture", "workshop", WORKSHOP_AT)
 	Art.sign(workshop, Vector3(0, 2.622, 2.497), "MILE 17 GARAGE", 0.244, CREAM)
 	workshop_shutters = Art.place(self, "architecture", "workshop_shutter", WORKSHOP_AT)
-	var motel := Art.place(self, "architecture", "motel", MOTEL_AT)
-	Art.sign(motel, Vector3(4.14, 3.394, 2.320), "MOTEL", 0.224, CREAM)
-	var parking := Art.place(self, "architecture", "parking_north", PARKING_AT)
+	parking = Art.place(self, "architecture", "parking_north", PARKING_AT)
 	Finish.enamel(parking)
 	var contacts: Array[Transform3D] = [Finish.footprint(Vector3(-.743, .186, -2.16), 1.8, 1.3)]
 	for side in [-1, 1]:
@@ -166,6 +197,9 @@ func update_sites(economy: HbtEconomy) -> void:
 	var roofs_changed := false
 	for id in markers:
 		var level := economy.level(id)
+		if facade_materials.has(id):
+			for mat: ShaderMaterial in facade_materials[id]:
+				mat.set_shader_parameter("closed",level == 0)
 		if roof_ads.has(id):
 			roof_ads[id].visible = level > 0
 		var marker: Label3D = markers[id]
@@ -223,7 +257,7 @@ func update_roofs() -> void:
 		var slots := roof_slots[stage]
 		slots.clear()
 		for id in ROOFS:
-			if roof_counts[id] > stage:
+			if roof_counts[id] > stage and not (cutaway and id == "parking"):
 				slots[id] = slots.size()
 		var group := roof_batches[stage]
 		group.instance_count = slots.size()
@@ -259,11 +293,7 @@ func roof_signs() -> void:
 	for id in ["restaurant", "workshop"]:
 		roof_ads[id] = Node3D.new()
 		add_child(roof_ads[id])
-	var cup := KITCHEN_AT + Vector3(-.2, 4.36, .51)
-	Kit.cylinder(roof_ads.restaurant, cup, .71, .98, 1.91, Color("fe541c"), 28)
-	Kit.cylinder(roof_ads.restaurant, cup + Vector3.UP, 1.08, 1.06, .23, CREAM, 28)
-	Kit.cylinder(roof_ads.restaurant, cup + Vector3.UP * 1.2, .92, .87, .21, CREAM, 28)
-	Kit.cylinder(roof_ads.restaurant, cup - Vector3.UP * .75, .77, .8, .15, CREAM, 28)
+	Finish.enamel(Art.place(roof_ads.restaurant, "architecture", "juniper_cup", KITCHEN_AT))
 	var wheel := WORKSHOP_AT + Vector3(0, 3.85, 2.22)
 	Kit.cylinder(roof_ads.workshop, wheel, .99, .99, .48, Color("1e2941"), 24).rotation.x = PI/2
 	Kit.cylinder(roof_ads.workshop, wheel, .68, .68, .52, Color("ffeabe"), 24).rotation.x = PI/2
@@ -271,9 +301,3 @@ func roof_signs() -> void:
 		var a := i * TAU / 5
 		Kit.cylinder(roof_ads.workshop, wheel + Vector3(.39*cos(a), .39*sin(a), .28), .17, .17, .08,
 			Color("244568")).rotation.x = PI/2
-	for i in 4:
-		var deck := MOTEL_AT + Vector3(-3.52 + i * 1.85, 2.32, 2.44)
-		Kit.box(self, deck, Vector3(1.72,.16,.85), CREAM)
-		Kit.box(self, deck + Vector3(0,.52,.36), Vector3(1.72,.1,.11), Color("fa6633"))
-		for dx in [-.79, 0, .79]:
-			Kit.box(self, deck + Vector3(dx,.26,.36), Vector3(.07,.52,.07), CREAM)

@@ -1,0 +1,28 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.0.7-2+deb13u1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 19.1.7, 256 bits)
+
+Movie Maker mode enabled, recording movie in 486×864 @ 24 FPS...
+0 restaurant APPROACH sprint 0 (-12.99041, 0.0, -3.75)
+31 restaurant READY sprint 0 (-21.55, 0.0, -5.82)
+55 restaurant WORKING sprint 0 (-21.55, 0.0, -5.82)
+260 restaurant EXIT_WAIT sprint 0 (-21.55, 0.0, -5.82)
+314 restaurant DEPART sprint 0 (-21.55, 0.0, -5.82)
+Frames from approach 357 HUD at 32 paid true
+Northpoint: 8/8 passed
+--------------------------------------------------------------------------------
+Done recording movie at path: /workspace/scratch/17/restaurant.avi
+362 frames at 24 FPS (movie length: 00:00:15:02), recorded in 00:06:11 (4% of real-time speed).
+CPU render time: 227.36 seconds (average: 628.06 ms/frame)
+GPU render time: 223.61 seconds (average: 617.71 ms/frame)
+Encoding time: 13.18 seconds (average: 36.40 ms/frame)
+--------------------------------------------------------------------------------
+[STREAM]
+codec_name=h264
+width=486
+height=864
+r_frame_rate=24/1
+duration=14.875000
+nb_frames=357
+[/STREAM]

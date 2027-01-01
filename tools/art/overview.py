@@ -69,39 +69,8 @@ def dogrose():
     return m
 
 
-def terrace(m):
-    # Sewn scallops around a curved front spar on the Juniper canopy.
-    for i in range(13):
-        red = i%2 == 0
-        base, lit, shade = ("dc3022","ff5d38","93311b") if red else ("fff2ce","fffeef","ce8c54")
-        vertices, faces, tints = [], [], []
-        for j in range(5):
-            u = (j-2)*.5
-            v = (1-u*u)**.5
-            x = -16.02 + (i-6+.5*u)*.548
-            for z,y,tint in [(1.48,2.56,shade),(2.11,2.536,lit),(2.38,2.483,lit),
-                             (2.59,2.31,base),(2.6,2.078-.101*v,base),(2.52,2.07-.101*v,shade),
-                             (2.43,2.247,shade),(1.49,2.298,shade)]:
-                vertices.append((x, y+.044*v, z+.055*v-8.58))
-                tints.append(tint)
-        for j in range(4):
-            for k in range(8):
-                a, b = 8*j+k, 8*j+(k+1)%8
-                faces.append((a,b,b+8,a+8))
-        faces += [tuple(range(8)),tuple(reversed(range(32,40)))]
-        m.add(vertices,faces,base,smooth=True,vertex_colors=tints)
-
-
 def trim():
     m = Model()
-    terrace(m)
-    for x in [-10.93,-7.76,-4.97]:
-        m.box((x,2.55,-14.38),(1.736,.268,.354),"a34b29",.06)
-        m.box((x,2.675,-14.38),(1.84,.12,.416),"f19850",.041)
-        for j in range(7):
-            xx = x+(j-3)*.233
-            m.orb((xx,2.764,-14.31),(.213,.18,.245),"557325",6,4)
-            m.orb((xx,2.91-.052*(j%3),-14.2),(.116,.149,.112),"ef3025" if j%2 else "ff9836",6,3)
     for x in [5.36,8.68,12.0]:
         m.box((x,1.321,-14.187),(.327,2.183,.245),"eea541",.072)
         for j in range(3):

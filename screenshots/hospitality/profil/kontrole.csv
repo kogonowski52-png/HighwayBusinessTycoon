@@ -1,0 +1,16 @@
+file,scene,p95_ms,draws,memory_static_mib
+profil/animacja/a/motion.json,motel,320.454,301,92.1383981704712
+profil/animacja/a/motion.json,restaurant,313.006,276,89.0218505859375
+profil/animacja/b/motion.json,motel,444.246,253,92.2983236312866
+profil/animacja/b/motion.json,restaurant,301.479,181,89.0986843109131
+profil/warstwy/benchmark.json,motel-full-no-cast,366.404,266,93.3545036315918
+profil/warstwy/benchmark.json,motel-full-no-front,350.511,305,93.3515892028809
+profil/warstwy/benchmark.json,motel-full-normal,293.473,320,93.3956146240234
+profil/warstwy/benchmark.json,parking-full-no-front,268.215,222,92.726354598999
+profil/warstwy/benchmark.json,parking-full-normal,355.819,236,92.7700786590576
+profil/warstwy/benchmark.json,restaurant-full-no-cast,329.883,224,93.0871315002441
+profil/warstwy/benchmark.json,restaurant-full-no-front,517.468,229,93.0841865539551
+profil/warstwy/benchmark.json,restaurant-full-normal,399.127,244,93.0805282592773
+profil/warstwy/benchmark.json,wide-no-cast,382.739,469,93.4115867614746
+profil/warstwy/benchmark.json,wide-no-front,355.788,508,93.4086952209473
+profil/warstwy/benchmark.json,wide-normal,377.778,523,93.4050674438477

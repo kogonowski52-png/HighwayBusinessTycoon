@@ -4,8 +4,8 @@ extends SceneTree
 const Art = preload("res://scripts/art/visual_library.gd")
 const Station = preload("res://scripts/buildings/building_manager.gd")
 const Atlas = preload("res://data/world/atlas.gd")
-const NORTH_MODELS := {"fuel": "canopy_rehab", "market": "market", "wash": "wash_north", "restaurant": "restaurant",
-	"workshop": "workshop", "motel": "motel", "parking": "parking_north", "truck": "truck_canopy",
+const NORTH_MODELS := {"fuel": "canopy_rehab", "market": "market", "wash": "wash_north", "restaurant": "restaurant_north",
+	"workshop": "workshop", "motel": "motel_north", "parking": "parking_north", "truck": "truck_canopy",
 	"tires": "tire_shop", "charge": "ev_lounge", "truck_park": "freight_office"}
 
 func _initialize() -> void:
@@ -71,6 +71,8 @@ func render_all() -> void:
 			var key: String = NORTH_MODELS[site] if district == "north" else ("copper_mile" if site == "fuel" else site) \
 				if district == "desert" else district + "_" + site
 			var model := Art.place(studio, family, key)
+			if district == "north" and site == "restaurant":
+				Art.place(model,"architecture","juniper_cup")
 			var bounds := AABB()
 			for part: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
 				var volume: AABB = part.global_transform * part.get_aabb()
