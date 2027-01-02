@@ -1,5 +1,9 @@
 # Stan projektu
 
+## Android 1.0.0-beta.3 · kandydat do testów po etapie 18
+
+Baza `08a1f32`, kod 10003, pakiet `pl.krystiandevelopment.highwaytycoon`. Wariant `play-unsigned` zachowuje tryb `closed` z reklamami testowymi i wyłączonymi płatnościami. Wymaga podpisu dotychczasowym kluczem przesyłania przed przekazaniem do testu wewnętrznego. Historyczny workflow `android-play-closed.yml` pobiera starszy pakiet beta.2. Dla tej kompilacji użyj lokalnego podpisu i sprawdź odcisk certyfikatu przesyłania. Nie publikowano wydania ani nie testowano na urządzeniu.
+
 ## Etap 18 · warsztat i wulkanizacja w Stacji Północ
 
 Gałąź `feature/northpoint-garage-tires` wywodzi się z `feature/northpoint-diner-motel` na `3de389e7924ac83538ed6a4fb1788caa0ee4f4fc`. [Galeria, filmy, pomiary i polecenia](screenshots/repair/README.md) obejmują 48 par ujęć i dwie pełne wizyty.

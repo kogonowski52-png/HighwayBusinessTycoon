@@ -1,5 +1,10 @@
 # Historia zmian
 
+## 1.0.0-beta.3 · Android 10003
+
+- Zaktualizowano wersję aplikacji w project.godot, numer aplikacji w presetach Androida i wartości domyślne obu weryfikatorów pakietów do wydania 1.0.0-beta.3 (10003).
+- Kandydat po etapie 18 obejmuje przebudowaną Stację Północ, w tym MILE 17 GARAGE i REDLINE TYRES. Bez zmian w logice gry i formacie zapisu.
+
 ## Etap 18 · feature/northpoint-garage-tires
 
 - Nowe fasady MILE 17 GARAGE i REDLINE TYRES, szyldy z przestrzennymi literami, reklamy dachowe po otwarciu, wnętrza, stroje mechaników, miniatury i obszary wyboru w Stacji Północ.

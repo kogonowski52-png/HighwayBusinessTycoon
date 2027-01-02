@@ -1,5 +1,20 @@
 # Raport testów
 
+## Android 1.0.0-beta.3 · weryfikacja 10003
+
+- Godot 4.7.2, import zakończony. Wszystkie 26 zestawów Godota z README i 15 testów zaplecza przeszło pomyślnie. Zapis syntetyczny utworzony przed zmianą wersji na bazie etapu 18 przeszedł kontrolę odczytu, zapisu i ponownego odczytu w 12 regionach (5/5).
+- Warsztat i wulkanizacja 484/484, parking i myjnia 183/183, restauracja i motel 174/174, przypadki graniczne 17/17, panorama i dotyk 151/151. Zestawy wymagające okna uruchomiono w Xvfb na llvmpipe.
+- Wywołania w katalogu projektu przy skonfigurowanym JDK 21, SDK 36, Gradle 8.13, szablonie Android 4.7.2 oraz bundletool 1.18.2
+
+```bash
+bundle="$PWD/builds/HighwayBusinessTycoon-1.0.0-beta.3-unsigned.aab"
+tools/android/build-monetization.sh play-unsigned "$bundle"
+tools/android/verify-play-bundle.sh "$bundle" unsigned
+```
+
+- ZIP i bundletool validate zakończone powodzeniem. Manifest release, ARM64, min SDK 24, target SDK 36, PAGE_ALIGNMENT_16K i oba ELF z wyrównaniem 16 KiB. Archiwum zawiera modele napraw i skrypt repair_visit. AAB ma 120 056 386 B i SHA-256 `0a3f28f61af8975acc3a0d81fe3fdad6bd2231ef4cfd354ce021c9bfb2fc2fde` przed podpisaniem.
+- Szablon zgłasza ostrzeżenie o compileSdk 36 przy AGP 8.6.1 i pakuje biblioteki natywne bez dodatkowego usuwania symboli. Brak podłączonego urządzenia ADB. Do sprawdzenia pozostają podpis upload, aktualizacja przez Play, wydajność i zachowanie na telefonie. Profil testowy ma wyłączone zakupy i testowe identyfikatory reklam.
+
 ## Etap 18 · warsztat i wulkanizacja Stacji Północ
 
 [Porównania i filmy](screenshots/repair/README.md) · [Dziennik](screenshots/repair/testy.txt) · [Zdarzenia 17](screenshots/repair/ledgerA/events.csv) · [Zdarzenia 18](screenshots/repair/ledgerB/events.csv) · [Próby](screenshots/repair/profil/wyniki.csv)
